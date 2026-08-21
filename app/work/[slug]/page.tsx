@@ -87,7 +87,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
       </div>
 
       {/* Meta */}
-      <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-border pt-8 sm:grid-cols-4">
+      <dl className="mt-16 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
         <div>
           <dt className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Role</dt>
           <dd className="mt-2 text-sm text-ink">{caseStudy.role.join(", ")}</dd>
@@ -123,7 +123,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
 
       {/* Credits — team projects only. Solo work states the role above and stops there. */}
       {hasTeam && (
-        <div className="mt-10 border-t border-border pt-8">
+        <div className="mt-16">
           <p className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Credits</p>
           <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
             {caseStudy.credits.map((credit) => (
@@ -137,7 +137,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
       )}
 
       {/* Body: Context, Approach, Outcome */}
-      <div className="mt-12 space-y-10 border-t border-border pt-10">
+      <div className="mt-20 space-y-10">
         <div>
           <p className="font-mono text-xs tracking-[0.15em] text-accent-strong uppercase">Context</p>
           <p className="mt-3 text-base leading-relaxed text-ink-muted">{caseStudy.body.context}</p>
@@ -154,7 +154,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
 
       {/* Gallery — only rendered when a case actually has extra images. */}
       {caseStudy.gallery.length > 0 && (
-        <div className="mt-12 grid grid-cols-1 gap-4 border-t border-border pt-10 sm:grid-cols-2">
+        <div className="mt-20 grid grid-cols-1 gap-4 sm:grid-cols-2">
           {caseStudy.gallery.map((src) => (
             <div key={src} className="relative aspect-video overflow-hidden rounded-2xl bg-bg-raised">
               <Image src={src} alt={`${caseStudy.title} — still`} fill className="object-cover" sizes="(max-width: 640px) 100vw, 50vw" />

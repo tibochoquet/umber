@@ -21,7 +21,7 @@ export default function Header() {
     <header className="sticky top-0 z-40 border-b border-border bg-bg">
       <Container wide className="flex items-center justify-between py-5">
         <Link href="/" className="flex items-center gap-3 text-ink">
-          <Logo className="h-8 w-8 text-accent-strong" />
+          <Logo className="h-8 w-8 text-ink" />
           <span className="font-display text-lg tracking-wide">{site.naam}</span>
         </Link>
 
@@ -50,7 +50,7 @@ export default function Header() {
       {open && (
         <nav
           id="mobile-nav"
-          className="flex flex-col gap-1 border-t border-border bg-bg px-6 py-4 lg:hidden"
+          className="flex flex-col gap-1 bg-bg px-6 pt-2 pb-6 lg:hidden"
         >
           {navItems.map((item) => (
             <a

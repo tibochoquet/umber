@@ -15,7 +15,7 @@ export default function Hero() {
   const showVideo = Boolean(site.heroVideoSrc) && !shouldReduceMotion;
 
   return (
-    <section id="hero" className="relative min-h-[100vh] overflow-hidden border-b border-border">
+    <section id="hero" className="relative min-h-[100vh] overflow-hidden">
       {/* Posterbeeld: alleen renderen als er echt een pad is ingevuld. Geen
           poster ingevuld (huidige staat) = gewoon de merkkleur (bg-bg),
           nooit een placeholder-asset met zichtbare tekst. */}

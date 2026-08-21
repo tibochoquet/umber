@@ -5,10 +5,10 @@ import { site } from "../../lib/data/site";
 // sectie-anatomie, geen rounded-pill badge.
 export default function AiLessen() {
   return (
-    <section id="ai-lessons" className="border-b border-border bg-bg-raised">
+    <section id="ai-lessons" className="bg-bg-raised">
       <Container wide>
         <div className="flex flex-col gap-2 py-6 sm:flex-row sm:items-baseline sm:gap-5 lg:py-8">
-          <span className="font-mono text-xs tracking-[0.15em] text-accent-strong uppercase">
+          <span className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">
             · {site.aiLessen.eyebrow} · {site.aiLessen.titel}
           </span>
           <span className="text-sm text-ink-muted">{site.aiLessen.tekst}</span>

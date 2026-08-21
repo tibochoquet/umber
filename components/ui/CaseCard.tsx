@@ -30,7 +30,7 @@ function PlayBadge() {
 function MetaRow({ caseStudy }: { caseStudy: Case }) {
   return (
     <div className="flex flex-wrap items-center gap-3 font-mono text-xs tracking-[0.15em] uppercase">
-      <span className="text-accent-strong">{mediumLabel[caseStudy.medium]}</span>
+      <span className="text-ink-faint">{mediumLabel[caseStudy.medium]}</span>
       {caseStudy.year !== "TODO" && <span className="text-ink-faint">{caseStudy.year}</span>}
     </div>
   );

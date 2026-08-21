@@ -8,12 +8,12 @@ export default function Diensten() {
   const opAanvraag = services.find((s) => s.tier === "onRequest")!;
 
   return (
-    <section id="services" className="border-b border-border">
+    <section id="services">
       <Container wide>
         <p className="pt-section-sm pb-8 font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Services</p>
 
-        <div className="border-t border-border">
-          <div className="grid grid-cols-1 gap-x-8 gap-y-6 border-b border-border py-14 lg:grid-cols-12 lg:py-24">
+        <div className="pb-section-sm">
+          <div className="grid grid-cols-1 gap-x-8 gap-y-6 py-14 lg:grid-cols-12 lg:py-24">
             <span className="font-mono text-sm text-ink-faint">01</span>
             <div className="lg:col-span-8 lg:col-start-2">
               <h2 className="text-[clamp(2.25rem,6vw,5.5rem)] leading-[1.02]">{primair.titel}</h2>
@@ -26,7 +26,7 @@ export default function Diensten() {
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-x-8 gap-y-3 border-b border-border py-10 lg:grid-cols-12 lg:py-12">
+          <div className="grid grid-cols-1 gap-x-8 gap-y-3 py-10 lg:grid-cols-12 lg:py-12">
             <span className="font-mono text-sm text-ink-faint">02</span>
             <h3 className="text-2xl sm:text-3xl lg:col-span-4">{secundair.titel}</h3>
             <p className="text-sm text-ink-muted lg:col-span-6 lg:col-start-7">{secundair.omschrijving}</p>

@@ -7,10 +7,10 @@ import Logo from "../ui/Logo";
 import { site } from "../../lib/data/site";
 
 const navItems = [
-  { label: "Diensten", href: "#diensten" },
+  { label: "Services", href: "#services" },
   { label: "Work", href: "#work" },
-  { label: "Over", href: "#over" },
-  { label: "AI-lessen", href: "#ai-lessen" },
+  { label: "About", href: "#about" },
+  { label: "AI Lessons", href: "#ai-lessons" },
   { label: "Contact", href: "#contact" },
 ];
 

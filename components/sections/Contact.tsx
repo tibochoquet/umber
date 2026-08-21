@@ -9,14 +9,14 @@ const inputClasses =
   "mt-2 w-full border-0 border-b border-border-strong bg-transparent px-0 py-3 text-base text-ink placeholder:text-ink-faint focus:border-accent focus:outline-none";
 
 export default function Contact() {
-  const [verzonden, setVerzonden] = useState(false);
+  const [sent, setSent] = useState(false);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    // TODO: koppel dit formulier aan een echte verzendservice (bv. Resend,
-    // Web3Forms, of een eigen API-route) voordat dit live gebruikt wordt.
-    // Er wordt momenteel niets verstuurd of opgeslagen.
-    setVerzonden(true);
+    // TODO: wire this form up to a real send service (e.g. Resend,
+    // Web3Forms, or a custom API route) before it's used live.
+    // Nothing is currently sent or stored.
+    setSent(true);
   }
 
   return (
@@ -26,10 +26,10 @@ export default function Contact() {
         <h2 className="mt-6 text-[clamp(2.5rem,7vw,6rem)] leading-[1.02]">{site.contact.titel}</h2>
         <p className="mt-4 text-base text-ink-muted">{site.contact.tekst}</p>
 
-        {verzonden ? (
+        {sent ? (
           <p className="mt-10 border-t border-border pt-6 text-sm text-ink-muted">
-            Bedankt — dit is een placeholder-bevestiging. Het formulier is nog niet gekoppeld aan een echte
-            verzendservice, dus er is niets verstuurd. Neem voorlopig contact op via{" "}
+            Thanks — this is a placeholder confirmation. The form isn&apos;t connected to a real send service yet, so
+            nothing was sent. For now, reach out directly via{" "}
             <a href={`mailto:${site.contact.email}`} className="text-accent-strong underline">
               {site.contact.email}
             </a>
@@ -38,35 +38,35 @@ export default function Contact() {
         ) : (
           <form onSubmit={handleSubmit} className="mt-12 space-y-8">
             <div>
-              <label htmlFor="naam" className="text-sm font-medium text-ink">
-                Naam
+              <label htmlFor="name" className="text-sm font-medium text-ink">
+                Name
               </label>
-              <input id="naam" name="naam" type="text" required className={inputClasses} placeholder="Je naam" />
+              <input id="name" name="name" type="text" required className={inputClasses} placeholder="Your name" />
             </div>
             <div>
               <label htmlFor="email" className="text-sm font-medium text-ink">
-                E-mail
+                Email
               </label>
-              <input id="email" name="email" type="email" required className={inputClasses} placeholder="jij@voorbeeld.nl" />
+              <input id="email" name="email" type="email" required className={inputClasses} placeholder="you@example.com" />
             </div>
             <div>
-              <label htmlFor="bericht" className="text-sm font-medium text-ink">
-                Bericht
+              <label htmlFor="message" className="text-sm font-medium text-ink">
+                Message
               </label>
               <textarea
-                id="bericht"
-                name="bericht"
+                id="message"
+                name="message"
                 rows={4}
                 required
                 className={inputClasses}
-                placeholder="Vertel kort waar je hulp bij zoekt."
+                placeholder="Tell me briefly what you need help with."
               />
             </div>
             <button
               type="submit"
               className="group inline-flex items-center gap-2 font-mono text-xs tracking-[0.15em] text-ink uppercase underline-offset-4 decoration-accent-strong transition-colors duration-200 hover:text-accent-strong hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
             >
-              Versturen
+              Send
               <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:translate-x-1">
                 →
               </span>

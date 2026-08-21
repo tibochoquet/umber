@@ -4,7 +4,7 @@ import { site } from "../../lib/data/site";
 
 export default function Over() {
   return (
-    <section id="over" className="border-b border-border">
+    <section id="about" className="border-b border-border">
       <Container wide>
         <div className="grid grid-cols-1 gap-y-10 py-section lg:grid-cols-12 lg:py-section-lg">
           <Reveal className="lg:col-span-7">

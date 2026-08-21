@@ -8,9 +8,9 @@ export default function Diensten() {
   const opAanvraag = services.find((s) => s.tier === "onRequest")!;
 
   return (
-    <section id="diensten" className="border-b border-border">
+    <section id="services" className="border-b border-border">
       <Container wide>
-        <p className="pt-section-sm pb-8 font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Diensten</p>
+        <p className="pt-section-sm pb-8 font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Services</p>
 
         <div className="border-t border-border">
           <div className="grid grid-cols-1 gap-x-8 gap-y-6 border-b border-border py-14 lg:grid-cols-12 lg:py-24">
@@ -33,7 +33,7 @@ export default function Diensten() {
           </div>
 
           <div className="flex flex-col gap-1 py-6 font-mono text-xs tracking-[0.1em] text-ink-faint uppercase sm:flex-row sm:items-baseline sm:gap-4">
-            <span>03 — In overleg</span>
+            <span>03 — By arrangement</span>
             <span className="text-ink-muted normal-case tracking-normal">
               {opAanvraag.titel} — {opAanvraag.omschrijving}
             </span>

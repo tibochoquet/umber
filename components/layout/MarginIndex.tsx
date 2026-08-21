@@ -12,10 +12,10 @@ import { useEffect, useState } from "react";
 // over content heen valt, ook niet in secties zonder Container.
 const sections = [
   { id: "hero", label: "Hero" },
-  { id: "diensten", label: "Diensten" },
+  { id: "services", label: "Services" },
   { id: "work", label: "Work" },
-  { id: "over", label: "Over" },
-  { id: "ai-lessen", label: "AI-lessen" },
+  { id: "about", label: "About" },
+  { id: "ai-lessons", label: "AI Lessons" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -44,7 +44,7 @@ export default function MarginIndex() {
 
   return (
     <nav
-      aria-label="Sectienavigatie"
+      aria-label="Section navigation"
       className="fixed top-1/2 left-6 z-30 hidden -translate-y-1/2 flex-col gap-4 lg:flex"
     >
       {sections.map((section, i) => {
@@ -54,7 +54,7 @@ export default function MarginIndex() {
           <a
             key={section.id}
             href={`#${section.id}`}
-            aria-label={`Ga naar sectie ${number} — ${section.label}`}
+            aria-label={`Go to section ${number} — ${section.label}`}
             aria-current={isActive ? "true" : undefined}
             className={`font-mono text-[11px] tracking-[0.1em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
               isActive ? "text-accent-strong" : "text-ink-faint hover:text-ink-muted"

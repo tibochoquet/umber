@@ -1,24 +1,23 @@
 import type { Service } from "../types";
 
-// Bewuste hiërarchie: de primaire dienst (AI-productcontent) krijgt het
-// meeste visuele gewicht in Diensten.tsx — dit is geen platte lijst van
-// gelijke items, precies zoals de brief vraagt.
+// Deliberate hierarchy: the primary service (AI product content) gets the
+// most visual weight in Diensten.tsx — this is not a flat list of equal
+// items, exactly as the brief asks.
 export const services: Service[] = [
   {
     tier: "primary",
-    titel: "AI-productcontent",
+    titel: "AI Product Content",
     omschrijving:
-      "Video's en afbeeldingen voor webshops en merken — content die gemaakt is om te verkopen, niet om alleen mooi te ogen.",
+      "Videos and images for webshops and brands — content made to sell, not just to look good.",
   },
   {
     tier: "secondary",
-    titel: "Websites & landingspagina's",
-    omschrijving:
-      "Snelle, doordachte sites en landingspagina's die de content waarmaken waar ze op leunen.",
+    titel: "Websites & Landing Pages",
+    omschrijving: "Fast, considered sites and landing pages that live up to the content they carry.",
   },
   {
     tier: "onRequest",
-    titel: "Apps, documenten & AI-oplossingen op maat",
-    omschrijving: "In overleg — voor vraagstukken die niet in een standaard hokje passen.",
+    titel: "Apps, Documents & Custom AI Solutions",
+    omschrijving: "By arrangement — for problems that don't fit a standard box.",
   },
 ];

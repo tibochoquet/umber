@@ -24,9 +24,9 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Umber — content en producten die verkopen",
+  title: "Umber — content and products that sell",
   description:
-    "Umber maakt AI-productcontent, websites en AI-oplossingen voor webshops en merken die willen verkopen, niet alleen mooi willen ogen.",
+    "Umber makes AI product content, websites and AI solutions for webshops and brands that want to sell, not just look good.",
 };
 
 export default function RootLayout({
@@ -36,7 +36,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="nl"
+      lang="en"
       className={`${cormorant.variable} ${dmSans.variable} ${plexMono.variable} h-full`}
     >
       <body className="flex min-h-full flex-col bg-bg font-body text-ink antialiased">

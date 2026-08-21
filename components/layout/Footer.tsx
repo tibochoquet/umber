@@ -12,8 +12,8 @@ export default function Footer() {
 
       <div className="mt-10 flex flex-col gap-6 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap gap-x-8 gap-y-2 font-mono text-xs tracking-[0.1em] text-ink-muted uppercase">
-          <a href="#diensten" className="hover:text-accent-strong">
-            Diensten
+          <a href="#services" className="hover:text-accent-strong">
+            Services
           </a>
           <a href="#work" className="hover:text-accent-strong">
             Work
@@ -29,7 +29,7 @@ export default function Footer() {
               key={social.label}
               href={social.href}
               className="hover:text-accent-strong"
-              aria-label={`${social.label} (placeholder-link)`}
+              aria-label={`${social.label} (placeholder link)`}
             >
               {social.label}
             </Link>

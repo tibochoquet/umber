@@ -4,14 +4,20 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import Container from "../../../components/ui/Container";
 import Eyebrow from "../../../components/ui/Eyebrow";
-import { cases } from "../../../lib/data/cases";
+import { caseStudies, getCaseBySlug } from "../../../lib/data/case-studies";
+import type { CaseMedium } from "../../../lib/types";
 
+const mediumLabel: Record<CaseMedium, string> = {
+  film: "Film",
+  web: "Website",
+  product: "Product",
+  research: "Research",
+};
+
+// Only published (non-draft) slugs get a static page — a draft case must
+// never render, so it simply doesn't exist as a route.
 export function generateStaticParams() {
-  return cases.map((c) => ({ slug: c.slug }));
-}
-
-function getCase(slug: string) {
-  return cases.find((c) => c.slug === slug);
+  return caseStudies.filter((c) => c.status !== "draft").map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({
@@ -20,53 +26,142 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const caseStudy = getCase(slug);
-  return { title: caseStudy ? `${caseStudy.titel} — Umber` : "Umber" };
+  const caseStudy = getCaseBySlug(slug);
+  return {
+    title: caseStudy ? `${caseStudy.title} — Umber` : "Umber",
+    description: caseStudy?.summary,
+  };
 }
 
 export default async function CasePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const caseStudy = getCase(slug);
+  const caseStudy = getCaseBySlug(slug);
 
   if (!caseStudy) {
     notFound();
   }
 
+  const hasTeam = !caseStudy.solo && caseStudy.credits.length > 0;
+
   return (
     <Container className="max-w-3xl py-24">
       <Link href="/#work" className="font-mono text-xs tracking-[0.1em] text-ink-muted uppercase hover:text-accent-strong">
-        ← Alle work
+        ← All work
       </Link>
 
-      <div className="mt-8 flex flex-wrap items-center gap-3">
-        <Eyebrow>{caseStudy.type === "content" ? "AI-productcontent" : "Website"}</Eyebrow>
-        {caseStudy.isPlaceholder && (
-          <span className="rounded-full border border-border-strong px-2 py-0.5 font-mono text-[10px] tracking-[0.15em] text-ink-faint uppercase">
-            Voorbeeld
-          </span>
+      <div className="mt-8 flex flex-wrap items-center gap-4">
+        <Eyebrow>{mediumLabel[caseStudy.medium]}</Eyebrow>
+        {caseStudy.year !== "TODO" && (
+          <span className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">{caseStudy.year}</span>
         )}
       </div>
 
-      <h1 className="mt-6 text-4xl sm:text-5xl">{caseStudy.titel}</h1>
-      <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-muted">{caseStudy.omschrijving}</p>
+      <h1 className="mt-6 text-4xl sm:text-5xl">{caseStudy.title}</h1>
+      <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-muted">{caseStudy.summary}</p>
 
-      {/* Alleen tonen zodra er een echte afbeelding is — geen leeg
-          beeldvlak meer als er niets is om te tonen. */}
-      {caseStudy.afbeelding && (
-        <div className="relative mt-12 aspect-[16/9] overflow-hidden">
-          <Image src={caseStudy.afbeelding} alt={caseStudy.titel} fill className="object-cover" />
+      {/* Video-first: poster shown immediately (no layout shift), video
+          bytes only load once the visitor presses play (preload="none"),
+          native controls, never autoplays with sound. Falls back to a
+          plain image for cases without a video source. */}
+      <div className="relative mt-12 aspect-video overflow-hidden bg-bg-raised">
+        {caseStudy.video ? (
+          <video
+            controls
+            preload="none"
+            poster={caseStudy.poster}
+            className="h-full w-full object-cover"
+            aria-label={`${caseStudy.title} — video`}
+          >
+            <source src={caseStudy.video} type="video/mp4" />
+          </video>
+        ) : (
+          <Image
+            src={caseStudy.poster}
+            alt={caseStudy.title}
+            fill
+            className="object-cover"
+            sizes="(max-width: 1024px) 100vw, 768px"
+            priority
+          />
+        )}
+      </div>
+
+      {/* Meta */}
+      <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-border pt-8 sm:grid-cols-4">
+        <div>
+          <dt className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Role</dt>
+          <dd className="mt-2 text-sm text-ink">{caseStudy.role.join(", ")}</dd>
+        </div>
+        {caseStudy.client && (
+          <div>
+            <dt className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Client</dt>
+            <dd className="mt-2 text-sm text-ink">{caseStudy.client}</dd>
+          </div>
+        )}
+        {caseStudy.tools.length > 0 && (
+          <div>
+            <dt className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Tools</dt>
+            <dd className="mt-2 text-sm text-ink">{caseStudy.tools.join(", ")}</dd>
+          </div>
+        )}
+        {caseStudy.liveUrl && (
+          <div>
+            <dt className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Site</dt>
+            <dd className="mt-2 text-sm">
+              <a
+                href={caseStudy.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent-strong underline decoration-transparent underline-offset-4 hover:decoration-accent-strong"
+              >
+                Visit ↗
+              </a>
+            </dd>
+          </div>
+        )}
+      </dl>
+
+      {/* Credits — team projects only. Solo work states the role above and stops there. */}
+      {hasTeam && (
+        <div className="mt-10 border-t border-border pt-8">
+          <p className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Credits</p>
+          <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
+            {caseStudy.credits.map((credit) => (
+              <li key={`${credit.name}-${credit.role}`} className="flex items-baseline justify-between gap-4 text-sm">
+                <span className="text-ink">{credit.name}</span>
+                <span className="text-right text-ink-muted">{credit.role}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
 
-      <div className="mt-12 space-y-4 text-base leading-relaxed text-ink-muted">
-        {caseStudy.inhoud.map((paragraaf) => (
-          <p key={paragraaf}>{paragraaf}</p>
-        ))}
+      {/* Body: Context, Approach, Outcome */}
+      <div className="mt-12 space-y-10 border-t border-border pt-10">
+        <div>
+          <p className="font-mono text-xs tracking-[0.15em] text-accent-strong uppercase">Context</p>
+          <p className="mt-3 text-base leading-relaxed text-ink-muted">{caseStudy.body.context}</p>
+        </div>
+        <div>
+          <p className="font-mono text-xs tracking-[0.15em] text-accent-strong uppercase">Approach</p>
+          <p className="mt-3 text-base leading-relaxed text-ink-muted">{caseStudy.body.approach}</p>
+        </div>
+        <div>
+          <p className="font-mono text-xs tracking-[0.15em] text-accent-strong uppercase">Outcome</p>
+          <p className="mt-3 text-base leading-relaxed text-ink-muted">{caseStudy.body.outcome}</p>
+        </div>
       </div>
 
-      <p className="mt-10 border-t border-border pt-6 font-mono text-xs tracking-[0.1em] text-ink-faint uppercase">
-        {caseStudy.rolResultaat}
-      </p>
+      {/* Gallery — only rendered when a case actually has extra images. */}
+      {caseStudy.gallery.length > 0 && (
+        <div className="mt-12 grid grid-cols-1 gap-4 border-t border-border pt-10 sm:grid-cols-2">
+          {caseStudy.gallery.map((src) => (
+            <div key={src} className="relative aspect-video overflow-hidden bg-bg-raised">
+              <Image src={src} alt={`${caseStudy.title} — still`} fill className="object-cover" sizes="(max-width: 640px) 100vw, 50vw" />
+            </div>
+          ))}
+        </div>
+      )}
     </Container>
   );
 }

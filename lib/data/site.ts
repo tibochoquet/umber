@@ -4,14 +4,13 @@
 export const site = {
   naam: "Umber",
 
-  // Empty = no video, the static hero fallback is shown. Set a path to a
-  // video file in /public/video/ once one is available.
-  heroVideoSrc: null as string | null,
-  // Empty = no poster image, the hero just shows the brand colour (bg-bg)
-  // + typography. Set a path to a real poster/still image here once one
-  // is available. Never fill this in with a placeholder asset that has
-  // visible text baked in — that reads as a bug (see README.md).
-  heroPosterSrc: null as string | null,
+  // TEMPORARY: BRAM prototype clip used as hero placeholder.
+  // Replace once a dedicated hero piece exists. Source: an 8s atmospheric
+  // segment cut from source-material/video/Eerste Prototype Af.mp4 (the
+  // same footage as the music-prototype case and betweenrealandmade.nl).
+  heroVideoSrc: "/video/hero.mp4" as string | null,
+  heroVideoSrcWebm: "/video/hero.webm" as string | null,
+  heroPosterSrc: "/assets/hero-poster.jpg" as string | null,
 
   hero: {
     eyebrow: "AI creative technologist",

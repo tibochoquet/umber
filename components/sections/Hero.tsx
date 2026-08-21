@@ -32,13 +32,21 @@ export default function Hero() {
           muted
           loop
           playsInline
+          preload="none"
           poster={site.heroPosterSrc ?? undefined}
-          src={site.heroVideoSrc ?? undefined}
           className="absolute inset-0 h-full w-full object-cover"
-        />
+        >
+          {site.heroVideoSrcWebm && <source src={site.heroVideoSrcWebm} type="video/webm" />}
+          {site.heroVideoSrc && <source src={site.heroVideoSrc} type="video/mp4" />}
+        </video>
       )}
 
-      <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/60 to-bg/10" />
+      {/* Full wash (bg/90→bg/10) was tuned for an empty hero and hides the
+          video entirely. Lighter + shorter so the footage still reads, but
+          the headline (crosses the dark guitar/silhouette) and the CTA
+          block (sits on the darkest part of the frame, bottom-right) stay
+          legible without it. */}
+      <div className="absolute inset-0 bg-gradient-to-t from-bg/80 via-bg/25 to-transparent" />
 
       {/* Eén verticale flow i.p.v. een gedeelde grid-rij: de subline/CTA-blok
           volgt de headline altijd direct in de content, en wordt dus nooit

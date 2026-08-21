@@ -1,5 +1,7 @@
 # Content TODO
 
+[ ] Replace temporary hero video (BRAM prototype clip)
+
 Case data lives in `lib/data/case-studies/<slug>.ts`.
 
 ## Status: all 8 cases complete

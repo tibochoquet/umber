@@ -1,0 +1,69 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+// De bewuste eigenaardigheid van deze site: een doorlopende sectienummering
+// in de linkermarge (alleen desktop). Alleen de cijfers, klein en laag
+// contrast — het is geen tweede navigatie (de topnav dekt dat al), puur een
+// oriëntatiepunt tijdens het scrollen. Puur een kleurwissel op scroll —
+// geen transform/parallax — dus onafhankelijk van prefers-reduced-motion.
+// De linkermarge van elke sectie is bewust ruim genoeg (zie Container.tsx,
+// Hero.tsx, Work.tsx, Footer.tsx: lg:pl-20 i.p.v. lg:pl-12) zodat dit nooit
+// over content heen valt, ook niet in secties zonder Container.
+const sections = [
+  { id: "hero", label: "Hero" },
+  { id: "diensten", label: "Diensten" },
+  { id: "work", label: "Work" },
+  { id: "over", label: "Over" },
+  { id: "ai-lessen", label: "AI-lessen" },
+  { id: "contact", label: "Contact" },
+];
+
+export default function MarginIndex() {
+  const [active, setActive] = useState(sections[0].id);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: "-45% 0px -45% 0px" }
+    );
+
+    const elements = sections
+      .map((section) => document.getElementById(section.id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <nav
+      aria-label="Sectienavigatie"
+      className="fixed top-1/2 left-6 z-30 hidden -translate-y-1/2 flex-col gap-4 lg:flex"
+    >
+      {sections.map((section, i) => {
+        const number = String(i + 1).padStart(2, "0");
+        const isActive = active === section.id;
+        return (
+          <a
+            key={section.id}
+            href={`#${section.id}`}
+            aria-label={`Ga naar sectie ${number} — ${section.label}`}
+            aria-current={isActive ? "true" : undefined}
+            className={`font-mono text-[11px] tracking-[0.1em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
+              isActive ? "text-accent-strong" : "text-ink-faint hover:text-ink-muted"
+            }`}
+          >
+            {number}
+          </a>
+        );
+      })}
+    </nav>
+  );
+}

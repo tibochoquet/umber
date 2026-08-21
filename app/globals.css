@@ -1,26 +1,78 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  Umber is een bewust altijd-donker, warm-editorial merk — geen
+  light/dark-mode toggle. Alle kleuren zitten in één @theme-blok;
+  --color-accent is de enige regel die je hoeft te wijzigen om ooit
+  van terracotta naar een andere accentkleur (bv. blauw) te schakelen.
+*/
+@theme {
+  /* ---- Kleur ---- */
+  --color-bg: #0e0d0c;
+  --color-bg-raised: #18140f;
+  --color-bg-raised-hover: #211a13;
+  --color-ink: #f3ede4;
+  --color-ink-muted: #a89a86;
+  --color-ink-faint: #746a5c;
+  --color-border: #2c2620;
+  --color-border-strong: #3a3128;
+
+  --color-accent: #b5642f;
+  --color-accent-strong: #c97b44;
+  --color-accent-soft: #7a5c3a;
+  --color-accent-ink: #fbe8d9;
+
+  /* ---- Typografie ---- */
+  --font-display: var(--font-display), "Cormorant Garamond", serif;
+  --font-body: var(--font-body), "DM Sans", sans-serif;
+  --font-mono: var(--font-mono), "IBM Plex Mono", monospace;
+
+  /* ---- Ruimte: editorial, ruim ademend ---- */
+  --spacing-section-sm: 5rem;
+  --spacing-section: 8rem;
+  --spacing-section-lg: 11rem;
+  --spacing-section-xl: 14rem;
+
+  /* ---- Motion ---- */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    border-color: var(--color-border);
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-weight: 400;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
 }

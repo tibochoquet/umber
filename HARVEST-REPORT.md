@@ -84,13 +84,43 @@ of these needed JS rendering — curl got full server-rendered HTML on all 5.
   case (source-text-only rule for the film cases), flagged in
   CONTENT-TODO.md for you to confirm.
 
+## Video files + LinkedIn data (supplied after this report was first written)
+
+- **5 videos** landed in `source-material/video/` under their own original
+  names, not the `<slug>.mp4` names from the brief. Mapped by content:
+  `Eerste Prototype Af.mp4` → music-prototype, `_CTRLRUE_60s_16_9_FINAL.mp4`
+  → clothing-brand-commercial (and confirmed its real title, see
+  CONTENT-TODO.md), `_THE_FIRST_SHOT_TRAILER.mp4` → the-first-shot,
+  `_CHIHIRO_TIBO_LUNA_TESSA_HUGO_FINAL.mp4` → music-video-chihiro,
+  `showreel.mp4` → left alone, still excluded.
+- All 5 originals were 1920x1080 H.264 masters at 9.5–20 Mbps, 85–212MB —
+  far past the brief's 25MB flag. Compressed each (H.264, CRF 28,
+  `+faststart`, AAC 128k audio) into `public/video/<slug>.mp4`:
+  - the-first-shot: 72.5s, 163MB → **22MB**
+  - music-prototype: 71.8s, 85MB → **8.0MB**
+  - CTRL.RUE: 60.1s, 145MB → **22MB**
+  - music-video-chihiro: 167.5s (2:47), 202MB → **40MB** — still over the
+    25MB flag, it's just a much longer clip than the other three; flagged
+    rather than pushed to a quality level that starts looking compressed.
+  - showreel: 55.4s, 131MB — left uncompressed and unused, per the brief.
+- Poster frames extracted with ffmpeg's `thumbnail` filter (picks a
+  representative frame automatically rather than a blind fixed timestamp —
+  a fixed-timestamp guess on the-first-shot landed on a pure black frame
+  the first time).
+- **LinkedIn data**: you supplied a `Basic_LinkedInDataExport...zip`
+  (already extracted), not a `linkedin.pdf`. `Positions.csv` gave a real
+  start date for the Daily Pet Goods business; `Rich_Media.csv`'s "you
+  uploaded a video on [date]" entries independently confirmed every video
+  file's modification-date-based year, within a few days each time.
+
 ## Tooling notes
 
-- No `ffmpeg`, `cwebp`, `imagemagick`, or `brew` on this machine. Installed
+- No `cwebp`, `imagemagick`, or `brew` on this machine. Installed
   `requests`, `beautifulsoup4`, `lxml` and `pillow-avif-plugin` via pip to
   do the harvest and image optimization (Pillow itself was already
-  present). `ffmpeg` still needs installing separately before video posters/
-  duration reporting can happen (see CONTENT-TODO.md P0).
+  present). `ffmpeg` wasn't available either — pulled the `ffmpeg-static`
+  npm package's binary into a scratch temp dir instead of installing
+  anything system-wide or touching this project's `package.json`.
 - `source-material/harvest.py` — the harvester. One real bug found and
   fixed mid-run: it initially tried to HTML-parse the PDF linked from
   betweenrealandmade.nl as if it were a page, producing a 137MB garbage

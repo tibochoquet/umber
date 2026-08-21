@@ -6,30 +6,11 @@ export interface Service {
   omschrijving: string;
 }
 
-export type CaseType = "content" | "site";
-
-export interface CaseStudy {
-  slug: string;
-  titel: string;
-  type: CaseType;
-  omschrijving: string;
-  rolResultaat: string;
-  // true = fictieve voorbeeldcase (verzonnen klantnaam, nooit als echt werk
-  // tonen — krijgt een zichtbare "VOORBEELD"-markering in de UI).
-  // false = echt (lopend) werk, geen markering. Zie lib/data/cases.ts.
-  isPlaceholder: boolean;
-  // Optioneel: pad naar een echte afbeelding. Zolang dit ontbreekt, toont
-  // de UI de case als typografische index-regel i.p.v. een leeg beeldvlak.
-  afbeelding?: string;
-  inhoud: string[];
-}
-
 // ---------------------------------------------------------------------
-// Nieuw, echt case-model (content-vulronde, zie lib/data/case-studies/).
-// Bewust een APARTE interface naast CaseStudy hierboven: dit vervangt
-// nog niets in de live UI (CaseCard.tsx, Work.tsx, app/work/[slug]/page.tsx
-// blijven op CaseStudy draaien). Wiring/verwijderen van de placeholders is
-// Phase 2, niet dit bestand. Zie CONTENT-TODO.md.
+// Case-model voor lib/data/case-studies/. Enige model in gebruik door de
+// live UI (CaseCard.tsx, Work.tsx, app/work/[slug]/page.tsx) — de oude
+// placeholder-CaseStudy-vorm en lib/data/cases.ts zijn verwijderd in
+// Phase 2 van de content-vulronde.
 // ---------------------------------------------------------------------
 export type CaseMedium = "film" | "web" | "product" | "research";
 export type CaseTier = "lead" | "supporting";

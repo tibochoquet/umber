@@ -8,16 +8,14 @@ import { dailyPetGoods } from "./daily-pet-goods";
 import { magicHalloweenProps } from "./magic-halloween-props";
 import { saveurSavoir } from "./saveur-savoir";
 
-// Nieuw, echt case-model — zie lib/types.ts (Case) voor waarom dit een
-// APART bestand is naast lib/data/cases.ts (de placeholders). Niets hier
-// wordt nog gerenderd; Phase 2 wiert dit in en verwijdert de placeholders.
+// Real case-study content model. See lib/types.ts (Case).
 //
-// Niet gebouwd als case, bewuste keuze — zie CONTENT-TODO.md:
-//   - tibo-choquet-portfolio: harvest wél gedaan (staging-URL kon
-//     verdwijnen), maar de inhoud (schoolportfolio, NPO3FM-stage,
-//     game-sounddesign) weerspiegelt de oude "AV-generalist"-positionering
-//     die je expliciet niet meer wilt. Niet geïntegreerd zonder akkoord.
-//   - showreel: expliciet uitgesloten door de brief zelf.
+// Not built as a case, deliberately — see CONTENT-TODO.md:
+//   - tibo-choquet-portfolio: harvested (the staging URL could disappear),
+//     but its content (school portfolio, NPO 3FM internship, game sound
+//     design) reflects the old "AV generalist" positioning this site is
+//     explicitly moving away from. Not integrated without sign-off.
+//   - showreel: explicitly excluded by the content brief itself.
 export const caseStudies: Case[] = [
   theFirstShot,
   musicPrototype,
@@ -29,14 +27,55 @@ export const caseStudies: Case[] = [
   saveurSavoir,
 ];
 
+// A case with status: "draft" must never render, and a literal "TODO"
+// string must never reach a published page. This runs at module load, so
+// a violation fails `next build` loudly instead of shipping quietly.
+function assertPublishableCasesAreClean(cases: Case[]) {
+  for (const c of cases) {
+    if (c.status === "draft") continue;
+    const stringFields = [
+      c.title,
+      c.summary,
+      c.poster,
+      String(c.year),
+      c.client ?? "",
+      c.liveUrl ?? "",
+      c.body.context,
+      c.body.approach,
+      c.body.outcome,
+      ...c.role,
+      ...c.tools,
+      ...c.gallery,
+      ...c.credits.flatMap((credit) => [credit.name, credit.role]),
+    ];
+    const leaked = stringFields.find((field) => field.includes("TODO"));
+    if (leaked) {
+      throw new Error(
+        `Case "${c.slug}" is status: "complete" but still contains a literal "TODO" string ` +
+          `("${leaked}"). Fix the content, or set status back to "draft".`
+      );
+    }
+  }
+}
+
+assertPublishableCasesAreClean(caseStudies);
+
+function isPublished(c: Case): boolean {
+  return c.status !== "draft";
+}
+
+export function getPublishedCases(): Case[] {
+  return caseStudies.filter(isPublished);
+}
+
 export function getCaseBySlug(slug: string): Case | undefined {
-  return caseStudies.find((c) => c.slug === slug);
+  return caseStudies.find((c) => c.slug === slug && isPublished(c));
 }
 
 export function getLeadCases(): Case[] {
-  return caseStudies.filter((c) => c.tier === "lead");
+  return getPublishedCases().filter((c) => c.tier === "lead");
 }
 
 export function getSupportingCases(): Case[] {
-  return caseStudies.filter((c) => c.tier === "supporting");
+  return getPublishedCases().filter((c) => c.tier === "supporting");
 }

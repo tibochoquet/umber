@@ -1,33 +1,38 @@
 @import "tailwindcss";
 
 /*
-  Umber is een bewust altijd-donker, warm-editorial merk — geen
-  light/dark-mode toggle. Alle kleuren zitten in één @theme-blok;
-  --color-accent is de enige regel die je hoeft te wijzigen om ooit
-  van terracotta naar een andere accentkleur (bv. blauw) te schakelen.
+  Umber is a warm, light editorial brand — no light/dark-mode toggle.
+  All colours live in one @theme block; --color-accent is the one line
+  you'd ever touch to swap terracotta for another accent colour.
+
+  Contrast checked against WCAG AA (4.5:1 for normal text): ink 15.1:1,
+  ink-muted 8.1:1, ink-faint 5.6:1, accent-strong 6.4:1 — all against
+  --color-bg. --color-accent itself sits at ~4.2:1 and is only ever used
+  for borders/fills, never as text colour (see CaseCard/EditorialHero-
+  style border-accent usage) — accent-strong is the text-safe variant.
 */
 @theme {
-  /* ---- Kleur ---- */
-  --color-bg: #0e0d0c;
-  --color-bg-raised: #18140f;
-  --color-bg-raised-hover: #211a13;
-  --color-ink: #f3ede4;
-  --color-ink-muted: #a89a86;
-  --color-ink-faint: #746a5c;
-  --color-border: #2c2620;
-  --color-border-strong: #3a3128;
+  /* ---- Colour ---- */
+  --color-bg: #faf6ef;
+  --color-bg-raised: #f1e6d3;
+  --color-bg-raised-hover: #e9d9bf;
+  --color-ink: #251f1b;
+  --color-ink-muted: #57493a;
+  --color-ink-faint: #6f604e;
+  --color-border: #e4d7c3;
+  --color-border-strong: #d2bfa0;
 
-  --color-accent: #b5642f;
-  --color-accent-strong: #c97b44;
-  --color-accent-soft: #7a5c3a;
-  --color-accent-ink: #fbe8d9;
+  --color-accent: #c1552a;
+  --color-accent-strong: #96401c;
+  --color-accent-soft: #e0a37c;
+  --color-accent-ink: #fdf1e7;
 
-  /* ---- Typografie ---- */
-  --font-display: var(--font-display), "Cormorant Garamond", serif;
+  /* ---- Typography ---- */
+  --font-display: var(--font-display), "Fraunces", serif;
   --font-body: var(--font-body), "DM Sans", sans-serif;
   --font-mono: var(--font-mono), "IBM Plex Mono", monospace;
 
-  /* ---- Ruimte: editorial, ruim ademend ---- */
+  /* ---- Space: editorial, generous breathing room ---- */
   --spacing-section-sm: 5rem;
   --spacing-section: 8rem;
   --spacing-section-lg: 11rem;
@@ -62,7 +67,7 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 500;
+    font-weight: 560;
     letter-spacing: -0.01em;
     color: var(--color-ink);
   }
@@ -73,6 +78,6 @@
 
   ::selection {
     background: var(--color-accent);
-    color: var(--color-bg);
+    color: var(--color-accent-ink);
   }
 }

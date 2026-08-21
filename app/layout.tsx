@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, DM_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Fraunces, DM_Sans, IBM_Plex_Mono } from "next/font/google";
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
 import NoiseOverlay from "../components/ui/NoiseOverlay";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
+// Variable font — full weight range (300-900) available via arbitrary
+// font-weight, not just the handful Cormorant Garamond offered. Warmer
+// and more substantial at display sizes, which is the point.
+const fraunces = Fraunces({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   style: ["normal", "italic"],
 });
 
@@ -37,7 +39,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${dmSans.variable} ${plexMono.variable} h-full`}
+      className={`${fraunces.variable} ${dmSans.variable} ${plexMono.variable} h-full`}
     >
       <body className="flex min-h-full flex-col bg-bg font-body text-ink antialiased">
         <NoiseOverlay />

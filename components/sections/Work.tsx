@@ -2,9 +2,10 @@ import Reveal from "../motion/Reveal";
 import CaseCard from "../ui/CaseCard";
 import { getLeadCases, getSupportingCases } from "../../lib/data/case-studies";
 
-// Lead cases render first, at full weight, each with its own scroll-reveal.
-// Supporting cases follow further down, visibly smaller — tier drives the
-// hierarchy, not array order (see CaseCard.tsx).
+// Lead cases render first, full-width, each with its own scroll-reveal.
+// Supporting cases follow in a grid (2-up from sm, 3-up from lg) instead of
+// stacking one per row — keeps them visibly smaller/secondary while
+// avoiding an extremely long, mostly-empty single-column scroll.
 export default function Work() {
   const leadCases = getLeadCases();
   const supportingCases = getSupportingCases();
@@ -21,10 +22,15 @@ export default function Work() {
             <CaseCard caseStudy={caseStudy} index={i} />
           </Reveal>
         ))}
-        {supportingCases.map((caseStudy, i) => (
-          <CaseCard key={caseStudy.slug} caseStudy={caseStudy} index={leadCases.length + i} />
-        ))}
       </div>
+
+      {supportingCases.length > 0 && (
+        <div className="mt-16 grid grid-cols-1 gap-x-8 gap-y-14 border-t border-border pt-16 sm:grid-cols-2 lg:grid-cols-3 lg:pt-20">
+          {supportingCases.map((caseStudy, i) => (
+            <CaseCard key={caseStudy.slug} caseStudy={caseStudy} index={leadCases.length + i} />
+          ))}
+        </div>
+      )}
     </section>
   );
 }

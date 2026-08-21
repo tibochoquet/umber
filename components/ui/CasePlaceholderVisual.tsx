@@ -1,10 +1,10 @@
-// Puur decoratief accentvlak (zie Diensten.tsx: het vierkantje naast de
-// hoofddienst) — geen case-gerelateerd component meer sinds de echte
-// case-content live staat (zie lib/data/case-studies/). Groot ghost-cijfer
-// + vlak paneel, geen gradient-kaart.
+// Purely decorative accent panel (see Diensten.tsx: the square next to the
+// primary service) — no longer case-related since real case content went
+// live (see lib/data/case-studies/). Warm accent-tinted gradient + a large
+// ghost number, rounded to match the rest of the site's image treatment.
 //
-// De bovenrand gebruikt altijd de accent-token (border-accent), nooit een
-// losse hardcoded kleur, zie app/globals.css.
+// Always pulls from the accent tokens, never a standalone hardcoded
+// colour — see app/globals.css.
 interface Props {
   titel: string;
   index: number;
@@ -15,12 +15,12 @@ export default function CasePlaceholderVisual({ titel, index, className = "" }: 
   return (
     <div
       role="img"
-      aria-label={`Decoratief accentvlak — ${titel}`}
-      className={`relative overflow-hidden border-t-2 border-accent bg-bg-raised ${className}`}
+      aria-label={`Decorative accent panel — ${titel}`}
+      className={`relative overflow-hidden rounded-2xl border-t-2 border-accent bg-gradient-to-br from-accent-soft/35 via-bg-raised to-bg-raised ${className}`}
     >
       <span
         aria-hidden="true"
-        className="absolute -bottom-[0.15em] -left-[0.05em] font-mono text-[7em] leading-none text-ink/[0.06] select-none"
+        className="absolute -bottom-[0.15em] -left-[0.05em] font-mono text-[7em] leading-none text-ink/[0.1] select-none"
       >
         {String(index + 1).padStart(2, "0")}
       </span>

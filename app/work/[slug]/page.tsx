@@ -63,7 +63,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
           bytes only load once the visitor presses play (preload="none"),
           native controls, never autoplays with sound. Falls back to a
           plain image for cases without a video source. */}
-      <div className="relative mt-12 aspect-video overflow-hidden bg-bg-raised">
+      <div className="relative mt-12 aspect-video overflow-hidden rounded-2xl bg-bg-raised">
         {caseStudy.video ? (
           <video
             controls
@@ -156,7 +156,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
       {caseStudy.gallery.length > 0 && (
         <div className="mt-12 grid grid-cols-1 gap-4 border-t border-border pt-10 sm:grid-cols-2">
           {caseStudy.gallery.map((src) => (
-            <div key={src} className="relative aspect-video overflow-hidden bg-bg-raised">
+            <div key={src} className="relative aspect-video overflow-hidden rounded-2xl bg-bg-raised">
               <Image src={src} alt={`${caseStudy.title} — still`} fill className="object-cover" sizes="(max-width: 640px) 100vw, 50vw" />
             </div>
           ))}

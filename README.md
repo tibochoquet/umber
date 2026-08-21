@@ -22,13 +22,20 @@ npm run lint     # ESLint
 
 - `app/page.tsx` — homepage, rijgt alle secties uit `components/sections/`
   aan elkaar (Hero, Diensten, Work, Over, AI-lessen, Contact)
-- `app/work/[slug]/page.tsx` — case-detailpagina, gegenereerd uit
-  `lib/data/cases.ts`
+- `app/work/[slug]/page.tsx` — case-detailpagina (video-first template),
+  gegenereerd uit `lib/data/case-studies/`. Alleen niet-draft cases krijgen
+  een route; een draft-case bestaat simpelweg niet als pagina.
 - `components/ui/` — herbruikbare bouwstenen (Button, Eyebrow, Container,
-  CaseCard, CasePlaceholderVisual, Logo, NoiseOverlay)
+  CaseCard, CasePlaceholderVisual, Logo, NoiseOverlay). CasePlaceholderVisual
+  is puur decoratief (het accentvierkantje in `Diensten.tsx`) — niets meer
+  met case-content te maken.
 - `components/motion/Reveal.tsx` — scroll-in animatiewrapper, valt terug op
   een no-op bij `prefers-reduced-motion: reduce`
-- `lib/data/` — alle bewerkbare content (diensten, cases, site-copy)
+- `lib/data/` — alle bewerkbare content (diensten, case-studies, site-copy)
+- `lib/data/case-studies/` — één bestand per case (zie `lib/types.ts` →
+  `Case`), aggregatie + helpers in `index.ts`. Die index filtert overal
+  `status: "draft"` cases eruit én gooit een build-time error als een
+  niet-draft case toch nog een letterlijke `"TODO"`-string bevat.
 - `app/globals.css` — design tokens (`@theme`-blok): kleuren, fonts,
   spacing. `--color-accent` is de enige regel die je hoeft aan te passen
   om ooit van terracotta naar een andere accentkleur te wisselen.
@@ -46,17 +53,6 @@ npm run lint     # ESLint
   stilstaand beeld in `heroPosterSrc` voor een fallback-/posterafbeelding.
   Vul hier nooit een placeholder-asset met zichtbare tekst in — dat leest
   als een bug.
-- **Cases** — `lib/data/cases.ts` bevat 5 cases, waarvan 4 fictief
-  (`isPlaceholder: true`: Atelier Noir, Kade Koffie, Veldwaarts, Hout & Huid
-  — verzonnen klantnamen, puur om de layout te tonen) en 1 echt
-  (`isPlaceholder: false`: Eigen webshop — productcontent, lopend werk van
-  de maker zelf). Fictieve cases krijgen automatisch een zichtbare
-  "Voorbeeld"-badge (`CaseCard.tsx`, case-detailpagina) zodat ze nooit voor
-  echt werk kunnen doorgaan. Zolang een case geen `afbeelding`-veld heeft,
-  toont de Work-sectie hem als typografische index-regel i.p.v. een leeg
-  beeldvlak; vul `afbeelding` in zodra er een echte foto/video-still is.
-  `CasePlaceholderVisual` wordt nu alleen nog decoratief gebruikt (het
-  vierkantje bij de hoofddienst in `Diensten.tsx`).
 - **Social-links** — `lib/data/site.ts` → `socials` wijst nog naar `#`.
 - **Contactformulier** — `components/sections/Contact.tsx` doet bewust
   niets met de ingevulde gegevens (`event.preventDefault()` + een
@@ -68,7 +64,14 @@ npm run lint     # ESLint
 
 - `prefers-reduced-motion: reduce` schakelt zowel de hero-video-autoplay
   als de scroll-reveal-animaties (`Reveal.tsx`) uit.
-- Placeholder-visuals gebruiken `role="img"` + een beschrijvend
-  `aria-label` dat expliciet vermeldt dat het een placeholder is.
+- Case-video's (`app/work/[slug]/page.tsx`) autoplayen nooit, gebruiken
+  altijd native `controls`, en laden pas bytes (`preload="none"`) zodra de
+  bezoeker zelf op play drukt.
 - Focus-states zijn zichtbaar via Tailwind's `focus-visible` + de
   accentkleur.
+- Bekende, bewuste afwijking: `--color-ink-faint` (labels, cijfers,
+  mono-tekst) haalt maar ~3.7:1 contrast tegen `--color-bg`, onder de
+  WCAG AA-norm van 4.5:1 voor normale tekst. Dat is het "laag contrast"-
+  effect dat `MarginIndex.tsx` bewust gebruikt voor de sectienummering.
+  Niet aangepast tijdens de content-integratie (zou de kleurtoken
+  site-breed veranderen) — designbeslissing, geen bug.

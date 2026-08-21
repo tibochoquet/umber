@@ -6,7 +6,7 @@ import type { Case } from "../../types";
 // `_THE_FIRST_SHOT_TRAILER.mp4` (gewijzigd 2026-01-08) plus een LinkedIn-
 // video-upload op 10 januari 2026 in Rich_Media.csv, twee dagen later — dus
 // zelfde bron-firewall, alleen dan voor de datum i.p.v. de inhoud.
-// status blijft "draft": Outcome is nog een echte TODO-vraag, geen feit.
+// status: "complete" — Outcome hieronder is nu echt, rechtstreeks van jou.
 export const theFirstShot: Case = {
   title: "The First Shot",
   slug: "the-first-shot",
@@ -24,13 +24,13 @@ export const theFirstShot: Case = {
   liveUrl: null,
   credits: [],
   tier: "lead",
-  status: "draft",
+  status: "complete",
   body: {
     context:
       "The first film project built entirely with AI-generated moving image. A one-minute cinematic piece about how fear and learned instincts for conflict create violence even without a real enemy. On an unfamiliar planet, humans fire first while the native creatures only react in self-defense — the piece asks whether conflict is something we find, or something we bring with us.",
     approach:
       "AI tools carry every stage of production: Claude and ChatGPT for the story, Kling (versions 01, 2.5 and 2.6) and Google Nano Banana for the moving image, Suno for the score, ElevenLabs v3 for voice. It marks the first time working professionally with AI-generated moving images — treating AI as a creative partner in the storytelling itself, not a shortcut around it.",
     outcome:
-      "TODO: What actually came of this — has it screened anywhere, what was the audience or peer reaction, what would you change now that you know more about AI video tools?",
+      "The project became less about producing visually impressive AI shots and more about directing AI-generated imagery toward a consistent narrative and visual language — using cinematic composition, pacing, atmosphere and storytelling to carry a theme connected to real-world conflict and war. With more experience, the focus next time would be on character consistency, emotional development, and using sound design to make the shift from peaceful curiosity to violence land harder.",
   },
 };

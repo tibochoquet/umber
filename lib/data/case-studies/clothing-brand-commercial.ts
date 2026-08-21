@@ -7,7 +7,11 @@ import type { Case } from "../../types";
 // aangeleverde video zelf "_CTRLRUE_60s_16_9_FINAL.mp4" heet, een feit van
 // het aangeleverde bestand, niet van die andere site. `year` uit de
 // bestandsdatum (2025-12-04), bevestigd door een LinkedIn-video-upload op
-// 9 december 2025 in Rich_Media.csv.
+// 9 december 2025 in Rich_Media.csv. Streetwear/graffiti-beschrijving in
+// context + summary komt rechtstreeks van jouw eigen Outcome-antwoord —
+// nieuwe info van de maker zelf, geen ander-sitebron, dus geen probleem
+// met de bron-firewall.
+// status: "complete" — Outcome hieronder is nu echt, rechtstreeks van jou.
 export const clothingBrandCommercial: Case = {
   title: "CTRL.RUE",
   slug: "clothing-brand-commercial",
@@ -18,7 +22,7 @@ export const clothingBrandCommercial: Case = {
   client: null,
   tools: [],
   summary:
-    "A full-pipeline audiovisual commercial for a fictional clothing brand, from early creative development through post-production, made as coursework.",
+    "A streetwear commercial for a fictional brand, built around graffiti-inspired visuals, vibrant colour and an urban aesthetic.",
   video: "/video/clothing-brand-commercial.mp4",
   poster: "/assets/clothing-brand-commercial/poster.jpg",
   gallery: [],
@@ -35,12 +39,13 @@ export const clothingBrandCommercial: Case = {
     { name: "Amélia Candelon", role: "Production Director" },
   ],
   tier: "supporting",
-  status: "draft",
+  status: "complete",
   body: {
-    context: "An audiovisual commercial for a fictional clothing brand, made as coursework with a full production team.",
+    context:
+      "A streetwear commercial for a fictional clothing brand, made as coursework with a full production team. Built around a bold, energetic visual identity — graffiti-inspired elements, vibrant colour and an urban aesthetic communicate the brand's attitude and character.",
     approach:
-      "Involved across the full pipeline, from the early creative phase through post-production, with responsibilities spanning directing assistance, sound design, music production, editing and colour grading — alongside a team covering direction, camera and production.",
+      "Involved across the full pipeline, from the early creative phase through post-production, with responsibilities spanning directing assistance, sound design, music production, editing and colour grading. Rather than treating shots individually, colour, editing, graffiti and composition were considered together to build one recognizable style for the brand.",
     outcome:
-      "TODO: What actually came of this — grade, screening, what worked or didn't in the final cut, what you'd change about the sound or grade with hindsight?",
+      "Looking back, the connection between the clothing and the environment could be pushed further, and the edit's pacing refined to make the commercial feel more dynamic. The project strengthened the ability to turn a brand's visual identity into a complete audiovisual concept, not just a set of individually strong shots.",
   },
 };

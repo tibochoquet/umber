@@ -3,10 +3,12 @@ import type { Case } from "../../types";
 // Bron: SOURCE TEXT uit de content-vulprompt. School-project, geen echte
 // klant — client: null. `year` uit de bestandsdatum van het aangeleverde
 // "_CHIHIRO_TIBO_LUNA_TESSA_HUGO_FINAL.mp4" (2025-10-30), bevestigd door
-// een LinkedIn-video-upload op 2 november 2025 in Rich_Media.csv.
-// status blijft "draft": Outcome is nog een echte TODO-vraag, geen feit.
+// een LinkedIn-video-upload op 2 november 2025 in Rich_Media.csv. Verhaal/
+// kleursysteem in context komt rechtstreeks van jouw eigen Outcome-
+// antwoord — nieuwe info van de maker zelf, geen ander-sitebron.
 // Video is 2:47 en weegt na compressie ~40MB, dus nog boven de 25MB-grens
 // uit de brief — zie HARVEST-REPORT.md, langer clip dan de rest.
+// status: "complete" — Outcome hieronder is nu echt, rechtstreeks van jou.
 export const musicVideoChihiro: Case = {
   title: "Chihiro — Music Video",
   slug: "music-video-chihiro",
@@ -17,7 +19,7 @@ export const musicVideoChihiro: Case = {
   client: null,
   tools: [],
   summary:
-    "A school project reinterpreting Billie Eilish's \"Chihiro\" as an original music video, shot in a single 7am-to-2am day.",
+    "A school project reinterpreting Billie Eilish's \"Chihiro\" as a music video about memory, using colour to separate warm and difficult moments from the past.",
   video: "/video/music-video-chihiro.mp4",
   poster: "/assets/music-video-chihiro/poster.jpg",
   gallery: [],
@@ -30,13 +32,13 @@ export const musicVideoChihiro: Case = {
     { name: "Clémence Crouïgneau", role: "Actor" },
   ],
   tier: "supporting",
-  status: "draft",
+  status: "complete",
   body: {
     context:
-      "A school assignment: pick a song and build an original music video around it. The team chose to reinterpret Billie Eilish's \"Chihiro\" with its own visual language and atmosphere.",
+      "A school assignment: pick a song and build an original music video around it. The team reinterpreted Billie Eilish's \"Chihiro\" as the story of a girl reflecting on different memories, with the visual language shifting depending on how she experiences each one — yellow for warm, positive memories, blue for the more difficult and melancholic ones, letting the audience read the emotional shifts without anything being explained literally. The video closes on the yellow gradually turning to blue, as positive memories become tangled with harder emotions in hindsight.",
     approach:
       "Covered writing, planning, shooting and editing as a team, with a single shoot day running from 7am to 2am.",
     outcome:
-      "TODO: What came of this — grade, screening, audience reaction, what the edit or sound design would look like with more time?",
+      "The project strengthened the ability to combine music, narrative, colour and editing to communicate emotion visually. With more time, the transitions between memories would be refined further, using more subtle visual detail to make the emotional shifts feel even more natural.",
   },
 };

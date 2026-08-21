@@ -34,7 +34,7 @@ export const site = {
     eyebrow: "Coming soon · on request",
     titel: "AI Lessons",
     tekst:
-      "Hands-on lessons on AI content and tools for teams who want to learn to do it themselves. Still in development — interested? Let me know via the contact form.",
+      "Hands-on lessons on AI content and tools for teams who want to learn to do it themselves. Still in development — interested? Get in touch.",
   },
 
   contact: {
@@ -43,9 +43,4 @@ export const site = {
     tekst: "Tell me briefly what you need help with — I'll reply personally.",
     email: "hello@umber.studio",
   },
-
-  socials: [
-    { label: "Instagram", href: "#" },
-    { label: "LinkedIn", href: "#" },
-  ],
 };

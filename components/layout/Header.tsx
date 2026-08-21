@@ -18,7 +18,7 @@ export default function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-border bg-bg">
       <Container wide className="flex items-center justify-between py-5">
         <Link href="/" className="flex items-center gap-3 text-ink">
           <Logo className="h-8 w-8 text-accent-strong" />

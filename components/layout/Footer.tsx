@@ -10,31 +10,16 @@ export default function Footer() {
         </span>
       </Link>
 
-      <div className="mt-10 flex flex-col gap-6 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap gap-x-8 gap-y-2 font-mono text-xs tracking-[0.1em] text-ink-muted uppercase">
-          <a href="#services" className="hover:text-accent-strong">
-            Services
-          </a>
-          <a href="#work" className="hover:text-accent-strong">
-            Work
-          </a>
-          <a href="#contact" className="hover:text-accent-strong">
-            Contact
-          </a>
-        </div>
-
-        <div className="flex gap-x-6 font-mono text-xs tracking-[0.1em] text-ink-muted uppercase">
-          {site.socials.map((social) => (
-            <Link
-              key={social.label}
-              href={social.href}
-              className="hover:text-accent-strong"
-              aria-label={`${social.label} (placeholder link)`}
-            >
-              {social.label}
-            </Link>
-          ))}
-        </div>
+      <div className="mt-10 flex flex-wrap gap-x-8 gap-y-2 border-t border-border pt-6 font-mono text-xs tracking-[0.1em] text-ink-muted uppercase">
+        <a href="#services" className="hover:text-ink">
+          Services
+        </a>
+        <a href="#work" className="hover:text-ink">
+          Work
+        </a>
+        <a href="#contact" className="hover:text-ink">
+          Contact
+        </a>
       </div>
 
       <p className="mt-8 font-mono text-[11px] text-ink-faint">

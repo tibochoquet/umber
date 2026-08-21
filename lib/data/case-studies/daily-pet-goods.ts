@@ -3,10 +3,12 @@ import type { Case } from "../../types";
 // Bron: eigen, geverifieerde kennis van dit project (gebouwd en beheerd
 // in een eerdere sessie van dezelfde reeks werk), aangevuld met de harvest
 // in source-material/harvest/daily-pet-goods/. Eigen webshop, geen klant.
+// `year` uit Positions.csv (LinkedIn-export): "Daily Lifegoods, Small
+// Business Owner ... Started On: Mar 2026".
 export const dailyPetGoods: Case = {
   title: "Daily Pet Goods",
   slug: "daily-pet-goods",
-  year: "TODO",
+  year: 2026,
   medium: "product",
   role: ["Design", "Development", "Content"],
   solo: true,

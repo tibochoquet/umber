@@ -1,13 +1,16 @@
 import type { Case } from "../../types";
 
-// Bron: uitsluitend de SOURCE TEXT uit de content-vulprompt. School-
-// project, geen echte klant — client: null.
-// video/poster ontbreken omdat source-material/video/music-video-chihiro.mp4
-// nooit is aangeleverd — vandaar status: "draft".
+// Bron: SOURCE TEXT uit de content-vulprompt. School-project, geen echte
+// klant — client: null. `year` uit de bestandsdatum van het aangeleverde
+// "_CHIHIRO_TIBO_LUNA_TESSA_HUGO_FINAL.mp4" (2025-10-30), bevestigd door
+// een LinkedIn-video-upload op 2 november 2025 in Rich_Media.csv.
+// status blijft "draft": Outcome is nog een echte TODO-vraag, geen feit.
+// Video is 2:47 en weegt na compressie ~40MB, dus nog boven de 25MB-grens
+// uit de brief — zie HARVEST-REPORT.md, langer clip dan de rest.
 export const musicVideoChihiro: Case = {
   title: "Chihiro — Music Video",
   slug: "music-video-chihiro",
-  year: "TODO",
+  year: 2025,
   medium: "film",
   role: ["Editing", "Sound design"],
   solo: false,
@@ -15,8 +18,8 @@ export const musicVideoChihiro: Case = {
   tools: [],
   summary:
     "A school project reinterpreting Billie Eilish's \"Chihiro\" as an original music video, shot in a single 7am-to-2am day.",
-  video: null,
-  poster: "TODO: still frame from music-video-chihiro video, once source-material/video/music-video-chihiro.mp4 is supplied.",
+  video: "/video/music-video-chihiro.mp4",
+  poster: "/assets/music-video-chihiro/poster.jpg",
   gallery: [],
   liveUrl: null,
   credits: [

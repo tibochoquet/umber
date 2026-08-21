@@ -1,17 +1,17 @@
 import type { Case } from "../../types";
 
-// Bron: uitsluitend de SOURCE TEXT uit de content-vulprompt. Dit is de
-// EERSTE prototype-scène uit het CMD-afstudeerproject, expliciet iets
-// anders dan de latere, volledige "Between Real and Made"-ervaring
-// (zie case-studies/between-real-and-made.ts) — dus geen feiten van die
-// site hierin gemengd, alleen een liveUrl-verwijzing zoals gevraagd.
-// video/poster ontbreken omdat source-material/video/music-prototype.mp4
-// nooit is aangeleverd — vandaar status: "draft", ondanks dat de Outcome
-// hieronder wel echte inhoud heeft (geen TODO nodig).
+// Bron: SOURCE TEXT uit de content-vulprompt. Dit is de EERSTE prototype-
+// scène uit het CMD-afstudeerproject, expliciet iets anders dan de latere,
+// volledige "Between Real and Made"-ervaring (zie between-real-and-made.ts)
+// — dus geen feiten van die site hierin gemengd, alleen een liveUrl-
+// verwijzing zoals gevraagd. `year` uit de bestandsdatum van het
+// aangeleverde "Eerste Prototype Af.mp4" (2026-03-10), bevestigd door een
+// LinkedIn-video-upload op 11 maart 2026 in Rich_Media.csv.
+// status: "complete" — video nu aanwezig, en de Outcome was al echt.
 export const musicPrototype: Case = {
   title: "Music Prototype",
   slug: "music-prototype",
-  year: "TODO",
+  year: 2026,
   medium: "film",
   role: ["Concept & story", "AI-generated visuals & music", "Editing", "Sound design"],
   solo: true,
@@ -19,13 +19,13 @@ export const musicPrototype: Case = {
   tools: ["Suno", "Nano Banana", "Kling 2.5", "Sora 2"],
   summary:
     "A late-night practice scene, the first prototype for a graduation project on AI's future role in music — the music keeps playing after he stops.",
-  video: null,
-  poster: "TODO: still frame from music-prototype video, once source-material/video/music-prototype.mp4 is supplied.",
+  video: "/video/music-prototype.mp4",
+  poster: "/assets/music-prototype/poster.jpg",
   gallery: [],
   liveUrl: "https://betweenrealandmade.nl",
   credits: [],
   tier: "lead",
-  status: "draft",
+  status: "complete",
   body: {
     context:
       "Part of a CMD graduation project researching how artificial intelligence might reshape the future of music and the role of the musician. This is the first audiovisual prototype from that research: a short scene of a musician practicing late at night, where the music keeps playing even after he stops.",

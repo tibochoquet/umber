@@ -1,13 +1,16 @@
 import type { Case } from "../../types";
 
-// Bron: uitsluitend de SOURCE TEXT uit de content-vulprompt (geen eigen
-// site om te scrapen). Geen enkel feit toegevoegd dat daar niet in staat.
-// video/poster ontbreken omdat source-material/video/the-first-shot.mp4
-// nooit is aangeleverd — vandaar status: "draft".
+// Bron: SOURCE TEXT uit de content-vulprompt. Geen enkel feit toegevoegd
+// dat daar niet in staat. `year` is niet uit de SOURCE TEXT (die geeft geen
+// datum) maar uit de bestandsnaam/-datum van het aangeleverde
+// `_THE_FIRST_SHOT_TRAILER.mp4` (gewijzigd 2026-01-08) plus een LinkedIn-
+// video-upload op 10 januari 2026 in Rich_Media.csv, twee dagen later — dus
+// zelfde bron-firewall, alleen dan voor de datum i.p.v. de inhoud.
+// status blijft "draft": Outcome is nog een echte TODO-vraag, geen feit.
 export const theFirstShot: Case = {
   title: "The First Shot",
   slug: "the-first-shot",
-  year: "TODO",
+  year: 2026,
   medium: "film",
   role: ["Concept & story", "AI-generated visuals, sound and voice"],
   solo: true,
@@ -15,8 +18,8 @@ export const theFirstShot: Case = {
   tools: ["Claude", "ChatGPT", "Kling 01", "Kling 2.5", "Kling 2.6", "Google Nano Banana", "Suno", "ElevenLabs v3"],
   summary:
     "A one-minute AI-generated film about how fear and inherited instincts for conflict create violence even when there is no real enemy.",
-  video: null,
-  poster: "TODO: still frame from the-first-shot video, once source-material/video/the-first-shot.mp4 is supplied.",
+  video: "/video/the-first-shot.mp4",
+  poster: "/assets/the-first-shot/poster.jpg",
   gallery: [],
   liveUrl: null,
   credits: [],

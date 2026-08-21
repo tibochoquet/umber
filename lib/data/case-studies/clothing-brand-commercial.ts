@@ -1,13 +1,17 @@
 import type { Case } from "../../types";
 
-// Bron: uitsluitend de SOURCE TEXT uit de content-vulprompt. Fictief merk,
-// coursework — geen echte klant, dus client: null (niet verzinnen).
-// video/poster ontbreken omdat source-material/video/commercial.mp4 nooit
-// is aangeleverd — vandaar status: "draft".
+// Bron: SOURCE TEXT uit de content-vulprompt. Fictief merk, coursework —
+// geen echte klant, dus client: null (niet verzinnen). Titel "CTRL.RUE" was
+// eerder alleen een vermoeden (gevonden op de oude Webflow-portfolio, zie
+// HARVEST-REPORT.md) en dus NIET overgenomen — nu bevestigd doordat de
+// aangeleverde video zelf "_CTRLRUE_60s_16_9_FINAL.mp4" heet, een feit van
+// het aangeleverde bestand, niet van die andere site. `year` uit de
+// bestandsdatum (2025-12-04), bevestigd door een LinkedIn-video-upload op
+// 9 december 2025 in Rich_Media.csv.
 export const clothingBrandCommercial: Case = {
-  title: "Fictional Clothing Brand — Commercial",
+  title: "CTRL.RUE",
   slug: "clothing-brand-commercial",
-  year: "TODO",
+  year: 2025,
   medium: "film",
   role: ["Directing Assistant", "Sound design", "Music production", "Editing", "Colour grading"],
   solo: false,
@@ -15,8 +19,8 @@ export const clothingBrandCommercial: Case = {
   tools: [],
   summary:
     "A full-pipeline audiovisual commercial for a fictional clothing brand, from early creative development through post-production, made as coursework.",
-  video: null,
-  poster: "TODO: still frame from clothing-brand-commercial video, once source-material/video/commercial.mp4 is supplied.",
+  video: "/video/clothing-brand-commercial.mp4",
+  poster: "/assets/clothing-brand-commercial/poster.jpg",
   gallery: [],
   liveUrl: null,
   credits: [

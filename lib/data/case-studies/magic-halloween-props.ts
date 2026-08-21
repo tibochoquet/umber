@@ -2,11 +2,14 @@ import type { Case } from "../../types";
 
 // Bron: geharvest van magic-halloween-props.vercel.app (zie
 // source-material/harvest/magic-halloween-props/). Klantnaam en KvK-nummer
-// staan letterlijk op de /about-pagina van de site zelf.
+// staan letterlijk op de /about-pagina van de site zelf. `year` van jou
+// bevestigd (2026). status: "draft" tot Outcome ook echt is — was eerder
+// per ongeluk "complete" met een letterlijke TODO-string in outcome, dat
+// klopte niet met hoe de film-cases behandeld worden.
 export const magicHalloweenProps: Case = {
   title: "Magic Halloween Props",
   slug: "magic-halloween-props",
-  year: "TODO",
+  year: 2026,
   medium: "product",
   role: ["Design", "Development"],
   solo: true,
@@ -20,7 +23,7 @@ export const magicHalloweenProps: Case = {
   liveUrl: "https://magic-halloween-props.vercel.app",
   credits: [],
   tier: "supporting",
-  status: "complete",
+  status: "draft",
   body: {
     context:
       "An e-commerce site for All Season Toys (Slegers import vof), a Dutch company selling premium animatronics for Halloween, haunted houses, escape rooms and professional displays.",

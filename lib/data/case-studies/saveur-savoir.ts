@@ -4,11 +4,14 @@ import type { Case } from "../../types";
 // source-material/harvest/saveursavoir/). "Saveur & Savoir" is de
 // brandnaam op de site zelf, gebouwd op Shopify (winkelwagen-cookie
 // expliciet genoemd in de cookieverklaring); geen aparte persoonsnaam
-// gevonden op contact-/voorwaardenpagina's.
+// gevonden op contact-/voorwaardenpagina's. `year` van jou bevestigd
+// (2026). status: "draft" tot Outcome ook echt is — was eerder per
+// ongeluk "complete" met een letterlijke TODO-string in outcome, dat
+// klopte niet met hoe de film-cases behandeld worden.
 export const saveurSavoir: Case = {
   title: "Saveur & Savoir",
   slug: "saveur-savoir",
-  year: "TODO",
+  year: 2026,
   medium: "web",
   role: ["Design", "Development"],
   solo: true,
@@ -22,7 +25,7 @@ export const saveurSavoir: Case = {
   liveUrl: "https://saveursavoir.nl",
   credits: [],
   tier: "supporting",
-  status: "complete",
+  status: "draft",
   body: {
     context:
       "A site built around a passion for French language and culture: French recipes (with a traditional and a Netherlands-adapted version of ingredients), translation and subtitling services between French and Dutch, French coaching and lessons, a blog, and a small Shopify-powered shop for French ingredients and products.",

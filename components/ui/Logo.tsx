@@ -6,12 +6,7 @@ interface Props {
 
 export default function Logo({ className = "" }: Props) {
   return (
-    <svg
-      viewBox="0 0 40 40"
-      className={className}
-      role="img"
-      aria-label="Umber — placeholder-logo"
-    >
+    <svg viewBox="0 0 40 40" className={className} aria-hidden="true">
       <rect x="1" y="1" width="38" height="38" rx="8" fill="none" stroke="currentColor" strokeOpacity="0.4" />
       <text
         x="50%"

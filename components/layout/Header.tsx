@@ -20,7 +20,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur">
       <Container wide className="flex items-center justify-between py-5">
-        <Link href="/" className="flex items-center gap-3 text-ink" aria-label={`${site.naam} — home`}>
+        <Link href="/" className="flex items-center gap-3 text-ink">
           <Logo className="h-8 w-8 text-accent-strong" />
           <span className="font-display text-lg tracking-wide">{site.naam}</span>
         </Link>

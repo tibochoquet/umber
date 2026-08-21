@@ -4,10 +4,10 @@ import type { Case } from "../../types";
 // in een eerdere sessie van dezelfde reeks werk), aangevuld met de harvest
 // in source-material/harvest/daily-pet-goods/. Eigen webshop, geen klant.
 // `year` uit Positions.csv (LinkedIn-export): "Daily Lifegoods, Small
-// Business Owner ... Started On: Mar 2026". status: "draft" tot Outcome
-// ook echt is — was eerder per ongeluk "complete" met een letterlijke
-// TODO-string in outcome, dat klopte niet met hoe de film-cases behandeld
-// worden.
+// Business Owner ... Started On: Mar 2026". Outcome (van jou) corrigeerde
+// een aanname in approach: dit is geen vervanging van bol.com maar een
+// tweede, directe kanaal ERNAAST — aangepast.
+// status: "complete" — Outcome hieronder is nu echt, rechtstreeks van jou.
 export const dailyPetGoods: Case = {
   title: "Daily Pet Goods",
   slug: "daily-pet-goods",
@@ -18,19 +18,20 @@ export const dailyPetGoods: Case = {
   client: null,
   tools: ["Next.js", "Tailwind CSS"],
   summary:
-    "A direct-to-consumer webshop for premium pet products: elevated feeding bowls, beds, travel gear and seasonal cooling mats for dogs and cats.",
+    "A direct-to-consumer webshop for premium pet products, built as a second channel alongside bol.com for more control over pricing and promotions.",
   video: null,
   poster: "/assets/daily-pet-goods/poster.jpg",
   gallery: [],
   liveUrl: "https://daily-pet-goods.vercel.app",
   credits: [],
   tier: "supporting",
-  status: "draft",
+  status: "complete",
   body: {
     context:
-      "A direct-to-consumer webshop for premium pet products — elevated feeding bowls, dog beds, travel accessories, and seasonal cooling mats and pools for dogs and cats.",
+      "A dedicated webshop for premium pet products — elevated feeding bowls, dog beds, travel accessories, and seasonal cooling mats and pools for dogs and cats — built alongside the brand's existing presence on bol.com, to open a direct sales channel with more control over customer experience, pricing, discounts and promotions than a marketplace allows.",
     approach:
-      "Built as a full webshop run directly rather than through a marketplace, with a real cart and checkout, category and product pages, and Dutch product content and blog writing throughout.",
-    outcome: "TODO: What actually came of this — traffic, first sales, customer feedback, what you'd build differently now?",
+      "Built as a full webshop with a real cart and checkout, category and product pages, and Dutch product content and blog writing throughout — able to offer exclusive deals and campaigns directly to customers in a way the bol.com listing can't.",
+    outcome:
+      "The project became as much about the business model as the design: the site isn't just a place to sell products, but a way to build a more direct relationship with customers and create room for repeat purchases and retention. With more time, the next step is developing the conversion strategy further — targeted promotions, email marketing, personalised offers.",
   },
 };

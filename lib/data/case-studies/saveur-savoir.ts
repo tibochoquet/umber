@@ -4,10 +4,9 @@ import type { Case } from "../../types";
 // source-material/harvest/saveursavoir/). "Saveur & Savoir" is de
 // brandnaam op de site zelf, gebouwd op Shopify (winkelwagen-cookie
 // expliciet genoemd in de cookieverklaring); geen aparte persoonsnaam
-// gevonden op contact-/voorwaardenpagina's. `year` van jou bevestigd
-// (2026). status: "draft" tot Outcome ook echt is — was eerder per
-// ongeluk "complete" met een letterlijke TODO-string in outcome, dat
-// klopte niet met hoe de film-cases behandeld worden.
+// gevonden op contact-/voorwaardenpagina's — nog steeds niet opgelost, je
+// Outcome-antwoord noemde er geen. `year` van jou bevestigd (2026).
+// status: "complete" — Outcome hieronder is nu echt, rechtstreeks van jou.
 export const saveurSavoir: Case = {
   title: "Saveur & Savoir",
   slug: "saveur-savoir",
@@ -18,19 +17,20 @@ export const saveurSavoir: Case = {
   client: "Saveur & Savoir",
   tools: ["Shopify"],
   summary:
-    "A site for a France-focused brand combining French recipes, translation and coaching services, and a small shop of French products.",
+    "An e-commerce site bringing French products to Dutch customers, balancing a distinct French identity with a familiar, accessible shopping experience.",
   video: null,
   poster: "/assets/saveur-savoir/poster.jpg",
   gallery: [],
   liveUrl: "https://saveursavoir.nl",
   credits: [],
   tier: "supporting",
-  status: "draft",
+  status: "complete",
   body: {
     context:
-      "A site built around a passion for French language and culture: French recipes (with a traditional and a Netherlands-adapted version of ingredients), translation and subtitling services between French and Dutch, French coaching and lessons, a blog, and a small Shopify-powered shop for French ingredients and products.",
+      "A site built around a passion for French language and culture: French recipes (with a traditional and a Netherlands-adapted version of ingredients), translation and subtitling services between French and Dutch, French coaching and lessons, a blog, and a small Shopify-powered shop for French ingredients and products — a dedicated platform where the products keep their French identity while staying accessible to Dutch customers.",
     approach:
-      "Structured around four offerings — services, recipes, shop and blog — with recipes designed to work both authentically and with Dutch-available substitute ingredients, and the shop scoped to grow alongside them.",
-    outcome: "TODO: What actually came of this — traffic, orders, client feedback, what you'd build differently now?",
+      "Structured around four offerings — services, recipes, shop and blog — with recipes designed to work both authentically and with Dutch-available substitute ingredients, and the shop scoped to grow alongside them. The central tension throughout: keep the French identity front and centre without making discovery or checkout feel foreign.",
+    outcome:
+      "The project was as much about balancing branding, storytelling and usability as it was about the shop itself. With more time, the next step is developing the marketing and content strategy further — leaning into the origin and authenticity of the products through storytelling and targeted campaigns, to strengthen the brand and bring customers back.",
   },
 };

@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# content-fill working material: raw scrapes + harvest/optimize scripts.
+# Processed assets that ship live in /public/assets/, not here.
+/source-material/

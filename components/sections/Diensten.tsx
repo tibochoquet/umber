@@ -20,7 +20,7 @@ export default function Diensten() {
               <p className="mt-6 max-w-md text-base leading-relaxed text-ink-muted lg:text-lg">{primair.omschrijving}</p>
             </div>
             <CasePlaceholderVisual
-              caseStudy={{ titel: primair.titel }}
+              titel={primair.titel}
               index={0}
               className="aspect-square lg:col-span-2 lg:col-start-11"
             />

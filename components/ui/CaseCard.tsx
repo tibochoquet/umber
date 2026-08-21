@@ -1,20 +1,27 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { CaseStudy } from "../../lib/types";
+import type { Case, CaseMedium } from "../../lib/types";
 
 interface Props {
-  caseStudy: CaseStudy;
+  caseStudy: Case;
   index: number;
-  titleClassName?: string;
 }
 
-// Typografische index-regel i.p.v. een leeg beeldvlak: categorie-label,
-// optioneel een echte afbeelding (alleen als caseStudy.afbeelding gezet
-// is), titel, korte omschrijving en een dunne scheidingslijn erboven.
-// Fictieve voorbeeldcases (isPlaceholder: true) krijgen een zichtbare
-// "Voorbeeld"-badge zodat ze nooit voor echt werk kunnen doorgaan.
-export default function CaseCard({ caseStudy, index, titleClassName = "text-2xl sm:text-3xl" }: Props) {
-  const nummer = String(index + 1).padStart(2, "0");
+const mediumLabel: Record<CaseMedium, string> = {
+  film: "Film",
+  web: "Website",
+  product: "Product",
+  research: "Research",
+};
+
+// Index-row shared by the homepage Work section and could be reused
+// elsewhere: number, medium + year, poster (every case has one — a
+// video-first case shows a small play indicator over it), title, summary.
+// Sizing is driven by tier, not by position in the array — every "lead"
+// case gets full weight, every "supporting" case stays smaller.
+export default function CaseCard({ caseStudy, index }: Props) {
+  const number = String(index + 1).padStart(2, "0");
+  const isLead = caseStudy.tier === "lead";
 
   return (
     <Link
@@ -23,34 +30,46 @@ export default function CaseCard({ caseStudy, index, titleClassName = "text-2xl 
     >
       <div className="flex items-start gap-4 sm:gap-6">
         <span aria-hidden="true" className="pt-1 font-mono text-xs text-ink-faint">
-          {nummer}
+          {number}
         </span>
 
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="font-mono text-xs tracking-[0.15em] text-accent-strong uppercase">
-              {caseStudy.type === "content" ? "AI-productcontent" : "Website"}
-            </span>
-            {caseStudy.isPlaceholder && (
-              <span className="rounded-full border border-border-strong px-2 py-0.5 font-mono text-[10px] tracking-[0.15em] text-ink-faint uppercase">
-                Voorbeeld
+          <div className="flex flex-wrap items-center gap-3 font-mono text-xs tracking-[0.15em] uppercase">
+            <span className="text-accent-strong">{mediumLabel[caseStudy.medium]}</span>
+            {caseStudy.year !== "TODO" && <span className="text-ink-faint">{caseStudy.year}</span>}
+          </div>
+
+          <div
+            className={`relative mt-5 overflow-hidden bg-bg-raised ${isLead ? "aspect-video" : "aspect-[4/3]"}`}
+          >
+            <Image
+              src={caseStudy.poster}
+              alt={caseStudy.title}
+              fill
+              className="object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]"
+              sizes={isLead ? "(max-width: 1024px) 100vw, 90vw" : "(max-width: 1024px) 100vw, 45vw"}
+            />
+            {caseStudy.video && (
+              <span
+                aria-hidden="true"
+                className="absolute right-3 bottom-3 flex h-9 w-9 items-center justify-center rounded-full bg-bg/85 backdrop-blur-sm"
+              >
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" className="ml-0.5 text-ink">
+                  <path d="M6 4.5v15l13-7.5-13-7.5z" />
+                </svg>
               </span>
             )}
           </div>
 
-          {caseStudy.afbeelding && (
-            <div className="relative mt-5 aspect-[16/9] overflow-hidden">
-              <Image src={caseStudy.afbeelding} alt={caseStudy.titel} fill className="object-cover" />
-            </div>
-          )}
-
           <h3
-            className={`mt-3 text-ink underline decoration-transparent underline-offset-4 transition-colors duration-200 group-hover:text-accent-strong group-hover:decoration-accent-strong ${titleClassName}`}
+            className={`mt-4 text-ink underline decoration-transparent underline-offset-4 transition-colors duration-200 group-hover:text-accent-strong group-hover:decoration-accent-strong ${
+              isLead ? "text-3xl sm:text-4xl lg:text-5xl" : "text-xl sm:text-2xl"
+            }`}
           >
-            {caseStudy.titel}
+            {caseStudy.title}
           </h3>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-muted sm:text-base">
-            {caseStudy.omschrijving}
+          <p className={`mt-2 max-w-xl text-ink-muted ${isLead ? "text-base sm:text-lg" : "text-sm"}`}>
+            {caseStudy.summary}
           </p>
         </div>
       </div>

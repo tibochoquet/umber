@@ -44,26 +44,30 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
   const hasTeam = !caseStudy.solo && caseStudy.credits.length > 0;
 
   return (
-    <Container className="max-w-3xl py-24">
-      <Link href="/#work" className="font-mono text-xs tracking-[0.1em] text-ink-muted uppercase hover:text-accent-strong">
-        ← All work
-      </Link>
+    <>
+      <Container className="max-w-3xl pt-24">
+        <Link href="/#work" className="font-mono text-xs tracking-[0.1em] text-ink-muted uppercase hover:text-accent-strong">
+          ← All work
+        </Link>
 
-      <div className="mt-8 flex flex-wrap items-center gap-4">
-        <Eyebrow>{mediumLabel[caseStudy.medium]}</Eyebrow>
-        {caseStudy.year !== "TODO" && (
-          <span className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">{caseStudy.year}</span>
-        )}
-      </div>
+        <div className="mt-8 flex flex-wrap items-center gap-4">
+          <Eyebrow>{mediumLabel[caseStudy.medium]}</Eyebrow>
+          {caseStudy.year !== "TODO" && (
+            <span className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">{caseStudy.year}</span>
+          )}
+        </div>
 
-      <h1 className="mt-6 text-4xl sm:text-5xl">{caseStudy.title}</h1>
-      <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-muted">{caseStudy.summary}</p>
+        <h1 className="mt-6 text-4xl sm:text-5xl">{caseStudy.title}</h1>
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-muted">{caseStudy.summary}</p>
+      </Container>
 
       {/* Video-first: poster shown immediately (no layout shift), video
           bytes only load once the visitor presses play (preload="none"),
           native controls, never autoplays with sound. Falls back to a
-          plain image for cases without a video source. */}
-      <div className="relative mt-12 aspect-video overflow-hidden rounded-2xl bg-bg-raised">
+          plain image for cases without a video source. Full-bleed, no
+          rounded corners — a 1900px-wide video in a rounded box read as
+          the most template-ish thing left on the site. */}
+      <div className="relative mt-12 aspect-video w-full bg-bg-raised">
         {caseStudy.video ? (
           <video
             controls
@@ -80,88 +84,90 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
             alt={caseStudy.title}
             fill
             className="object-cover"
-            sizes="(max-width: 1024px) 100vw, 768px"
+            sizes="100vw"
             priority
           />
         )}
       </div>
 
-      {/* Meta */}
-      <dl className="mt-16 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
-        <div>
-          <dt className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Role</dt>
-          <dd className="mt-2 text-sm text-ink">{caseStudy.role.join(", ")}</dd>
-        </div>
-        {caseStudy.client && (
+      <Container className="max-w-3xl pb-24">
+        {/* Meta */}
+        <dl className="mt-16 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
           <div>
-            <dt className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Client</dt>
-            <dd className="mt-2 text-sm text-ink">{caseStudy.client}</dd>
+            <dt className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Role</dt>
+            <dd className="mt-2 text-sm text-ink">{caseStudy.role.join(", ")}</dd>
           </div>
-        )}
-        {caseStudy.tools.length > 0 && (
-          <div>
-            <dt className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Tools</dt>
-            <dd className="mt-2 text-sm text-ink">{caseStudy.tools.join(", ")}</dd>
-          </div>
-        )}
-        {caseStudy.liveUrl && (
-          <div>
-            <dt className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Site</dt>
-            <dd className="mt-2 text-sm">
-              <a
-                href={caseStudy.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-accent-strong underline decoration-transparent underline-offset-4 hover:decoration-accent-strong"
-              >
-                Visit ↗
-              </a>
-            </dd>
-          </div>
-        )}
-      </dl>
-
-      {/* Credits — team projects only. Solo work states the role above and stops there. */}
-      {hasTeam && (
-        <div className="mt-16">
-          <p className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Credits</p>
-          <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
-            {caseStudy.credits.map((credit) => (
-              <li key={`${credit.name}-${credit.role}`} className="flex items-baseline justify-between gap-4 text-sm">
-                <span className="text-ink">{credit.name}</span>
-                <span className="text-right text-ink-muted">{credit.role}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {/* Body: Context, Approach, Outcome */}
-      <div className="mt-20 space-y-10">
-        <div>
-          <p className="font-mono text-xs tracking-[0.15em] text-accent-strong uppercase">Context</p>
-          <p className="mt-3 text-base leading-relaxed text-ink-muted">{caseStudy.body.context}</p>
-        </div>
-        <div>
-          <p className="font-mono text-xs tracking-[0.15em] text-accent-strong uppercase">Approach</p>
-          <p className="mt-3 text-base leading-relaxed text-ink-muted">{caseStudy.body.approach}</p>
-        </div>
-        <div>
-          <p className="font-mono text-xs tracking-[0.15em] text-accent-strong uppercase">Outcome</p>
-          <p className="mt-3 text-base leading-relaxed text-ink-muted">{caseStudy.body.outcome}</p>
-        </div>
-      </div>
-
-      {/* Gallery — only rendered when a case actually has extra images. */}
-      {caseStudy.gallery.length > 0 && (
-        <div className="mt-20 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {caseStudy.gallery.map((src) => (
-            <div key={src} className="relative aspect-video overflow-hidden rounded-2xl bg-bg-raised">
-              <Image src={src} alt={`${caseStudy.title} — still`} fill className="object-cover" sizes="(max-width: 640px) 100vw, 50vw" />
+          {caseStudy.client && (
+            <div>
+              <dt className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Client</dt>
+              <dd className="mt-2 text-sm text-ink">{caseStudy.client}</dd>
             </div>
-          ))}
+          )}
+          {caseStudy.tools.length > 0 && (
+            <div>
+              <dt className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Tools</dt>
+              <dd className="mt-2 text-sm text-ink">{caseStudy.tools.join(", ")}</dd>
+            </div>
+          )}
+          {caseStudy.liveUrl && (
+            <div>
+              <dt className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Site</dt>
+              <dd className="mt-2 text-sm">
+                <a
+                  href={caseStudy.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-accent-strong underline decoration-transparent underline-offset-4 hover:decoration-accent-strong"
+                >
+                  Visit ↗
+                </a>
+              </dd>
+            </div>
+          )}
+        </dl>
+
+        {/* Credits — team projects only. Solo work states the role above and stops there. */}
+        {hasTeam && (
+          <div className="mt-16">
+            <p className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Credits</p>
+            <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
+              {caseStudy.credits.map((credit) => (
+                <li key={`${credit.name}-${credit.role}`} className="flex items-baseline justify-between gap-4 text-sm">
+                  <span className="text-ink">{credit.name}</span>
+                  <span className="text-right text-ink-muted">{credit.role}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {/* Body: Context, Approach, Outcome */}
+        <div className="mt-20 space-y-10">
+          <div>
+            <p className="font-mono text-xs tracking-[0.15em] text-accent-strong uppercase">Context</p>
+            <p className="mt-3 text-base leading-relaxed text-ink-muted">{caseStudy.body.context}</p>
+          </div>
+          <div>
+            <p className="font-mono text-xs tracking-[0.15em] text-accent-strong uppercase">Approach</p>
+            <p className="mt-3 text-base leading-relaxed text-ink-muted">{caseStudy.body.approach}</p>
+          </div>
+          <div>
+            <p className="font-mono text-xs tracking-[0.15em] text-accent-strong uppercase">Outcome</p>
+            <p className="mt-3 text-base leading-relaxed text-ink-muted">{caseStudy.body.outcome}</p>
+          </div>
         </div>
-      )}
-    </Container>
+
+        {/* Gallery — only rendered when a case actually has extra images. */}
+        {caseStudy.gallery.length > 0 && (
+          <div className="mt-20 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {caseStudy.gallery.map((src) => (
+              <div key={src} className="relative aspect-video overflow-hidden rounded-2xl bg-bg-raised">
+                <Image src={src} alt={`${caseStudy.title} — still`} fill className="object-cover" sizes="(max-width: 640px) 100vw, 50vw" />
+              </div>
+            ))}
+          </div>
+        )}
+      </Container>
+    </>
   );
 }

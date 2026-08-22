@@ -17,7 +17,7 @@ export default function Diensten() {
   const opAanvraag = services.find((s) => s.tier === "onRequest")!;
 
   return (
-    <section id="services">
+    <section id="services" className="bg-bg-raised">
       <Container wide>
         <p className="pt-section-sm pb-8 font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Services</p>
 

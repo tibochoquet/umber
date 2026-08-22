@@ -9,11 +9,14 @@ export const services: Service[] = [
     titel: "AI Product Content",
     omschrijving:
       "Videos and images for webshops and brands — content made to sell, not just to look good.",
+    // TODO (Tibo): real starting price — see CONTENT-TODO.md.
+    vanafPrijs: "TODO",
   },
   {
     tier: "secondary",
     titel: "Websites & Landing Pages",
     omschrijving: "Fast, considered sites and landing pages that live up to the content they carry.",
+    vanafPrijs: "TODO",
   },
   {
     tier: "onRequest",
@@ -21,5 +24,6 @@ export const services: Service[] = [
     // "By arrangement" already lives in the "03 — By arrangement" label
     // (Diensten.tsx) — stating it again here duplicated the phrase.
     omschrijving: "For problems that don't fit a standard box.",
+    vanafPrijs: "TODO",
   },
 ];

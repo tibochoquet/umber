@@ -38,6 +38,12 @@ export const site = {
     ],
   },
 
+  // Short version of over.tekst[0]'s core claim, surfaced right under the
+  // hero instead of staying buried on the About section further down —
+  // it's the one argument that separates this from every other AI
+  // showreel. Same words, just the load-bearing clause on its own.
+  proof: "I run my own webshop — every technique I use for clients, I've tested on my own products first.",
+
   // Demoted from a homepage nav item + band to one line at the bottom of
   // the Services page — a nav link to something still in development cost
   // more trust than the interest it generated. Phrased as an inquiry
@@ -55,8 +61,10 @@ export const site = {
     whatIAsk: "TODO — what you need from a lead before starting",
   },
 
-  // Shared with the Services page starting-price slots. TODO (Tibo): a
-  // real figure — see CONTENT-TODO.md.
+  // A general project-minimum figure for the Contact section — separate
+  // from the per-service "From — €X" slots on the Services page
+  // (lib/data/services.ts), which are more specific. Both need real
+  // numbers. TODO (Tibo): see CONTENT-TODO.md.
   pricing: {
     startingAt: "TODO — starting price or project minimum",
   },

@@ -4,6 +4,16 @@ export interface Service {
   tier: ServiceTier;
   titel: string;
   omschrijving: string;
+  /** "From €X" or similar — real value TODO, see CONTENT-TODO.md. */
+  vanafPrijs: string;
+}
+
+/** A step in the "How it works" sequence on the Services page. */
+export interface ProcessStep {
+  stap: string;
+  titel: string;
+  omschrijving: string;
+  tijdlijn: string;
 }
 
 // ---------------------------------------------------------------------

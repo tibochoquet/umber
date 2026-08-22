@@ -22,7 +22,14 @@ const sections = [
 export default function MarginIndex() {
   const [active, setActive] = useState(sections[0].id);
 
+  // A rail with one or two numbers on it doesn't orient anyone — it's
+  // just floating marks next to whatever thin content that page has. Only
+  // worth showing once there's an actual sequence to move through.
+  const showRail = sections.length >= 3;
+
   useEffect(() => {
+    if (!showRail) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -40,7 +47,9 @@ export default function MarginIndex() {
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [showRail]);
+
+  if (!showRail) return null;
 
   return (
     <nav

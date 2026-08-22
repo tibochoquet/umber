@@ -36,6 +36,24 @@ export default function Contact() {
             {copied ? "Copied" : "Copy"}
           </button>
         </div>
+
+        {/* What a buyer actually needs at the point of contact, not just
+            an address to send mail to. Values are TODO placeholders —
+            see CONTENT-TODO.md. */}
+        <div className="mt-20 grid grid-cols-1 gap-10 sm:grid-cols-3">
+          <div>
+            <p className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Response time</p>
+            <p className="mt-3 text-sm text-ink-faint italic">{site.contact.responseTime}</p>
+          </div>
+          <div>
+            <p className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">What I&apos;ll ask for</p>
+            <p className="mt-3 text-sm text-ink-faint italic">{site.contact.whatIAsk}</p>
+          </div>
+          <div>
+            <p className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Projects start at</p>
+            <p className="mt-3 text-sm text-ink-faint italic">{site.pricing.startingAt}</p>
+          </div>
+        </div>
       </Container>
     </section>
   );

@@ -50,5 +50,14 @@ export const site = {
     titel: "Let's start a project.",
     tekst: "Tell me briefly what you need help with — I'll reply personally.",
     email: "hello@umber.studio",
+    // TODO (Tibo): real values needed — see CONTENT-TODO.md.
+    responseTime: "TODO — usual reply time",
+    whatIAsk: "TODO — what you need from a lead before starting",
+  },
+
+  // Shared with the Services page starting-price slots. TODO (Tibo): a
+  // real figure — see CONTENT-TODO.md.
+  pricing: {
+    startingAt: "TODO — starting price or project minimum",
   },
 };

@@ -1,6 +1,8 @@
 # Content TODO
 
-[ ] Replace temporary hero video (BRAM prototype clip)
+[ ] Hero now plays a shuffled mix of 8 AI-generated clips
+    (public/video/header-mix/) instead of one fixed video — deliberate,
+    not a placeholder. Raw sources in source-material/video/header-mix-source/.
 
 Case data lives in `lib/data/case-studies/<slug>.ts`.
 

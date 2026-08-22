@@ -1,31 +1,31 @@
 @import "tailwindcss";
 
 /*
-  Umber is a warm, light editorial brand — no light/dark-mode toggle.
+  Umber is a dark, warm editorial brand — no light/dark-mode toggle.
   All colours live in one @theme block; --color-accent is the one line
   you'd ever touch to swap terracotta for another accent colour.
 
-  Contrast checked against WCAG AA (4.5:1 for normal text): ink 15.1:1,
-  ink-muted 8.1:1, ink-faint 5.6:1, accent-strong 6.4:1 — all against
-  --color-bg. --color-accent itself sits at ~4.2:1 and is only ever used
-  for borders/fills, never as text colour (see CaseCard/EditorialHero-
-  style border-accent usage) — accent-strong is the text-safe variant.
+  Contrast checked against WCAG AA (4.5:1 for normal text) against
+  --color-bg: ink 15.1:1, ink-muted 8.3:1, ink-faint 5.5:1,
+  accent-strong 8.2:1, accent 5.9:1. --color-accent-soft is only ever
+  used for non-text fills/lines (never as text colour), so it isn't
+  held to the text ratio.
 */
 @theme {
   /* ---- Colour ---- */
-  --color-bg: #faf6ef;
-  --color-bg-raised: #f1e6d3;
-  --color-bg-raised-hover: #e9d9bf;
-  --color-ink: #251f1b;
-  --color-ink-muted: #57493a;
-  --color-ink-faint: #6f604e;
-  --color-border: #e4d7c3;
-  --color-border-strong: #d2bfa0;
+  --color-bg: #1b1512;
+  --color-bg-raised: #251e19;
+  --color-bg-raised-hover: #2f2620;
+  --color-ink: #f3e9dc;
+  --color-ink-muted: #c3ac91;
+  --color-ink-faint: #9c8b76;
+  --color-border: #3a2f27;
+  --color-border-strong: #4d3f34;
 
-  --color-accent: #c1552a;
-  --color-accent-strong: #96401c;
-  --color-accent-soft: #e0a37c;
-  --color-accent-ink: #fdf1e7;
+  --color-accent: #d97a4d;
+  --color-accent-strong: #f0996b;
+  --color-accent-soft: #8a4a2c;
+  --color-accent-ink: #1e1712;
 
   /* ---- Typography ---- */
   --font-display: var(--font-display), "Fraunces", serif;

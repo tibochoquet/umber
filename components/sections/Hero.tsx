@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import Button from "../ui/Button";
 import { site } from "../../lib/data/site";
@@ -10,15 +11,45 @@ import { site } from "../../lib/data/site";
 // tot onleesbare wraptekst leidt.
 const [titelGroot, titelKlein] = site.hero.titel.split(" — ");
 
+function shuffled<T>(items: T[]): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
 export default function Hero() {
   const shouldReduceMotion = useReducedMotion();
-  const showVideo = Boolean(site.heroVideoSrc) && !shouldReduceMotion;
+
+  // Shuffled client-side, after mount, so every visit gets a different
+  // running order without a server/client hydration mismatch (server and
+  // first client render both show the poster only; the mix starts once
+  // mounted). Same shuffled order then loops for the rest of the visit —
+  // it doesn't need to reshuffle mid-session, just differ visit to visit.
+  const [playlist, setPlaylist] = useState<string[] | null>(null);
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    // Math.random() can only run post-mount here — computing it during
+    // render (even as a lazy useState initializer) would execute on the
+    // server too and bake one random order into the SSR HTML, which then
+    // mismatches whatever the client computes on hydration.
+    if (site.heroVideoClips.length > 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setPlaylist(shuffled(site.heroVideoClips));
+    }
+  }, []);
+
+  const showVideo = Boolean(playlist) && !shouldReduceMotion;
 
   return (
     <section id="hero" className="relative min-h-[100vh] overflow-hidden">
-      {/* Posterbeeld: alleen renderen als er echt een pad is ingevuld. Geen
-          poster ingevuld (huidige staat) = gewoon de merkkleur (bg-bg),
-          nooit een placeholder-asset met zichtbare tekst. */}
+      {/* Basislaag: altijd aanwezig als er een poster is ingevuld — niet
+          alleen de prefers-reduced-motion fallback, maar ook wat er even
+          doorschijnt tussen twee clips in de mix terwijl de volgende
+          buffert. Nooit een placeholder-asset met zichtbare tekst. */}
       {site.heroPosterSrc && (
         <div
           className="absolute inset-0"
@@ -26,26 +57,24 @@ export default function Hero() {
         />
       )}
 
-      {showVideo && (
+      {showVideo && playlist && (
         <video
+          key={playlist[index]}
           autoPlay
           muted
-          loop
           playsInline
-          preload="none"
-          poster={site.heroPosterSrc ?? undefined}
+          preload="auto"
+          onEnded={() => setIndex((i) => (i + 1) % playlist.length)}
           className="absolute inset-0 h-full w-full object-cover"
         >
-          {site.heroVideoSrcWebm && <source src={site.heroVideoSrcWebm} type="video/webm" />}
-          {site.heroVideoSrc && <source src={site.heroVideoSrc} type="video/mp4" />}
+          <source src={playlist[index]} type="video/mp4" />
         </video>
       )}
 
-      {/* Full wash (bg/90→bg/10) was tuned for an empty hero and hides the
-          video entirely. Lighter + shorter so the footage still reads, but
-          the headline (crosses the dark guitar/silhouette) and the CTA
-          block (sits on the darkest part of the frame, bottom-right) stay
-          legible without it. */}
+      {/* Dark wash — from-bg is now the dark umber background colour, so
+          this automatically reads as a dark gradient rather than a light
+          one. Keeps the headline legible over whichever clip is playing
+          without flattening the footage the way a heavier wash would. */}
       <div className="absolute inset-0 bg-gradient-to-t from-bg/80 via-bg/25 to-transparent" />
 
       {/* Eén verticale flow i.p.v. een gedeelde grid-rij: de subline/CTA-blok

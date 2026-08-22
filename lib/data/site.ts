@@ -4,12 +4,21 @@
 export const site = {
   naam: "Umber",
 
-  // TEMPORARY: BRAM prototype clip used as hero placeholder.
-  // Replace once a dedicated hero piece exists. Source: an 8s atmospheric
-  // segment cut from source-material/video/Eerste Prototype Af.mp4 (the
-  // same footage as the music-prototype case and betweenrealandmade.nl).
-  heroVideoSrc: "/video/hero.mp4" as string | null,
-  heroVideoSrcWebm: "/video/hero.webm" as string | null,
+  // A mix of AI-generated clips, played back-to-back in a random order
+  // that reshuffles on every visit — see components/sections/Hero.tsx.
+  // heroPosterSrc is a frame from alien-forest.mp4, shown before the
+  // shuffle picks a starting clip and as the static prefers-reduced-motion
+  // fallback.
+  heroVideoClips: [
+    "/video/header-mix/alien-forest.mp4",
+    "/video/header-mix/alien-cry.mp4",
+    "/video/header-mix/riverbank.mp4",
+    "/video/header-mix/aerial-river.mp4",
+    "/video/header-mix/train-night.mp4",
+    "/video/header-mix/jazz-bar.mp4",
+    "/video/header-mix/nightclub.mp4",
+    "/video/header-mix/guitar-ai.mp4",
+  ] as string[],
   heroPosterSrc: "/assets/hero-poster.jpg" as string | null,
 
   hero: {

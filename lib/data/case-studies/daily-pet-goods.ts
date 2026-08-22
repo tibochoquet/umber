@@ -24,7 +24,10 @@ export const dailyPetGoods: Case = {
   gallery: [],
   liveUrl: "https://daily-pet-goods.vercel.app",
   credits: [],
-  tier: "supporting",
+  // Promoted to lead/"main projects" carousel, first in the running
+  // order — it's the direct proof of the "I run my own webshop" claim
+  // surfaced on the homepage (Proof.tsx), so it leads.
+  tier: "lead",
   status: "complete",
   body: {
     context:

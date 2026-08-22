@@ -1,9 +1,11 @@
 import CaseCard from "../ui/CaseCard";
+import CaseCarousel from "../ui/CaseCarousel";
 import { getLeadCases, getSupportingCases } from "../../lib/data/case-studies";
 
-// Lead cases render first, full-width. Supporting cases follow in a grid
-// (2-up from sm, 3-up from lg) instead of stacking one per row — keeps them
-// visibly smaller/secondary while avoiding an extremely long, mostly-empty
+// Lead ("main") cases run as an auto-advancing, draggable carousel —
+// CaseCarousel.tsx. Supporting cases follow in a grid (2-up from sm, 3-up
+// from lg) instead of stacking one per row — keeps them visibly
+// smaller/secondary while avoiding an extremely long, mostly-empty
 // single-column scroll.
 export default function Work() {
   const leadCases = getLeadCases();
@@ -15,11 +17,7 @@ export default function Work() {
         Work — a selection
       </p>
 
-      <div>
-        {leadCases.map((caseStudy, i) => (
-          <CaseCard key={caseStudy.slug} caseStudy={caseStudy} index={i} />
-        ))}
-      </div>
+      <CaseCarousel cases={leadCases} />
 
       {supportingCases.length > 0 && (
         <div className="mt-16 grid grid-cols-1 gap-x-8 gap-y-14 border-t border-border pt-16 sm:grid-cols-2 lg:grid-cols-3 lg:pt-20">

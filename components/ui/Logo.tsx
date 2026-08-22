@@ -1,24 +1,21 @@
-// Placeholder-wordmark tot het echte logo is aangeleverd. Vervang dit
-// component zodra het echte logo binnen is (zie README.md).
+import Image from "next/image";
+
 interface Props {
   className?: string;
 }
 
+// Cropped from the real logo lockup, cream extracted onto a transparent
+// background so it drops cleanly onto the dark theme — see
+// source-material/brand/ for the original full lockup and the crop.
 export default function Logo({ className = "" }: Props) {
   return (
-    <svg viewBox="0 0 40 40" className={className} aria-hidden="true">
-      <rect x="1" y="1" width="38" height="38" rx="8" fill="none" stroke="currentColor" strokeOpacity="0.4" />
-      <text
-        x="50%"
-        y="54%"
-        textAnchor="middle"
-        dominantBaseline="middle"
-        fontFamily="Georgia, 'Times New Roman', serif"
-        fontSize="20"
-        fill="currentColor"
-      >
-        U
-      </text>
-    </svg>
+    <Image
+      src="/assets/logo-mark.png"
+      alt=""
+      aria-hidden="true"
+      width={444}
+      height={459}
+      className={`object-contain ${className}`}
+    />
   );
 }

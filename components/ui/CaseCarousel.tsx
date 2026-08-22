@@ -1,8 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import useEmblaCarousel from "embla-carousel-react";
-import Autoplay from "embla-carousel-autoplay";
+import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Case, CaseMedium } from "../../lib/types";
@@ -14,7 +13,7 @@ const mediumLabel: Record<CaseMedium, string> = {
   research: "Research",
 };
 
-const emblaOptions = { loop: true, align: "start" as const };
+const SPEED_PX_PER_FRAME = 0.6;
 
 function PlayBadge() {
   return (
@@ -29,107 +28,181 @@ function PlayBadge() {
   );
 }
 
-// Moves on its own, pauses the instant the pointer is anywhere over it
-// (stopOnMouseEnter) and picks back up when it leaves (stopOnInteraction:
-// false — without that pairing, autoplay stops for good after the first
-// hover/drag instead of resuming). loop:true plus embla's own drag
-// handling covers both "auto-advances" and "can also drag" in one plugin
-// rather than hand-rolling scroll math.
+// A true marquee, not a slide-then-pause carousel: the track scrolls
+// continuously (native overflow-x scroll position, not a CSS animation —
+// that's what lets drag, native touch/trackpad scroll, and the slider all
+// manipulate the exact same position without fighting each other) and
+// only ever stops for a real reason — the pointer is over it, a drag is
+// in progress, or prefers-reduced-motion. The case list is rendered
+// twice back to back; once the track scrolls past one full set's width
+// it silently jumps back by that width, which is invisible since the
+// next frame is identical to the one nine cards ago.
 export default function CaseCarousel({ cases }: { cases: Case[] }) {
-  // Lazy useState initializer: created once per component instance (not
-  // module scope, so multiple carousels on a page wouldn't share one
-  // Autoplay instance) and stable across re-renders (not recreated inline
-  // on every render, which reset stopOnMouseEnter's internal state — see
-  // emblaOptions above for the fuller explanation).
-  const [emblaPlugins] = useState(() => [
-    Autoplay({
-      delay: 3500,
-      stopOnInteraction: false,
-      stopOnMouseEnter: true,
-      // Default root is just the embla viewport, which excludes the
-      // slider rendered below it — hovering the slider to drag it
-      // wouldn't pause autoplay otherwise, and the two would fight over
-      // the scroll position. Its parent wraps both.
-      rootNode: (emblaRoot) => emblaRoot.parentElement,
-    }),
-  ]);
-  const [emblaRef, emblaApi] = useEmblaCarousel(emblaOptions, emblaPlugins);
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  // Snap count, not cases.length — loop:true reorders embla's internal
-  // snap list, so it doesn't always match the source array 1:1.
-  const [snapCount, setSnapCount] = useState(cases.length);
+  const shouldReduceMotion = useReducedMotion();
+  const trackRef = useRef<HTMLDivElement>(null);
+  const setWidthRef = useRef(0);
+  const pausedRef = useRef(false);
+  const draggingRef = useRef(false);
+  const draggedRef = useRef(false);
+  const dragStartXRef = useRef(0);
+  const dragStartScrollRef = useRef(0);
+  const [progress, setProgress] = useState(0);
+
+  const doubled = [...cases, ...cases];
 
   useEffect(() => {
-    if (!emblaApi) return;
-    const onSelect = () => setSelectedIndex(emblaApi.selectedScrollSnap());
-    emblaApi.on("select", onSelect);
-    onSelect();
-    // emblaApi only exists once embla has mounted and computed its snap
-    // list — there's no render-time value to derive this from.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setSnapCount(emblaApi.scrollSnapList().length);
-    return () => {
-      emblaApi.off("select", onSelect);
-    };
-  }, [emblaApi]);
+    const el = trackRef.current;
+    if (!el) return;
 
-  const handleSliderChange = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => emblaApi?.scrollTo(Number(e.target.value)),
-    [emblaApi]
-  );
+    function measure() {
+      setWidthRef.current = el!.scrollWidth / 2;
+    }
+    measure();
+
+    const resizeObserver = new ResizeObserver(measure);
+    resizeObserver.observe(el);
+    return () => resizeObserver.disconnect();
+  }, [cases]);
+
+  function normalize() {
+    const el = trackRef.current;
+    const setWidth = setWidthRef.current;
+    if (!el || setWidth <= 0) return;
+    if (el.scrollLeft >= setWidth) el.scrollLeft -= setWidth;
+    else if (el.scrollLeft < 0) el.scrollLeft += setWidth;
+    setProgress(el.scrollLeft / setWidth);
+  }
+
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el || shouldReduceMotion) return;
+    let raf: number;
+    function tick() {
+      if (el && !pausedRef.current && !draggingRef.current) {
+        el.scrollLeft += SPEED_PX_PER_FRAME;
+        normalize();
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [shouldReduceMotion]);
+
+  function applyDrag(clientX: number) {
+    if (!trackRef.current) return;
+    const dx = clientX - dragStartXRef.current;
+    if (Math.abs(dx) > 3) draggedRef.current = true;
+    trackRef.current.scrollLeft = dragStartScrollRef.current - dx;
+    normalize();
+  }
+
+  function handlePointerDown(e: React.PointerEvent) {
+    if (e.pointerType !== "mouse" || !trackRef.current) return;
+    draggingRef.current = true;
+    draggedRef.current = false;
+    dragStartXRef.current = e.clientX;
+    dragStartScrollRef.current = trackRef.current.scrollLeft;
+  }
+
+  function handlePointerMove(e: React.PointerEvent) {
+    if (!draggingRef.current) return;
+    applyDrag(e.clientX);
+  }
+
+  // Chromium coalesces rapid intermediate pointermove events under load —
+  // a fast drag can end with only the first move having actually reached
+  // this component, silently dropping the rest. pointerup always carries
+  // the real final position, so apply it here too rather than trusting
+  // that every move along the way arrived.
+  function handlePointerUp(e: React.PointerEvent) {
+    if (draggingRef.current) applyDrag(e.clientX);
+    draggingRef.current = false;
+  }
+
+  function handleSliderChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const el = trackRef.current;
+    if (!el) return;
+    el.scrollLeft = Number(e.target.value) * setWidthRef.current;
+    normalize();
+  }
+
+  function handleScroll() {
+    // Native touch/trackpad scrolling changes scrollLeft without going
+    // through the drag handlers above — keep the loop and slider in sync
+    // regardless of what moved it.
+    if (!draggingRef.current) normalize();
+  }
 
   return (
-    <div>
-      <div ref={emblaRef} className="cursor-grab overflow-hidden active:cursor-grabbing">
-        <div className="flex gap-6">
-          {cases.map((caseStudy) => {
-            const showRole = !caseStudy.solo && caseStudy.role.length > 0;
-            return (
-              <Link
-                key={caseStudy.slug}
-                href={`/work/${caseStudy.slug}`}
-                className="group w-[80vw] flex-none sm:w-[55vw] lg:w-[42vw]"
-                // Without this, releasing a drag over a card fires as a
-                // click and navigates away mid-swipe — embla tracks whether
-                // the pointer was actually dragged since the last down.
-                onClickCapture={(e) => {
-                  if (emblaApi?.internalEngine().dragHandler.pointerDown()) e.preventDefault();
-                }}
-              >
-                <div className="relative aspect-video overflow-hidden rounded-2xl bg-bg-raised">
-                  <Image
-                    src={caseStudy.poster}
-                    alt={caseStudy.title}
-                    fill
-                    className="object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.05]"
-                    sizes="(max-width: 640px) 80vw, (max-width: 1024px) 55vw, 42vw"
-                  />
-                  {caseStudy.video && <PlayBadge />}
-                </div>
+    <div
+      onMouseEnter={() => (pausedRef.current = true)}
+      onMouseLeave={() => {
+        pausedRef.current = false;
+        draggingRef.current = false;
+      }}
+    >
+      <div
+        ref={trackRef}
+        onScroll={handleScroll}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerLeave={handlePointerUp}
+        // scroll-behavior: smooth is deliberately not used here — it makes
+        // every scrollLeft assignment animate instead of jump instantly,
+        // so reading it back right after setting it (the slider, the drag
+        // handlers, the per-frame autoplay tick all do this) returns the
+        // stale pre-animation value. The RAF loop already produces its
+        // own smooth motion one small increment at a time.
+        className="flex touch-pan-y gap-6 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] cursor-grab select-none active:cursor-grabbing [&::-webkit-scrollbar]:hidden"
+      >
+        {doubled.map((caseStudy, i) => {
+          const showRole = !caseStudy.solo && caseStudy.role.length > 0;
+          return (
+            <Link
+              key={`${caseStudy.slug}-${i}`}
+              href={`/work/${caseStudy.slug}`}
+              draggable={false}
+              className="group w-[80vw] flex-none sm:w-[55vw] lg:w-[42vw]"
+              // Without this, releasing a drag over a card fires as a
+              // click and navigates away mid-swipe.
+              onClickCapture={(e) => {
+                if (draggedRef.current) e.preventDefault();
+              }}
+            >
+              <div className="relative aspect-video overflow-hidden rounded-2xl bg-bg-raised">
+                <Image
+                  src={caseStudy.poster}
+                  alt={caseStudy.title}
+                  fill
+                  className="object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.05]"
+                  sizes="(max-width: 640px) 80vw, (max-width: 1024px) 55vw, 42vw"
+                />
+                {caseStudy.video && <PlayBadge />}
+              </div>
 
-                <div className="mt-4">
-                  <div className="flex flex-wrap items-center gap-3 font-mono text-xs tracking-[0.15em] uppercase">
-                    <span className="text-ink-faint">{mediumLabel[caseStudy.medium]}</span>
-                    {caseStudy.year !== "TODO" && <span className="text-ink-faint">{caseStudy.year}</span>}
-                    {showRole && <span className="text-ink-faint">{caseStudy.role[0]}</span>}
-                  </div>
-                  <h3 className="mt-2 text-2xl text-ink underline decoration-transparent underline-offset-4 transition-colors duration-200 group-hover:text-accent-strong group-hover:decoration-accent-strong sm:text-3xl">
-                    {caseStudy.title}
-                  </h3>
-                  <p className="mt-2 max-w-md text-sm text-ink-muted sm:text-base">{caseStudy.summary}</p>
+              <div className="mt-4">
+                <div className="flex flex-wrap items-center gap-3 font-mono text-xs tracking-[0.15em] uppercase">
+                  <span className="text-ink-faint">{mediumLabel[caseStudy.medium]}</span>
+                  {caseStudy.year !== "TODO" && <span className="text-ink-faint">{caseStudy.year}</span>}
+                  {showRole && <span className="text-ink-faint">{caseStudy.role[0]}</span>}
                 </div>
-              </Link>
-            );
-          })}
-        </div>
+                <h3 className="mt-2 text-2xl text-ink underline decoration-transparent underline-offset-4 transition-colors duration-200 group-hover:text-accent-strong group-hover:decoration-accent-strong sm:text-3xl">
+                  {caseStudy.title}
+                </h3>
+                <p className="mt-2 max-w-md text-sm text-ink-muted sm:text-base">{caseStudy.summary}</p>
+              </div>
+            </Link>
+          );
+        })}
       </div>
 
       <input
         type="range"
         min={0}
-        max={Math.max(snapCount - 1, 0)}
-        step={1}
-        value={selectedIndex}
+        max={1}
+        step={0.02}
+        value={progress}
         onChange={handleSliderChange}
         aria-label="Scroll through main projects"
         className="mt-8 h-1 w-full max-w-56 cursor-pointer appearance-none rounded-full bg-border accent-accent-strong"

@@ -38,12 +38,12 @@ export const site = {
     ],
   },
 
-  aiLessen: {
-    eyebrow: "Coming soon · on request",
-    titel: "AI Lessons",
-    tekst:
-      "Hands-on lessons on AI content and tools for teams who want to learn to do it themselves. Still in development — interested? Get in touch.",
-  },
+  // Demoted from a homepage nav item + band to one line at the bottom of
+  // the Services page — a nav link to something still in development cost
+  // more trust than the interest it generated. Phrased as an inquiry
+  // ("tell me if..."), not an offer.
+  aiLessen:
+    "Also weighing hands-on AI lessons for teams — nothing scheduled yet, but tell me if that's something you'd want.",
 
   contact: {
     eyebrow: "Contact",

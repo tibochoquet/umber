@@ -1,5 +1,6 @@
 import Container from "../ui/Container";
 import { services } from "../../lib/data/services";
+import { site } from "../../lib/data/site";
 
 // Equal structural weight for all three tiers — same heading size, same
 // description slot (previously 01 was huge, 02 medium, 03 a single mono
@@ -36,6 +37,8 @@ export default function Diensten() {
             <h2 className={`lg:col-span-7 lg:col-start-2 ${headingClass}`}>{opAanvraag.titel}</h2>
             <p className={`lg:col-span-7 lg:col-start-2 ${descriptionClass}`}>{opAanvraag.omschrijving}</p>
           </div>
+
+          <p className="mt-10 max-w-md text-sm text-ink-faint italic">{site.aiLessen}</p>
         </div>
       </Container>
     </section>

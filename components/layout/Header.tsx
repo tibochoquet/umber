@@ -6,11 +6,11 @@ import Container from "../ui/Container";
 import Logo from "../ui/Logo";
 import { site } from "../../lib/data/site";
 
+// Work first — it's the thing that does the selling, not Services.
 const navItems = [
-  { label: "Services", href: "#services" },
   { label: "Work", href: "#work" },
+  { label: "Services", href: "#services" },
   { label: "About", href: "#about" },
-  { label: "AI Lessons", href: "#ai-lessons" },
   { label: "Contact", href: "#contact" },
 ];
 

@@ -28,10 +28,15 @@ function PlayBadge() {
 }
 
 function MetaRow({ caseStudy }: { caseStudy: Case }) {
+  // Team/school projects state the role plainly here — without it a
+  // viewer has to click through to the case page to find out whether
+  // Tibo directed it or, say, edited it.
+  const showRole = !caseStudy.solo && caseStudy.role.length > 0;
   return (
     <div className="flex flex-wrap items-center gap-3 font-mono text-xs tracking-[0.15em] uppercase">
       <span className="text-ink-faint">{mediumLabel[caseStudy.medium]}</span>
       {caseStudy.year !== "TODO" && <span className="text-ink-faint">{caseStudy.year}</span>}
+      {showRole && <span className="text-ink-faint">{caseStudy.role[0]}</span>}
     </div>
   );
 }
@@ -48,7 +53,7 @@ export default function CaseCard({ caseStudy, index }: Props) {
     return (
       <Link
         href={`/work/${caseStudy.slug}`}
-        className="group block border-t border-border py-8 first:border-t-0 first:pt-0 lg:py-10"
+        className="group block border-t border-border py-12 first:border-t-0 first:pt-0 lg:py-16"
       >
         <div className="flex items-start gap-4 sm:gap-6">
           <span aria-hidden="true" className="pt-1 font-mono text-xs text-ink-faint">

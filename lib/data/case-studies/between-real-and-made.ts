@@ -36,7 +36,9 @@ export const betweenRealAndMade: Case = {
   ],
   liveUrl: "https://betweenrealandmade.nl",
   credits: [],
-  tier: "lead",
+  // Two lead cases now, not three (The First Shot, Music Prototype) — see
+  // Work.tsx. This case moves to supporting.
+  tier: "supporting",
   status: "complete",
   body: {
     context:

@@ -1,8 +1,8 @@
 import type { Service } from "../types";
 
-// Deliberate hierarchy: the primary service (AI product content) gets the
-// most visual weight in Diensten.tsx — this is not a flat list of equal
-// items, exactly as the brief asks.
+// All three get equal structural weight in Diensten.tsx (same heading
+// size, same description slot) — tier still orders them, it just no
+// longer also shrinks them.
 export const services: Service[] = [
   {
     tier: "primary",
@@ -18,6 +18,8 @@ export const services: Service[] = [
   {
     tier: "onRequest",
     titel: "Apps, Documents & Custom AI Solutions",
-    omschrijving: "By arrangement — for problems that don't fit a standard box.",
+    // "By arrangement" already lives in the "03 — By arrangement" label
+    // (Diensten.tsx) — stating it again here duplicated the phrase.
+    omschrijving: "For problems that don't fit a standard box.",
   },
 ];

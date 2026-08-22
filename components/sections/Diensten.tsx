@@ -1,6 +1,12 @@
 import Container from "../ui/Container";
-import CasePlaceholderVisual from "../ui/CasePlaceholderVisual";
 import { services } from "../../lib/data/services";
+
+// Equal structural weight for all three tiers — same heading size, same
+// description slot (previously 01 was huge, 02 medium, 03 a single mono
+// line, which read as the page running out of energy). Rhythm instead
+// comes from varying each row's column position, not its size.
+const headingClass = "text-3xl sm:text-4xl lg:text-5xl";
+const descriptionClass = "mt-4 max-w-md text-base leading-relaxed text-ink-muted";
 
 export default function Diensten() {
   const primair = services.find((s) => s.tier === "primary")!;
@@ -13,30 +19,22 @@ export default function Diensten() {
         <p className="pt-section-sm pb-8 font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Services</p>
 
         <div className="pb-section-sm">
-          <div className="grid grid-cols-1 gap-x-8 gap-y-6 py-14 lg:grid-cols-12 lg:py-24">
+          <div className="grid grid-cols-1 gap-x-8 gap-y-4 py-8 lg:grid-cols-12 lg:py-10">
             <span className="font-mono text-sm text-ink-faint">01</span>
-            <div className="lg:col-span-8 lg:col-start-2">
-              <h2 className="text-[clamp(2.25rem,6vw,5.5rem)] leading-[1.02]">{primair.titel}</h2>
-              <p className="mt-6 max-w-md text-base leading-relaxed text-ink-muted lg:text-lg">{primair.omschrijving}</p>
-            </div>
-            <CasePlaceholderVisual
-              titel={primair.titel}
-              index={0}
-              className="aspect-square lg:col-span-2 lg:col-start-11"
-            />
+            <h2 className={`lg:col-span-6 lg:col-start-2 ${headingClass}`}>{primair.titel}</h2>
+            <p className={`lg:col-span-4 lg:col-start-9 ${descriptionClass}`}>{primair.omschrijving}</p>
           </div>
 
-          <div className="grid grid-cols-1 gap-x-8 gap-y-3 py-10 lg:grid-cols-12 lg:py-12">
+          <div className="grid grid-cols-1 gap-x-8 gap-y-4 py-10 lg:grid-cols-12 lg:py-14">
             <span className="font-mono text-sm text-ink-faint">02</span>
-            <h3 className="text-2xl sm:text-3xl lg:col-span-4">{secundair.titel}</h3>
-            <p className="text-sm text-ink-muted lg:col-span-6 lg:col-start-7">{secundair.omschrijving}</p>
+            <h2 className={`lg:col-span-4 lg:col-start-2 ${headingClass}`}>{secundair.titel}</h2>
+            <p className={`lg:col-span-4 lg:col-start-7 ${descriptionClass}`}>{secundair.omschrijving}</p>
           </div>
 
-          <div className="flex flex-col gap-1 py-6 font-mono text-xs tracking-[0.1em] text-ink-faint uppercase sm:flex-row sm:items-baseline sm:gap-4">
-            <span>03 — By arrangement</span>
-            <span className="text-ink-muted normal-case tracking-normal">
-              {opAanvraag.titel} — {opAanvraag.omschrijving}
-            </span>
+          <div className="grid grid-cols-1 gap-x-8 gap-y-4 py-10 lg:grid-cols-12 lg:py-14">
+            <span className="font-mono text-sm whitespace-nowrap text-ink-faint">03 — By arrangement</span>
+            <h2 className={`lg:col-span-7 lg:col-start-2 ${headingClass}`}>{opAanvraag.titel}</h2>
+            <p className={`lg:col-span-7 lg:col-start-2 ${descriptionClass}`}>{opAanvraag.omschrijving}</p>
           </div>
         </div>
       </Container>

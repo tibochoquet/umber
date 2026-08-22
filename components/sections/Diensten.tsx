@@ -9,7 +9,7 @@ import { site } from "../../lib/data/site";
 // comes from varying each row's column position, not its size.
 const headingClass = "text-3xl sm:text-4xl lg:text-5xl";
 const descriptionClass = "mt-4 max-w-md text-base leading-relaxed text-ink-muted";
-const priceClass = "mt-3 max-w-md font-mono text-xs text-ink-faint italic";
+const priceClass = "mt-3 max-w-md font-mono text-xs text-ink-faint";
 
 export default function Diensten() {
   const primair = services.find((s) => s.tier === "primary")!;
@@ -45,15 +45,14 @@ export default function Diensten() {
             <h2 className={`lg:col-span-7 lg:col-start-2 ${headingClass}`}>{opAanvraag.titel}</h2>
             <div className="lg:col-span-7 lg:col-start-2">
               <p className={descriptionClass}>{opAanvraag.omschrijving}</p>
-              <p className={priceClass}>Quote — {opAanvraag.vanafPrijs}</p>
+              <p className={priceClass}>From — {opAanvraag.vanafPrijs}</p>
             </div>
           </div>
         </div>
 
-        {/* How it works — structure only, Tibo supplies the real steps
-            and timeline (lib/data/process.ts). Separation from the
-            services above comes from space, not a rule — the site keeps
-            borders to the few doing real structural work elsewhere. */}
+        {/* How it works — separation from the services above comes from
+            space, not a rule; the site keeps borders to the few doing
+            real structural work elsewhere. */}
         <div className="py-section-sm">
           <p className="pb-10 font-mono text-xs tracking-[0.15em] text-ink-faint uppercase lg:pb-14">
             How it works
@@ -62,9 +61,9 @@ export default function Diensten() {
             {processSteps.map((step) => (
               <div key={step.stap}>
                 <span className="font-mono text-sm text-ink-faint">{step.stap}</span>
-                <p className="mt-3 text-lg text-ink-faint italic">{step.titel}</p>
-                <p className="mt-2 text-sm text-ink-faint italic">{step.omschrijving}</p>
-                <p className="mt-3 font-mono text-xs text-ink-faint italic uppercase">{step.tijdlijn}</p>
+                <p className="mt-3 text-lg text-ink">{step.titel}</p>
+                <p className="mt-2 text-sm text-ink-muted">{step.omschrijving}</p>
+                <p className="mt-3 font-mono text-xs text-ink-faint uppercase">{step.tijdlijn}</p>
               </div>
             ))}
           </div>

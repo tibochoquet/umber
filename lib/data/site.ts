@@ -55,17 +55,30 @@ export const site = {
     eyebrow: "Contact",
     titel: "Let's start a project.",
     tekst: "Tell me briefly what you need help with — I'll reply personally.",
-    email: "hello@umber.studio",
-    // TODO (Tibo): real values needed — see CONTENT-TODO.md.
-    responseTime: "TODO — usual reply time",
+    // hello@umber.studio was never a real inbox — swapped for the address
+    // that's actually checked. Domain email can replace this later if
+    // umber.studio ever becomes a real, monitored address.
+    email: "tibo.choquet@gmail.com",
+    phone: "0614026769",
+    responseTime: "Within 24 hours",
+    // TODO (Tibo): the only one you didn't cover — what you actually need
+    // from a lead before starting (budget range, timeline, examples of
+    // what they want, brand assets, etc). See CONTENT-TODO.md.
     whatIAsk: "TODO — what you need from a lead before starting",
   },
 
   // A general project-minimum figure for the Contact section — separate
   // from the per-service "From — €X" slots on the Services page
-  // (lib/data/services.ts), which are more specific. Both need real
-  // numbers. TODO (Tibo): see CONTENT-TODO.md.
+  // (lib/data/services.ts). Both point at the same €100/h rate: every
+  // project's scope differs too much for a fixed number, so both send
+  // people to get in touch for a real quote rather than promising a fixed
+  // starting price.
   pricing: {
-    startingAt: "TODO — starting price or project minimum",
+    startingAt: "€100/hour — every project's different, so get in touch for a real quote.",
   },
+
+  socials: [
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/tibo-choquet-078400279/" },
+    { label: "Instagram", href: "https://www.instagram.com/tibochoquet/" },
+  ],
 };

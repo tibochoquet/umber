@@ -50,10 +50,20 @@ export default function MarginIndex() {
 
   if (!showRail) return null;
 
+  // The services section has its own inline 01–03 numbering — the rail's
+  // 01–05 running alongside it is a second, unrelated counting system on
+  // the same screen. Fade out while services is the active section
+  // rather than showing both at once; the inline numbers are the ones
+  // that are actually part of that content.
+  const onServices = active === "services";
+
   return (
     <nav
       aria-label="Section navigation"
-      className="fixed top-1/2 left-6 z-30 hidden -translate-y-1/2 flex-col gap-4 lg:flex"
+      aria-hidden={onServices}
+      className={`fixed top-1/2 left-6 z-30 hidden -translate-y-1/2 flex-col gap-4 transition-opacity duration-300 lg:flex ${
+        onServices ? "pointer-events-none opacity-0" : "opacity-100"
+      }`}
     >
       {sections.map((section, i) => {
         const number = String(i + 1).padStart(2, "0");

@@ -14,7 +14,7 @@ export const services: Service[] = [
     tier: "primary",
     titel: "AI Product Content",
     omschrijving:
-      "Videos and images for webshops and brands — content made to sell, not just to look good.",
+      "Videos and images for webshops and brands: content made to sell, not just to look good.",
     vanafPrijs: "€100/hour",
   },
   {

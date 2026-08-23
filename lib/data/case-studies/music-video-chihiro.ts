@@ -10,7 +10,7 @@ import type { Case } from "../../types";
 // uit de brief — zie HARVEST-REPORT.md, langer clip dan de rest.
 // status: "complete" — Outcome hieronder is nu echt, rechtstreeks van jou.
 export const musicVideoChihiro: Case = {
-  title: "Chihiro — Music Video",
+  title: "Chihiro: Music Video",
   slug: "music-video-chihiro",
   year: 2025,
   medium: "film",
@@ -35,7 +35,7 @@ export const musicVideoChihiro: Case = {
   status: "complete",
   body: {
     context:
-      "A school assignment: pick a song and build an original music video around it. The team reinterpreted Billie Eilish's \"Chihiro\" as the story of a girl reflecting on different memories, with the visual language shifting depending on how she experiences each one — yellow for warm, positive memories, blue for the more difficult and melancholic ones, letting the audience read the emotional shifts without anything being explained literally. The video closes on the yellow gradually turning to blue, as positive memories become tangled with harder emotions in hindsight.",
+      "A school assignment: pick a song and build an original music video around it. The team reinterpreted Billie Eilish's \"Chihiro\" as the story of a girl reflecting on different memories, with the visual language shifting depending on how she experiences each one: yellow for warm, positive memories, blue for the more difficult and melancholic ones, letting the audience read the emotional shifts without anything being explained literally. The video closes on the yellow gradually turning to blue, as positive memories become tangled with harder emotions in hindsight.",
     approach:
       "Covered writing, planning, shooting and editing as a team, with a single shoot day running from 7am to 2am.",
     outcome:

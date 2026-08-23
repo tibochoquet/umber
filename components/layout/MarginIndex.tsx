@@ -62,7 +62,7 @@ export default function MarginIndex() {
           <a
             key={section.id}
             href={`#${section.id}`}
-            aria-label={`Go to section ${number} — ${section.label}`}
+            aria-label={`Go to section ${number}, ${section.label}`}
             aria-current={isActive ? "true" : undefined}
             className={`font-mono text-[11px] tracking-[0.1em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
               isActive ? "text-accent-strong" : "text-ink-faint hover:text-ink-muted"

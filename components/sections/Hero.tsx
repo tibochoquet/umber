@@ -6,10 +6,10 @@ import Button from "../ui/Button";
 import { site } from "../../lib/data/site";
 
 // De volledige zin uit lib/data/site.ts blijft ongewijzigd (geen
-// datawijziging) — hier alleen gesplitst op het gedachtestreepje zodat het
-// eerste deel enorm groot kan staan zonder dat de hele zin op die schaal
-// tot onleesbare wraptekst leidt.
-const [titelGroot, titelKlein] = site.hero.titel.split(" — ");
+// datawijziging) — hier alleen gesplitst op de komma zodat het eerste deel
+// enorm groot kan staan zonder dat de hele zin op die schaal tot
+// onleesbare wraptekst leidt.
+const [titelGroot, titelKlein] = site.hero.titel.split(", ");
 
 function shuffled<T>(items: T[]): T[] {
   const copy = [...items];

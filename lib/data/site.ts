@@ -23,9 +23,9 @@ export const site = {
 
   hero: {
     eyebrow: "AI creative technologist",
-    titel: "Content and products that sell — not just look good.",
+    titel: "Content and products that sell, not just look good.",
     intro:
-      "I make AI product content and the sites and apps that content lives on. I also run my own webshop — so I know what converts, not just what looks good.",
+      "I make AI product content and the sites and apps that content lives on. I also run my own webshop, so I know what converts, not just what looks good.",
     ctaPrimair: "Start a project",
   },
 
@@ -33,7 +33,7 @@ export const site = {
     eyebrow: "Approach",
     titel: "I sell my own products, so I make content that sells.",
     tekst: [
-      "Most AI content is made to impress, not to convert. I run my own webshop — every technique I use for clients, I've tested on my own products first.",
+      "Most AI content is made to impress, not to convert. I run my own webshop: every technique I use for clients, I've tested on my own products first.",
       "Full-stack creative: I deliver the content and the site or app it lives on. No handoff between agencies, one person who understands the whole thing.",
     ],
   },
@@ -42,19 +42,19 @@ export const site = {
   // hero instead of staying buried on the About section further down —
   // it's the one argument that separates this from every other AI
   // showreel. Same words, just the load-bearing clause on its own.
-  proof: "I run my own webshop — every technique I use for clients, I've tested on my own products first.",
+  proof: "I run my own webshop: every technique I use for clients, I've tested on my own products first.",
 
   // Demoted from a homepage nav item + band to one line at the bottom of
   // the Services page — a nav link to something still in development cost
   // more trust than the interest it generated. Phrased as an inquiry
   // ("tell me if..."), not an offer.
   aiLessen:
-    "Also weighing hands-on AI lessons for teams — nothing scheduled yet, but tell me if that's something you'd want.",
+    "Also weighing hands-on AI lessons for teams. Nothing scheduled yet, but tell me if that's something you'd want.",
 
   contact: {
     eyebrow: "Contact",
     titel: "Let's start a project.",
-    tekst: "Tell me briefly what you need help with — I'll reply personally.",
+    tekst: "Tell me briefly what you need help with. I'll reply personally.",
     // hello@umber.studio was never a real inbox — swapped for the address
     // that's actually checked. Domain email can replace this later if
     // umber.studio ever becomes a real, monitored address.
@@ -64,17 +64,16 @@ export const site = {
     // TODO (Tibo): the only one you didn't cover — what you actually need
     // from a lead before starting (budget range, timeline, examples of
     // what they want, brand assets, etc). See CONTENT-TODO.md.
-    whatIAsk: "TODO — what you need from a lead before starting",
+    whatIAsk: "TODO: what you need from a lead before starting",
   },
 
-  // A general project-minimum figure for the Contact section — separate
-  // from the per-service "From — €X" slots on the Services page
-  // (lib/data/services.ts). Both point at the same €100/h rate: every
-  // project's scope differs too much for a fixed number, so both send
-  // people to get in touch for a real quote rather than promising a fixed
-  // starting price.
+  // Hourly rate was a placeholder model, dropped per the pricing
+  // restructure (lib/data/services.ts priceLabel/priceNote) — hourly
+  // billing works against selling speed. TODO (Tibo): a real starting
+  // figure for the Contact section, once the per-deliverable prices below
+  // exist. See CONTENT-TODO.md.
   pricing: {
-    startingAt: "€100/hour — every project's different, so get in touch for a real quote.",
+    startingAt: "TODO: starting price or project minimum",
   },
 
   socials: [

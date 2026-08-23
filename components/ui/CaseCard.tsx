@@ -94,12 +94,6 @@ export default function CaseCard({ caseStudy, index }: Props) {
           className="object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]"
           sizes="(max-width: 640px) 100vw, 18rem"
         />
-        <span
-          aria-hidden="true"
-          className="absolute top-3 left-3 flex h-7 w-7 items-center justify-center rounded-full bg-bg/85 font-mono text-[10px] text-ink backdrop-blur-sm"
-        >
-          {number}
-        </span>
         {caseStudy.video && <PlayBadge />}
       </div>
 

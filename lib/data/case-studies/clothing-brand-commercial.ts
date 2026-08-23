@@ -42,7 +42,7 @@ export const clothingBrandCommercial: Case = {
   status: "complete",
   body: {
     context:
-      "A streetwear commercial for a fictional clothing brand, made as coursework with a full production team. Built around a bold, energetic visual identity — graffiti-inspired elements, vibrant colour and an urban aesthetic communicate the brand's attitude and character.",
+      "A streetwear commercial for a fictional clothing brand, made as coursework with a full production team. Built around a bold, energetic visual identity: graffiti-inspired elements, vibrant colour and an urban aesthetic communicate the brand's attitude and character.",
     approach:
       "Involved across the full pipeline, from the early creative phase through post-production, with responsibilities spanning directing assistance, sound design, music production, editing and colour grading. Rather than treating shots individually, colour, editing, graffiti and composition were considered together to build one recognizable style for the brand.",
     outcome:

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useReducedMotion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -30,13 +30,13 @@ function PlayBadge() {
 
 // A true marquee, not a slide-then-pause carousel: the track scrolls
 // continuously (native overflow-x scroll position, not a CSS animation —
-// that's what lets drag, native touch/trackpad scroll, and the slider all
-// manipulate the exact same position without fighting each other) and
-// only ever stops for a real reason — the pointer is over it, a drag is
-// in progress, or prefers-reduced-motion. The case list is rendered
-// twice back to back; once the track scrolls past one full set's width
-// it silently jumps back by that width, which is invisible since the
-// next frame is identical to the one nine cards ago.
+// that's what lets drag and native touch/trackpad scroll manipulate the
+// exact same position without fighting each other) and only ever stops
+// for a real reason — the pointer is over it, a drag is in progress, or
+// prefers-reduced-motion. The case list is rendered twice back to back;
+// once the track scrolls past one full set's width it silently jumps
+// back by that width, which is invisible since the next frame is
+// identical to the one nine cards ago.
 export default function CaseCarousel({ cases }: { cases: Case[] }) {
   const shouldReduceMotion = useReducedMotion();
   const trackRef = useRef<HTMLDivElement>(null);
@@ -46,7 +46,6 @@ export default function CaseCarousel({ cases }: { cases: Case[] }) {
   const draggedRef = useRef(false);
   const dragStartXRef = useRef(0);
   const dragStartScrollRef = useRef(0);
-  const [progress, setProgress] = useState(0);
 
   const doubled = [...cases, ...cases];
 
@@ -70,7 +69,6 @@ export default function CaseCarousel({ cases }: { cases: Case[] }) {
     if (!el || setWidth <= 0) return;
     if (el.scrollLeft >= setWidth) el.scrollLeft -= setWidth;
     else if (el.scrollLeft < 0) el.scrollLeft += setWidth;
-    setProgress(el.scrollLeft / setWidth);
   }
 
   useEffect(() => {
@@ -119,94 +117,73 @@ export default function CaseCarousel({ cases }: { cases: Case[] }) {
     draggingRef.current = false;
   }
 
-  function handleSliderChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollLeft = Number(e.target.value) * setWidthRef.current;
-    normalize();
-  }
-
   function handleScroll() {
     // Native touch/trackpad scrolling changes scrollLeft without going
-    // through the drag handlers above — keep the loop and slider in sync
-    // regardless of what moved it.
+    // through the drag handlers above — keep the loop in sync regardless
+    // of what moved it.
     if (!draggingRef.current) normalize();
   }
 
   return (
     <div
+      ref={trackRef}
+      onScroll={handleScroll}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerUp}
+      onPointerLeave={handlePointerUp}
       onMouseEnter={() => (pausedRef.current = true)}
       onMouseLeave={() => {
         pausedRef.current = false;
         draggingRef.current = false;
       }}
+      // scroll-behavior: smooth is deliberately not used here — it makes
+      // every scrollLeft assignment animate instead of jump instantly, so
+      // reading it back right after setting it (the drag handlers and the
+      // per-frame autoplay tick both do this) returns the stale
+      // pre-animation value. The RAF loop already produces its own smooth
+      // motion one small increment at a time.
+      className="flex touch-pan-y gap-6 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] cursor-grab select-none active:cursor-grabbing [&::-webkit-scrollbar]:hidden"
     >
-      <div
-        ref={trackRef}
-        onScroll={handleScroll}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerLeave={handlePointerUp}
-        // scroll-behavior: smooth is deliberately not used here — it makes
-        // every scrollLeft assignment animate instead of jump instantly,
-        // so reading it back right after setting it (the slider, the drag
-        // handlers, the per-frame autoplay tick all do this) returns the
-        // stale pre-animation value. The RAF loop already produces its
-        // own smooth motion one small increment at a time.
-        className="flex touch-pan-y gap-6 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] cursor-grab select-none active:cursor-grabbing [&::-webkit-scrollbar]:hidden"
-      >
-        {doubled.map((caseStudy, i) => {
-          const showRole = !caseStudy.solo && caseStudy.role.length > 0;
-          return (
-            <Link
-              key={`${caseStudy.slug}-${i}`}
-              href={`/work/${caseStudy.slug}`}
-              draggable={false}
-              className="group w-[80vw] flex-none sm:w-[55vw] lg:w-[42vw]"
-              // Without this, releasing a drag over a card fires as a
-              // click and navigates away mid-swipe.
-              onClickCapture={(e) => {
-                if (draggedRef.current) e.preventDefault();
-              }}
-            >
-              <div className="relative aspect-video overflow-hidden rounded-2xl bg-bg-raised">
-                <Image
-                  src={caseStudy.poster}
-                  alt={caseStudy.title}
-                  fill
-                  className="object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.05]"
-                  sizes="(max-width: 640px) 80vw, (max-width: 1024px) 55vw, 42vw"
-                />
-                {caseStudy.video && <PlayBadge />}
-              </div>
+      {doubled.map((caseStudy, i) => {
+        const showRole = !caseStudy.solo && caseStudy.role.length > 0;
+        return (
+          <Link
+            key={`${caseStudy.slug}-${i}`}
+            href={`/work/${caseStudy.slug}`}
+            draggable={false}
+            className="group w-[80vw] flex-none sm:w-[55vw] lg:w-[42vw]"
+            // Without this, releasing a drag over a card fires as a click
+            // and navigates away mid-swipe.
+            onClickCapture={(e) => {
+              if (draggedRef.current) e.preventDefault();
+            }}
+          >
+            <div className="relative aspect-video overflow-hidden rounded-2xl bg-bg-raised">
+              <Image
+                src={caseStudy.poster}
+                alt={caseStudy.title}
+                fill
+                className="object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.05]"
+                sizes="(max-width: 640px) 80vw, (max-width: 1024px) 55vw, 42vw"
+              />
+              {caseStudy.video && <PlayBadge />}
+            </div>
 
-              <div className="mt-4">
-                <div className="flex flex-wrap items-center gap-3 font-mono text-xs tracking-[0.15em] uppercase">
-                  <span className="text-ink-faint">{mediumLabel[caseStudy.medium]}</span>
-                  {caseStudy.year !== "TODO" && <span className="text-ink-faint">{caseStudy.year}</span>}
-                  {showRole && <span className="text-ink-faint">{caseStudy.role[0]}</span>}
-                </div>
-                <h3 className="mt-2 text-2xl text-ink underline decoration-transparent underline-offset-4 transition-colors duration-200 group-hover:text-accent-strong group-hover:decoration-accent-strong sm:text-3xl">
-                  {caseStudy.title}
-                </h3>
-                <p className="mt-2 max-w-md text-sm text-ink-muted sm:text-base">{caseStudy.summary}</p>
+            <div className="mt-4">
+              <div className="flex flex-wrap items-center gap-3 font-mono text-xs tracking-[0.15em] uppercase">
+                <span className="text-ink-faint">{mediumLabel[caseStudy.medium]}</span>
+                {caseStudy.year !== "TODO" && <span className="text-ink-faint">{caseStudy.year}</span>}
+                {showRole && <span className="text-ink-faint">{caseStudy.role[0]}</span>}
               </div>
-            </Link>
-          );
-        })}
-      </div>
-
-      <input
-        type="range"
-        min={0}
-        max={1}
-        step={0.005}
-        value={progress}
-        onChange={handleSliderChange}
-        aria-label="Scroll through main projects"
-        className="mt-8 h-1 w-full max-w-md cursor-pointer appearance-none rounded-full bg-border accent-accent-strong"
-      />
+              <h3 className="mt-2 text-2xl text-ink underline decoration-transparent underline-offset-4 transition-colors duration-200 group-hover:text-accent-strong group-hover:decoration-accent-strong sm:text-3xl">
+                {caseStudy.title}
+              </h3>
+              <p className="mt-2 max-w-md text-sm text-ink-muted sm:text-base">{caseStudy.summary}</p>
+            </div>
+          </Link>
+        );
+      })}
     </div>
   );
 }

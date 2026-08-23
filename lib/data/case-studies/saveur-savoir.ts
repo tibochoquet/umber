@@ -27,10 +27,10 @@ export const saveurSavoir: Case = {
   status: "complete",
   body: {
     context:
-      "A site built around a passion for French language and culture: French recipes (with a traditional and a Netherlands-adapted version of ingredients), translation and subtitling services between French and Dutch, French coaching and lessons, a blog, and a small Shopify-powered shop for French ingredients and products — a dedicated platform where the products keep their French identity while staying accessible to Dutch customers.",
+      "A site built around a passion for French language and culture: French recipes (with a traditional and a Netherlands-adapted version of ingredients), translation and subtitling services between French and Dutch, French coaching and lessons, a blog, and a small Shopify-powered shop for French ingredients and products, a dedicated platform where the products keep their French identity while staying accessible to Dutch customers.",
     approach:
-      "Structured around four offerings — services, recipes, shop and blog — with recipes designed to work both authentically and with Dutch-available substitute ingredients, and the shop scoped to grow alongside them. The central tension throughout: keep the French identity front and centre without making discovery or checkout feel foreign.",
+      "Structured around four offerings (services, recipes, shop and blog), with recipes designed to work both authentically and with Dutch-available substitute ingredients, and the shop scoped to grow alongside them. The central tension throughout: keep the French identity front and centre without making discovery or checkout feel foreign.",
     outcome:
-      "The project was as much about balancing branding, storytelling and usability as it was about the shop itself. With more time, the next step is developing the marketing and content strategy further — leaning into the origin and authenticity of the products through storytelling and targeted campaigns, to strengthen the brand and bring customers back.",
+      "The project was as much about balancing branding, storytelling and usability as it was about the shop itself. With more time, the next step is developing the marketing and content strategy further: leaning into the origin and authenticity of the products through storytelling and targeted campaigns, to strengthen the brand and bring customers back.",
   },
 };

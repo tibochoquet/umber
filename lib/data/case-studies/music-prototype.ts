@@ -18,7 +18,7 @@ export const musicPrototype: Case = {
   client: null,
   tools: ["Suno", "Nano Banana", "Kling 2.5", "Sora 2"],
   summary:
-    "A late-night practice scene, the first prototype for a graduation project on AI's future role in music — the music keeps playing after he stops.",
+    "A late-night practice scene, the first prototype for a graduation project on AI's future role in music: the music keeps playing after he stops.",
   video: "/video/music-prototype.mp4",
   poster: "/assets/music-prototype/poster.jpg",
   gallery: [],
@@ -32,7 +32,7 @@ export const musicPrototype: Case = {
     context:
       "Part of a CMD graduation project researching how artificial intelligence might reshape the future of music and the role of the musician. This is the first audiovisual prototype from that research: a short scene of a musician practicing late at night, where the music keeps playing even after he stops.",
     approach:
-      "Built with generative AI — Suno for the music, Nano Banana and Kling 2.5 for the visuals, Sora 2 for additional generation — combined with manual editing and sound design. Tested with users afterwards.",
+      "Built with generative AI (Suno for the music, Nano Banana and Kling 2.5 for the visuals, Sora 2 for additional generation), combined with manual editing and sound design. Tested with users afterwards.",
     outcome:
       "User testing showed the strongest elements were the idea of AI taking over the music, and the atmosphere of the scene. The story and its emotional weight need strengthening, and the guitar performance needs tighter synchronisation with the generated music.",
   },

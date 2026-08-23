@@ -29,10 +29,10 @@ export const theFirstShot: Case = {
   status: "complete",
   body: {
     context:
-      "The first film project built entirely with AI-generated moving image. A one-minute cinematic piece about how fear and learned instincts for conflict create violence even without a real enemy. On an unfamiliar planet, humans fire first while the native creatures only react in self-defense — the piece asks whether conflict is something we find, or something we bring with us.",
+      "The first film project built entirely with AI-generated moving image. A one-minute cinematic piece about how fear and learned instincts for conflict create violence even without a real enemy. On an unfamiliar planet, humans fire first while the native creatures only react in self-defense. The piece asks whether conflict is something we find, or something we bring with us.",
     approach:
-      "AI tools carry every stage of production: Claude and ChatGPT for the story, Kling (versions 01, 2.5 and 2.6) and Google Nano Banana for the moving image, Suno for the score, ElevenLabs v3 for voice. It marks the first time working professionally with AI-generated moving images — treating AI as a creative partner in the storytelling itself, not a shortcut around it.",
+      "AI tools carry every stage of production: Claude and ChatGPT for the story, Kling (versions 01, 2.5 and 2.6) and Google Nano Banana for the moving image, Suno for the score, ElevenLabs v3 for voice. It marks the first time working professionally with AI-generated moving images: treating AI as a creative partner in the storytelling itself, not a shortcut around it.",
     outcome:
-      "The project became less about producing visually impressive AI shots and more about directing AI-generated imagery toward a consistent narrative and visual language — using cinematic composition, pacing, atmosphere and storytelling to carry a theme connected to real-world conflict and war. With more experience, the focus next time would be on character consistency, emotional development, and using sound design to make the shift from peaceful curiosity to violence land harder.",
+      "The project became less about producing visually impressive AI shots and more about directing AI-generated imagery toward a consistent narrative and visual language: using cinematic composition, pacing, atmosphere and storytelling to carry a theme connected to real-world conflict and war. With more experience, the focus next time would be on character consistency, emotional development, and using sound design to make the shift from peaceful curiosity to violence land harder.",
   },
 };

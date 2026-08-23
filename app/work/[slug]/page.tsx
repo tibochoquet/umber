@@ -28,7 +28,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const caseStudy = getCaseBySlug(slug);
   return {
-    title: caseStudy ? `${caseStudy.title} — Umber` : "Umber",
+    title: caseStudy ? `${caseStudy.title} | Umber` : "Umber",
     description: caseStudy?.summary,
   };
 }
@@ -74,7 +74,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
             preload="none"
             poster={caseStudy.poster}
             className="h-full w-full object-cover"
-            aria-label={`${caseStudy.title} — video`}
+            aria-label={`${caseStudy.title} video`}
           >
             <source src={caseStudy.video} type="video/mp4" />
           </video>
@@ -162,7 +162,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
           <div className="mt-20 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {caseStudy.gallery.map((src) => (
               <div key={src} className="relative aspect-video overflow-hidden rounded-2xl bg-bg-raised">
-                <Image src={src} alt={`${caseStudy.title} — still`} fill className="object-cover" sizes="(max-width: 640px) 100vw, 50vw" />
+                <Image src={src} alt={`${caseStudy.title} still`} fill className="object-cover" sizes="(max-width: 640px) 100vw, 50vw" />
               </div>
             ))}
           </div>

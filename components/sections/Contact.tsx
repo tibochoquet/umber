@@ -74,7 +74,8 @@ export default function Contact() {
           </div>
           <div>
             <p className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Projects start at</p>
-            <p className="mt-3 text-sm text-ink-muted">{site.pricing.startingAt}</p>
+            {/* Still open — see CONTENT-TODO.md. */}
+            <p className="mt-3 text-sm text-ink-faint italic">{site.pricing.startingAt}</p>
           </div>
         </div>
       </Container>

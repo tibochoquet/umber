@@ -3,13 +3,34 @@ import { services } from "../../lib/data/services";
 import { processSteps } from "../../lib/data/process";
 import { site } from "../../lib/data/site";
 
-// Equal structural weight for all three tiers — same heading size, same
-// description slot (previously 01 was huge, 02 medium, 03 a single mono
-// line, which read as the page running out of energy). Rhythm instead
-// comes from varying each row's column position, not its size.
+// One 12-column grid, reused identically by all three rows — same start
+// column and span for number / heading / description+price every time.
+// Previously each row improvised its own column spans (01's description
+// sat at col-start-9, 02's at col-start-7, 03's ran underneath instead of
+// beside), which is why the headings never shared an x-position and the
+// page read as unfinished. Equal weight only means something if the
+// structure is actually parallel.
 const headingClass = "text-3xl sm:text-4xl lg:text-5xl";
-const descriptionClass = "mt-4 max-w-md text-base leading-relaxed text-ink-muted";
-const priceClass = "mt-3 max-w-md font-mono text-xs text-ink-faint";
+const descriptionClass = "text-base leading-relaxed text-ink-muted";
+const priceLabelClass = "mt-3 font-mono text-xs text-ink-faint";
+const priceNoteClass = "mt-1 text-xs text-ink-faint";
+
+function ServiceRow({ number, service }: { number: string; service: (typeof services)[number] }) {
+  return (
+    <div className="grid grid-cols-1 gap-x-8 gap-y-4 py-10 first:pt-0 lg:grid-cols-12">
+      {/* Fixed to one column, holds a number and nothing else — this is
+          what "03 — By arrangement" broke: a two-character column asked
+          to also fit a whole phrase. */}
+      <span className="font-mono text-sm text-ink-faint lg:col-span-1">{number}</span>
+      <h2 className={`lg:col-span-6 lg:col-start-2 ${headingClass}`}>{service.titel}</h2>
+      <div className="lg:col-span-4 lg:col-start-9">
+        <p className={descriptionClass}>{service.omschrijving}</p>
+        <p className={priceLabelClass}>{service.priceLabel}</p>
+        {service.priceNote && <p className={priceNoteClass}>{service.priceNote}</p>}
+      </div>
+    </div>
+  );
+}
 
 export default function Diensten() {
   const primair = services.find((s) => s.tier === "primary")!;
@@ -19,35 +40,12 @@ export default function Diensten() {
   return (
     <section id="services" className="bg-bg-raised">
       <Container wide>
-        <p className="pt-section-sm pb-8 font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Services</p>
+        <p className="pt-10 pb-8 font-mono text-xs tracking-[0.15em] text-ink-faint uppercase lg:pt-14">Services</p>
 
         <div>
-          <div className="grid grid-cols-1 gap-x-8 gap-y-4 py-8 lg:grid-cols-12 lg:py-10">
-            <span className="font-mono text-sm text-ink-faint">01</span>
-            <h2 className={`lg:col-span-6 lg:col-start-2 ${headingClass}`}>{primair.titel}</h2>
-            <div className="lg:col-span-4 lg:col-start-9">
-              <p className={descriptionClass}>{primair.omschrijving}</p>
-              <p className={priceClass}>From — {primair.vanafPrijs}</p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-x-8 gap-y-4 py-10 lg:grid-cols-12 lg:py-14">
-            <span className="font-mono text-sm text-ink-faint">02</span>
-            <h2 className={`lg:col-span-4 lg:col-start-2 ${headingClass}`}>{secundair.titel}</h2>
-            <div className="lg:col-span-4 lg:col-start-7">
-              <p className={descriptionClass}>{secundair.omschrijving}</p>
-              <p className={priceClass}>From — {secundair.vanafPrijs}</p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-x-8 gap-y-4 py-10 lg:grid-cols-12 lg:py-14">
-            <span className="font-mono text-sm whitespace-nowrap text-ink-faint">03 — By arrangement</span>
-            <h2 className={`lg:col-span-7 lg:col-start-2 ${headingClass}`}>{opAanvraag.titel}</h2>
-            <div className="lg:col-span-7 lg:col-start-2">
-              <p className={descriptionClass}>{opAanvraag.omschrijving}</p>
-              <p className={priceClass}>From — {opAanvraag.vanafPrijs}</p>
-            </div>
-          </div>
+          <ServiceRow number="01" service={primair} />
+          <ServiceRow number="02" service={secundair} />
+          <ServiceRow number="03" service={opAanvraag} />
         </div>
 
         {/* How it works — separation from the services above comes from

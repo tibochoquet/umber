@@ -1,34 +1,36 @@
 import type { Service } from "../types";
 
 // All three get equal structural weight in Diensten.tsx (same heading
-// size, same description slot) — tier still orders them, it just no
-// longer also shrinks them.
+// size, same description slot, same grid columns) — tier still orders
+// them, it just no longer also shrinks or misaligns them.
 //
-// One flat €100/h rate across all three — scope varies too much per
-// project for a fixed "from" price, so this is deliberately a rate, not
-// an estimate. The fuller "get in touch for a real quote" framing lives
-// once on Contact (site.ts pricing.startingAt) rather than repeating it
-// on every row here.
+// Per-deliverable pricing, not hourly: charging by the hour works against
+// selling speed through AI (the faster the work, the less it earns).
+// priceLabel/priceNote are TODO for primary/secondary — real figures and
+// package contents needed, see CONTENT-TODO.md. onRequest's "By
+// arrangement" is already a complete answer, not a placeholder — custom
+// work is quoted per project, not priced in advance.
 export const services: Service[] = [
   {
     tier: "primary",
     titel: "AI Product Content",
     omschrijving:
       "Videos and images for webshops and brands: content made to sell, not just to look good.",
-    vanafPrijs: "€100/hour",
+    priceLabel: "TODO",
+    priceNote: "TODO",
   },
   {
     tier: "secondary",
     titel: "Websites & Landing Pages",
     omschrijving: "Fast, considered sites and landing pages that live up to the content they carry.",
-    vanafPrijs: "€100/hour",
+    priceLabel: "TODO",
+    priceNote: "TODO",
   },
   {
     tier: "onRequest",
     titel: "Apps, Documents & Custom AI Solutions",
-    // "By arrangement" already lives in the "03 — By arrangement" label
-    // (Diensten.tsx) — stating it again here duplicated the phrase.
     omschrijving: "For problems that don't fit a standard box.",
-    vanafPrijs: "€100/hour",
+    priceLabel: "By arrangement",
+    priceNote: "Scoped and quoted per project.",
   },
 ];

@@ -201,11 +201,11 @@ export default function CaseCarousel({ cases }: { cases: Case[] }) {
         type="range"
         min={0}
         max={1}
-        step={0.02}
+        step={0.005}
         value={progress}
         onChange={handleSliderChange}
         aria-label="Scroll through main projects"
-        className="mt-8 h-1 w-full max-w-56 cursor-pointer appearance-none rounded-full bg-border accent-accent-strong"
+        className="mt-8 h-1 w-full max-w-md cursor-pointer appearance-none rounded-full bg-border accent-accent-strong"
       />
     </div>
   );

@@ -21,7 +21,9 @@ export const magicHalloweenProps: Case = {
   gallery: [],
   liveUrl: "https://magic-halloween-props.vercel.app",
   credits: [],
-  tier: "supporting",
+  // Carousel line-up is now Daily Pet Goods / Between Real and Made /
+  // Magic Halloween Props specifically — see lib/data/case-studies/index.ts.
+  tier: "lead",
   status: "complete",
   body: {
     context:

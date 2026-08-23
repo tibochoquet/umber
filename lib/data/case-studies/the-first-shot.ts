@@ -23,7 +23,9 @@ export const theFirstShot: Case = {
   gallery: [],
   liveUrl: null,
   credits: [],
-  tier: "lead",
+  // Carousel line-up is now Daily Pet Goods / Between Real and Made /
+  // Magic Halloween Props specifically — see lib/data/case-studies/index.ts.
+  tier: "supporting",
   status: "complete",
   body: {
     context:

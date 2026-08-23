@@ -36,9 +36,9 @@ export const betweenRealAndMade: Case = {
   ],
   liveUrl: "https://betweenrealandmade.nl",
   credits: [],
-  // Two lead cases now, not three (The First Shot, Music Prototype) — see
-  // Work.tsx. This case moves to supporting.
-  tier: "supporting",
+  // Carousel line-up is now Daily Pet Goods / Between Real and Made /
+  // Magic Halloween Props specifically — see lib/data/case-studies/index.ts.
+  tier: "lead",
   status: "complete",
   body: {
     context:

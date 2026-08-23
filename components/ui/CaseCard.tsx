@@ -92,7 +92,7 @@ export default function CaseCard({ caseStudy, index }: Props) {
           alt={caseStudy.title}
           fill
           className="object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]"
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 30vw"
+          sizes="(max-width: 640px) 100vw, 18rem"
         />
         <span
           aria-hidden="true"

@@ -16,16 +16,17 @@ import { saveurSavoir } from "./saveur-savoir";
 //     design) reflects the old "AV generalist" positioning this site is
 //     explicitly moving away from. Not integrated without sign-off.
 //   - showreel: explicitly excluded by the content brief itself.
-// dailyPetGoods leads — getLeadCases() preserves this array's order, so
-// its position here is also its position in the carousel.
+// Carousel line-up (tier: "lead") is Daily Pet Goods, Between Real and
+// Made, Magic Halloween Props — getLeadCases() preserves this array's
+// order, so their position here is also their position in the carousel.
 export const caseStudies: Case[] = [
   dailyPetGoods,
+  betweenRealAndMade,
+  magicHalloweenProps,
   theFirstShot,
   musicPrototype,
-  betweenRealAndMade,
   clothingBrandCommercial,
   musicVideoChihiro,
-  magicHalloweenProps,
   saveurSavoir,
 ];
 

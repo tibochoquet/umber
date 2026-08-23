@@ -44,37 +44,30 @@ Case data lives in `lib/data/case-studies/<slug>.ts`.
   site itself, and your Outcome answer didn't name one either — `client`
   stays set to "Saveur & Savoir". Say if there's a real name to swap in.
 
-## Services pricing — needs real figures (replaces the old hourly line)
+## Status: zero open TODOs
 
-The flat "€100/hour" line on every service is gone: hourly billing fought
-the AI-speed pitch, and identical numbers on all three told buyers
-nothing. Replaced with per-deliverable `priceLabel`/`priceNote` fields in
-`lib/data/services.ts`, but no prices or package contents were invented:
+Everything below was open in a prior pass and is now resolved with real
+values from you:
 
-- [ ] `primary` (AI Product Content) — `priceLabel`/`priceNote` both TODO.
-      Needs something like "From €X per product set" plus what that
-      includes (e.g. "10 images + 1 short video").
-- [ ] `secondary` (Websites & Landing Pages) — same, both TODO.
-- [x] `onRequest` (Apps, Documents & Custom AI Solutions) — "By
-      arrangement" / "Scoped and quoted per project." is a real final
-      value, not a placeholder: bespoke work doesn't get a pre-quoted price.
+- **Services pricing** (`lib/data/services.ts`) — flat "€100/hour" on
+  every service replaced with per-deliverable `priceLabel`/`priceNote`:
+  AI Product Content "From €600 per product set", Websites & Landing
+  Pages "From €1,200 per landing page", Apps/Documents/Custom AI
+  Solutions "By arrangement". A standalone "All prices excluding VAT"
+  note now sits under the price column in `Diensten.tsx`.
+- **`contact.whatIAsk`** (`lib/data/site.ts`) — real intake copy, rendered
+  as body text directly under the email address in `Contact.tsx` rather
+  than in the small mono-label grid it used to sit in.
+- **`pricing.startingAt`** — deleted, field and all. A page-level minimum
+  on top of three per-service prices was duplicate information that would
+  drift out of sync with them.
+- **`metadataBase`** (`app/layout.tsx`) — set to `https://umber.studio`.
+  Confirmed it actually resolves (real A record, live nameservers) before
+  setting it, though DNS reachability doesn't guarantee the production
+  deployment is what's currently served there — worth a spot-check once
+  it's live.
 
-## Other open TODOs in `lib/data/site.ts`
-
-- [ ] `contact.whatIAsk` — what you need from a lead before starting
-      (scope, timeline, budget range, brand assets, etc).
-- [ ] `pricing.startingAt` — a real starting price or project minimum.
-      Briefly held "€100/hour, every project's different..." but reverted
-      to TODO once the hourly model was scrapped above; needs a value that
-      fits the per-deliverable model instead.
-
-## Not content, but still open
-
-- **`metadataBase`** (`app/layout.tsx`) is unset, so Next.js resolves the
-  OG/Twitter image URLs against `localhost:3000` at build time. No
-  confirmed production domain exists yet (a previous placeholder,
-  `umber.studio`, was never a real working domain) — needs the actual
-  domain once you have one.
+If you add new content areas, add them back here as they come up.
 
 ## Ready for Phase 2 whenever you are
 

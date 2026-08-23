@@ -61,19 +61,8 @@ export const site = {
     email: "tibo.choquet@gmail.com",
     phone: "0614026769",
     responseTime: "Within 24 hours",
-    // TODO (Tibo): the only one you didn't cover — what you actually need
-    // from a lead before starting (budget range, timeline, examples of
-    // what they want, brand assets, etc). See CONTENT-TODO.md.
-    whatIAsk: "TODO: what you need from a lead before starting",
-  },
-
-  // Hourly rate was a placeholder model, dropped per the pricing
-  // restructure (lib/data/services.ts priceLabel/priceNote) — hourly
-  // billing works against selling speed. TODO (Tibo): a real starting
-  // figure for the Contact section, once the per-deliverable prices below
-  // exist. See CONTENT-TODO.md.
-  pricing: {
-    startingAt: "TODO: starting price or project minimum",
+    whatIAsk:
+      "Send whatever you have: what the product or project is, a link to your shop or brand, when you need it, and a rough budget. Product photos help but aren't required to start. You'll hear back within one working day.",
   },
 
   socials: [

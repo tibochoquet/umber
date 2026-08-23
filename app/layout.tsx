@@ -26,6 +26,7 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://umber.studio"),
   title: "Umber: content and products that sell",
   description:
     "Umber makes AI product content, websites and AI solutions for webshops and brands that want to sell, not just look good.",

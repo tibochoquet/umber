@@ -6,31 +6,30 @@ import type { Service } from "../types";
 //
 // Per-deliverable pricing, not hourly: charging by the hour works against
 // selling speed through AI (the faster the work, the less it earns).
-// priceLabel/priceNote are TODO for primary/secondary — real figures and
-// package contents needed, see CONTENT-TODO.md. onRequest's "By
-// arrangement" is already a complete answer, not a placeholder — custom
-// work is quoted per project, not priced in advance.
+// onRequest's "By arrangement" is a complete answer, not a placeholder —
+// custom work is quoted per project, not priced in advance.
 export const services: Service[] = [
   {
     tier: "primary",
     titel: "AI Product Content",
     omschrijving:
       "Videos and images for webshops and brands: content made to sell, not just to look good.",
-    priceLabel: "TODO",
-    priceNote: "TODO",
+    priceLabel: "From €600 per product set",
+    priceNote: "10 images + one 10–15 second video, delivered in web and social formats",
   },
   {
     tier: "secondary",
     titel: "Websites & Landing Pages",
     omschrijving: "Fast, considered sites and landing pages that live up to the content they carry.",
-    priceLabel: "TODO",
-    priceNote: "TODO",
+    priceLabel: "From €1,200 per landing page",
+    priceNote:
+      "Single page, responsive, built and deployed, copy and imagery included. Multi-page sites by arrangement.",
   },
   {
     tier: "onRequest",
     titel: "Apps, Documents & Custom AI Solutions",
     omschrijving: "For problems that don't fit a standard box.",
     priceLabel: "By arrangement",
-    priceNote: "Scoped and quoted per project.",
+    priceNote: "Scoped per project after an intro call",
   },
 ];

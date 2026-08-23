@@ -46,6 +46,11 @@ export default function Diensten() {
           <ServiceRow number="01" service={primair} />
           <ServiceRow number="02" service={secundair} />
           <ServiceRow number="03" service={opAanvraag} />
+          <div className="grid grid-cols-1 pt-2 lg:grid-cols-12">
+            <p className="font-mono text-[11px] tracking-[0.1em] text-ink-faint uppercase lg:col-span-4 lg:col-start-9">
+              All prices excluding VAT
+            </p>
+          </div>
         </div>
 
         {/* How it works — separation from the services above comes from

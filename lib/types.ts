@@ -4,12 +4,11 @@ export interface Service {
   tier: ServiceTier;
   titel: string;
   omschrijving: string;
-  /** Per-deliverable, e.g. "From €X per product set". Real value TODO
-   *  for primary/secondary, see CONTENT-TODO.md. "By arrangement" for
-   *  onRequest is already final, not a placeholder. */
+  /** Per-deliverable, e.g. "From €600 per product set". "By arrangement"
+   *  for onRequest since bespoke work isn't priced in advance. */
   priceLabel: string;
-  /** What that price actually includes, e.g. "10 images + 1 short video".
-   *  Real value TODO for primary/secondary, see CONTENT-TODO.md. */
+  /** What that price actually includes, e.g. "10 images + one 10–15
+   *  second video". */
   priceNote: string;
 }
 

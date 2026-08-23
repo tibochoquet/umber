@@ -3,8 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Container from "../ui/Container";
-import Logo from "../ui/Logo";
-import { site } from "../../lib/data/site";
+import LogoLockupHorizontal from "../ui/LogoLockupHorizontal";
 
 // Work first — it's the thing that does the selling, not Services.
 const navItems = [
@@ -20,9 +19,8 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-bg">
       <Container wide className="flex items-center justify-between py-5">
-        <Link href="/" className="flex items-center gap-3 text-ink">
-          <Logo className="h-8 w-8" />
-          <span className="font-display text-lg tracking-wide">{site.naam}</span>
+        <Link href="/" className="text-ink">
+          <LogoLockupHorizontal className="h-8 w-auto" />
         </Link>
 
         <nav className="hidden items-center gap-8 font-mono text-xs tracking-[0.1em] text-ink-muted uppercase lg:flex">

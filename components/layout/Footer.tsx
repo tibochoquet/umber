@@ -1,13 +1,12 @@
 import Link from "next/link";
+import LogoLockupVertical from "../ui/LogoLockupVertical";
 import { site } from "../../lib/data/site";
 
 export default function Footer() {
   return (
     <footer className="bg-bg px-6 pt-20 pb-8 sm:px-8 lg:pr-12 lg:pl-20">
-      <Link href="/" className="block">
-        <span className="font-display text-[clamp(4rem,18vw,14rem)] leading-[0.85] text-ink transition-colors duration-200 hover:text-accent-strong">
-          {site.naam}
-        </span>
+      <Link href="/" className="block text-ink transition-colors duration-200 hover:text-accent-strong">
+        <LogoLockupVertical className="h-auto w-[clamp(14rem,45vw,28rem)]" />
       </Link>
 
       <div className="mt-16 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-4">

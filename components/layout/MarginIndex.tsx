@@ -57,6 +57,13 @@ export default function MarginIndex() {
   // that are actually part of that content.
   const onServices = active === "services";
 
+  // About is the one light surface on the site — the rail's dark-surface
+  // colours (ink-faint 2.6:1, accent-strong 1.8:1) are both well under
+  // AA on that cream background. Swap to the -on-light set rather than
+  // hiding the rail there; unlike services, about has no numbering of
+  // its own for the rail to collide with.
+  const onLightSurface = active === "about";
+
   return (
     <nav
       aria-label="Section navigation"
@@ -68,6 +75,9 @@ export default function MarginIndex() {
       {sections.map((section, i) => {
         const number = String(i + 1).padStart(2, "0");
         const isActive = active === section.id;
+        const inactiveClass = onLightSurface
+          ? "text-ink-on-light-muted hover:text-ink-on-light"
+          : "text-ink-faint hover:text-ink-muted";
         return (
           <a
             key={section.id}
@@ -75,7 +85,7 @@ export default function MarginIndex() {
             aria-label={`Go to section ${number}, ${section.label}`}
             aria-current={isActive ? "true" : undefined}
             className={`font-mono text-[11px] tracking-[0.1em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
-              isActive ? "text-accent-strong" : "text-ink-faint hover:text-ink-muted"
+              isActive ? (onLightSurface ? "text-accent-on-light" : "text-accent-strong") : inactiveClass
             }`}
           >
             {number}

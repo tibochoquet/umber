@@ -1,9 +1,9 @@
+import Image from "next/image";
 import Container from "../ui/Container";
 import ScrollLine from "../ui/ScrollLine";
 import { services } from "../../lib/data/services";
 import { processSteps } from "../../lib/data/process";
 import { site } from "../../lib/data/site";
-import { RibbonKnot, HorizonSweep, Flourish } from "../ui/MarkMotif";
 
 // One shared grammar with Work's lead cases: a small hanging mono number
 // sits directly against the title instead of stranded in its own grid
@@ -13,35 +13,63 @@ const descriptionClass = "text-base leading-relaxed text-ink-muted";
 const priceLabelClass = "mt-3 font-mono text-xs text-ink-faint";
 const priceNoteClass = "mt-1 text-xs text-ink-faint";
 
-// One motif per service, from the shared signature graphic language —
-// the closed ribbon-knot for content ("consider it from every angle"),
-// the horizon line for sites, the scattered flourish (the least
-// geometric of the three) for bespoke/custom work.
-const motifByTier = {
-  primary: RibbonKnot,
-  secondary: HorizonSweep,
-  onRequest: Flourish,
-} as const;
+// Brand art assets (source-material/art/, generated via
+// source-material/optimize_art.py into public/art/ as webp/avif at
+// 640/1280/1920w). These are decorative brand imagery, not case-study
+// content — they never appear in Work.
+const imageByTier: Record<(typeof services)[number]["tier"], { name: string; alt: string }> = {
+  primary: {
+    name: "01-product-content",
+    alt: "Close-up product photography of a glazed ceramic pitcher, an example of editorial AI product content.",
+  },
+  secondary: {
+    name: "02-websites-landing",
+    alt: "A laptop on a desk displaying a minimal landing page for a handmade leather goods brand.",
+  },
+  onRequest: {
+    name: "03-custom-ai",
+    alt: "An abstract illustration of interlocking circular forms and fine lines, standing in for bespoke digital systems work.",
+  },
+};
 
 function ServiceRow({ number, service }: { number: string; service: (typeof services)[number] }) {
-  const Motif = motifByTier[service.tier];
-  return (
-    <div className="group relative overflow-hidden border-t border-border py-10 first:border-t-0 first:pt-0">
-      {/* Hover reveal — slow, low-opacity, art-direction rather than a
-          UI affordance. Bleeds into the row's own right-side margin so
-          it never displaces the text under it. */}
-      <Motif className="pointer-events-none absolute top-1/2 right-0 h-[220%] w-auto translate-x-1/4 -translate-y-1/2 text-accent-strong opacity-0 transition-all duration-700 ease-editorial group-hover:translate-x-8 group-hover:opacity-[0.16]" />
+  const image = imageByTier[service.tier];
 
-      <div className="relative grid grid-cols-1 gap-x-8 gap-y-4 lg:grid-cols-12">
-        <div className="flex items-baseline gap-4 sm:gap-6 lg:col-span-7">
+  return (
+    <div className="group border-t border-border py-10 first:border-t-0 first:pt-0">
+      <div className="grid grid-cols-1 gap-x-8 gap-y-4 lg:grid-cols-12">
+        <div className="flex items-baseline gap-4 sm:gap-6 lg:col-span-5">
           <span className="font-mono text-sm text-ink-faint">{number}</span>
           <h2 className={headingClass}>{service.titel}</h2>
         </div>
+
+        {/* Desktop only — fills the empty middle column on hover. Opacity
+            only, no scale or movement, so the text around it never shifts.
+            "hidden" below lg means display:none, which browsers never
+            fetch images out of, so nothing downloads on narrower viewports
+            just because this markup exists in the DOM. */}
+        <div className="relative hidden lg:col-span-3 lg:col-start-6 lg:block">
+          <Image
+            src={`/art/${image.name}-1280.webp`}
+            alt={image.alt}
+            fill
+            sizes="(min-width: 1024px) 22vw, 0px"
+            className="object-cover opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 motion-reduce:transition-none"
+          />
+        </div>
+
         <div className="lg:col-span-4 lg:col-start-9">
           <p className={descriptionClass}>{service.omschrijving}</p>
           <p className={priceLabelClass}>{service.priceLabel}</p>
           {service.priceNote && <p className={priceNoteClass}>{service.priceNote}</p>}
         </div>
+      </div>
+
+      {/* Touch/narrow viewports get no hover, so the image is simply
+          always present at small size instead of a desktop-only feature
+          mobile visitors never discover. */}
+      <div className="relative mt-4 aspect-[4/3] w-36 lg:hidden">
+        <Image src={`/art/${image.name}-640.webp`} alt={image.alt} fill sizes="144px" className="object-cover" />
       </div>
     </div>
   );

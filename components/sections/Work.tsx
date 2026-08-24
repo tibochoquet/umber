@@ -3,9 +3,20 @@ import CaseCarousel from "../ui/CaseCarousel";
 import { getLeadCases, getSupportingCases } from "../../lib/data/case-studies";
 
 // Lead ("main") cases run as an auto-advancing, draggable carousel —
-// CaseCarousel.tsx. Supporting cases follow smaller and centered — flex-wrap
-// with a fixed card width instead of a grid, so an incomplete last row
-// centers itself too rather than trailing off to one side.
+// CaseCarousel.tsx. Supporting cases follow in a 12-col grid with varied
+// scale: large / medium / medium / large / large (centered) instead of
+// five identical tiles, so the grid reads as curated rather than
+// templated. Spans sum to 12 per row; the fifth card's col-start-3 +
+// col-span-8 centers it with two empty columns on each side, a
+// deliberate closing beat rather than a leftover last item.
+const layout: { size: "large" | "medium"; span: string }[] = [
+  { size: "large", span: "lg:col-span-7" },
+  { size: "medium", span: "lg:col-span-5" },
+  { size: "medium", span: "lg:col-span-5" },
+  { size: "large", span: "lg:col-span-7" },
+  { size: "large", span: "lg:col-span-8 lg:col-start-3" },
+];
+
 export default function Work() {
   const leadCases = getLeadCases();
   const supportingCases = getSupportingCases();
@@ -19,12 +30,15 @@ export default function Work() {
       <CaseCarousel cases={leadCases} />
 
       {supportingCases.length > 0 && (
-        <div className="mt-16 flex flex-wrap justify-center gap-x-8 gap-y-14 border-t border-border pt-16 lg:pt-20">
-          {supportingCases.map((caseStudy, i) => (
-            <div key={caseStudy.slug} className="w-full sm:w-72 lg:w-96">
-              <CaseCard caseStudy={caseStudy} index={leadCases.length + i} />
-            </div>
-          ))}
+        <div className="mt-16 grid grid-cols-1 gap-x-8 gap-y-14 border-t border-border pt-16 sm:grid-cols-2 lg:grid-cols-12 lg:pt-20">
+          {supportingCases.map((caseStudy, i) => {
+            const { size, span } = layout[i] ?? { size: "medium" as const, span: "lg:col-span-6" };
+            return (
+              <div key={caseStudy.slug} className={span}>
+                <CaseCard caseStudy={caseStudy} index={leadCases.length + i} size={size} />
+              </div>
+            );
+          })}
         </div>
       )}
     </section>

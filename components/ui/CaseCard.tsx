@@ -5,6 +5,9 @@ import type { Case, CaseMedium } from "../../lib/types";
 interface Props {
   caseStudy: Case;
   index: number;
+  /** Supporting tier only — Work.tsx assigns this per card so the grid
+   *  reads as varied editorial rhythm instead of identical tiles. */
+  size?: "large" | "medium";
 }
 
 const mediumLabel: Record<CaseMedium, string> = {
@@ -46,7 +49,7 @@ function MetaRow({ caseStudy }: { caseStudy: Case }) {
 // self-contained grid cards (Work.tsx puts several per row): the number
 // becomes a small badge on the image instead of eating a column of its
 // own, so they hold up in a narrower grid cell.
-export default function CaseCard({ caseStudy, index }: Props) {
+export default function CaseCard({ caseStudy, index, size = "medium" }: Props) {
   const number = String(index + 1).padStart(2, "0");
 
   if (caseStudy.tier === "lead") {
@@ -84,9 +87,12 @@ export default function CaseCard({ caseStudy, index }: Props) {
     );
   }
 
+  const aspectClass = size === "large" ? "aspect-[16/10]" : "aspect-[4/3]";
+  const titleClass = size === "large" ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl";
+
   return (
     <Link href={`/work/${caseStudy.slug}`} className="group block">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-bg-raised">
+      <div className={`relative ${aspectClass} overflow-hidden rounded-2xl bg-bg-raised`}>
         <Image
           src={caseStudy.poster}
           alt={caseStudy.title}
@@ -99,8 +105,14 @@ export default function CaseCard({ caseStudy, index }: Props) {
 
       <div className="mt-4">
         <MetaRow caseStudy={caseStudy} />
-        <h3 className="mt-2 text-xl text-ink underline decoration-transparent underline-offset-4 transition-colors duration-200 group-hover:text-accent-strong group-hover:decoration-accent-strong sm:text-2xl">
+        <h3 className={`mt-2 inline-flex items-baseline gap-2 ${titleClass} text-ink underline decoration-transparent underline-offset-4 transition-colors duration-200 group-hover:text-accent-strong group-hover:decoration-accent-strong`}>
           {caseStudy.title}
+          <span
+            aria-hidden="true"
+            className="inline-block -translate-x-1 text-base opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
+          >
+            →
+          </span>
         </h3>
         <p className="mt-2 text-sm text-ink-muted">{caseStudy.summary}</p>
       </div>

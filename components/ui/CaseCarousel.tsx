@@ -176,8 +176,14 @@ export default function CaseCarousel({ cases }: { cases: Case[] }) {
                 {caseStudy.year !== "TODO" && <span className="text-ink-faint">{caseStudy.year}</span>}
                 {showRole && <span className="text-ink-faint">{caseStudy.role[0]}</span>}
               </div>
-              <h3 className="mt-2 text-2xl text-ink underline decoration-transparent underline-offset-4 transition-colors duration-200 group-hover:text-accent-strong group-hover:decoration-accent-strong sm:text-3xl">
+              <h3 className="mt-2 inline-flex items-baseline gap-2 text-2xl text-ink underline decoration-transparent underline-offset-4 transition-colors duration-200 group-hover:text-accent-strong group-hover:decoration-accent-strong sm:text-3xl">
                 {caseStudy.title}
+                <span
+                  aria-hidden="true"
+                  className="inline-block -translate-x-1 text-lg opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
+                >
+                  →
+                </span>
               </h3>
               <p className="mt-2 max-w-md text-sm text-ink-muted sm:text-base">{caseStudy.summary}</p>
             </div>

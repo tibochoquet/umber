@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useActiveSection } from "../../lib/hooks/useActiveSection";
 
 // De bewuste eigenaardigheid van deze site: een doorlopende sectienummering
 // in de linkermarge (alleen desktop). Alleen de cijfers, klein en laag
@@ -18,58 +18,40 @@ const sections = [
   { id: "contact", label: "Contact" },
 ];
 
+const sectionIds = sections.map((s) => s.id);
+
+// Services has its own inline 01–03 numbering, and Contact is deliberately
+// quiet/self-contained (large email/phone links, no other chrome) — the
+// rail repeating next to both reads as the same template motif showing up
+// everywhere rather than a considered wayfinding device. Fade it out on
+// both instead.
+const deemphasizedSections = new Set(["services", "contact"]);
+
 export default function MarginIndex() {
-  const [active, setActive] = useState(sections[0].id);
+  const active = useActiveSection(sectionIds);
 
   // A rail with one or two numbers on it doesn't orient anyone — it's
   // just floating marks next to whatever thin content that page has. Only
   // worth showing once there's an actual sequence to move through.
   const showRail = sections.length >= 3;
 
-  useEffect(() => {
-    if (!showRail) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActive(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: "-45% 0px -45% 0px" }
-    );
-
-    const elements = sections
-      .map((section) => document.getElementById(section.id))
-      .filter((el): el is HTMLElement => el !== null);
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [showRail]);
-
   if (!showRail) return null;
 
-  // The services section has its own inline 01–03 numbering — the rail's
-  // 01–05 running alongside it is a second, unrelated counting system on
-  // the same screen. Fade out while services is the active section
-  // rather than showing both at once; the inline numbers are the ones
-  // that are actually part of that content.
-  const onServices = active === "services";
+  const deemphasized = deemphasizedSections.has(active);
 
   // About is the one light surface on the site — the rail's dark-surface
   // colours (ink-faint 2.6:1, accent-strong 1.8:1) are both well under
   // AA on that cream background. Swap to the -on-light set rather than
-  // hiding the rail there; unlike services, about has no numbering of
-  // its own for the rail to collide with.
+  // hiding the rail there; unlike services/contact, about has no chrome
+  // of its own for the rail to collide with.
   const onLightSurface = active === "about";
 
   return (
     <nav
       aria-label="Section navigation"
-      aria-hidden={onServices}
+      aria-hidden={deemphasized}
       className={`fixed top-1/2 left-6 z-30 hidden -translate-y-1/2 flex-col gap-4 transition-opacity duration-300 lg:flex ${
-        onServices ? "pointer-events-none opacity-0" : "opacity-100"
+        deemphasized ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
       {sections.map((section, i) => {

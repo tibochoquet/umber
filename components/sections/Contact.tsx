@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Container from "../ui/Container";
 import Eyebrow from "../ui/Eyebrow";
+import { FullMark } from "../ui/MarkMotif";
 import { site } from "../../lib/data/site";
 
 // Grouped for readability only — site.contact.phone stays the plain
@@ -20,8 +21,15 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="py-section-xl">
-      <Container className="max-w-2xl">
+    <section id="contact" className="relative overflow-hidden py-section-xl">
+      {/* Same signature motif as About, mirrored and cropped differently
+          so it doesn't read as a copy-paste of that section, and kept
+          clear of the text column (which stops at max-w-2xl). Quiet and
+          dark rather than a photograph — this is the "confident, no
+          random imagery" close of the page. */}
+      <FullMark className="pointer-events-none absolute top-1/2 right-[-18%] h-[130%] w-auto -translate-y-1/2 scale-x-[-1] text-ink opacity-[0.04]" />
+
+      <Container className="relative max-w-2xl">
         <Eyebrow>{site.contact.eyebrow}</Eyebrow>
         <h2 className="mt-6 text-[clamp(2.5rem,7vw,6rem)] leading-[1.02]">{site.contact.titel}</h2>
         <p className="mt-4 text-base text-ink-muted">{site.contact.tekst}</p>

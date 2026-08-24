@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Container from "../ui/Container";
 import LogoLockupHorizontal from "../ui/LogoLockupHorizontal";
+import { useActiveSection } from "../../lib/hooks/useActiveSection";
 
 // Work first — it's the thing that does the selling, not Services.
 const navItems = [
@@ -13,8 +14,14 @@ const navItems = [
   { label: "Contact", href: "#contact" },
 ];
 
+const navSectionIds = navItems.map((item) => item.href.slice(1));
+
 export default function Header() {
   const [open, setOpen] = useState(false);
+  // Shares the exact observer MarginIndex uses (same rootMargin, same
+  // section ids minus "hero") so nav gets a real active-state without a
+  // second parallel IntersectionObserver watching the same elements.
+  const active = useActiveSection(navSectionIds);
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-bg">
@@ -24,11 +31,19 @@ export default function Header() {
         </Link>
 
         <nav className="hidden items-center gap-8 font-mono text-xs tracking-[0.1em] text-ink-muted uppercase lg:flex">
-          {navItems.map((item) => (
-            <a key={item.href} href={item.href} className="transition-colors hover:text-accent-strong">
-              {item.label}
-            </a>
-          ))}
+          {navItems.map((item) => {
+            const isActive = active === item.href.slice(1);
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? "true" : undefined}
+                className={`transition-colors hover:text-accent-strong ${isActive ? "text-accent-strong" : ""}`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
         <button

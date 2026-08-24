@@ -81,7 +81,7 @@ export default function Hero() {
           volgt de headline altijd direct in de content, en wordt dus nooit
           voorbij de viewport geduwd wanneer de headline meer regels nodig
           heeft. Het geheel wordt als groep verticaal gecentreerd. */}
-      <div className="relative flex min-h-[100vh] flex-col justify-center gap-10 px-6 py-24 sm:px-8 lg:pr-12 lg:pl-20 lg:py-0">
+      <div className="relative flex min-h-[100vh] flex-col justify-center gap-8 px-6 py-24 sm:px-8 lg:pr-12 lg:pl-20 lg:py-0">
         <div className="max-w-3xl">
           <p className="flex items-center gap-3 font-mono text-xs tracking-[0.2em] text-accent-strong uppercase">
             <span aria-hidden="true" className="h-px w-8 bg-accent-soft" />
@@ -94,7 +94,7 @@ export default function Hero() {
         </div>
 
         <div className="max-w-md lg:ml-auto lg:text-right">
-          <p className="text-base leading-relaxed text-ink-muted">{site.hero.intro}</p>
+          <p className="text-lg leading-snug text-ink-muted sm:text-xl">{site.hero.intro}</p>
           <Button href="#contact" className="mt-6">
             {site.hero.ctaPrimair}
           </Button>

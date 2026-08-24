@@ -1,21 +1,30 @@
 @import "tailwindcss";
 
 /*
-  Umber is a dark, warm editorial brand — no light/dark-mode toggle.
-  All colours live in one @theme block; --color-accent is the one line
-  you'd ever touch to swap terracotta for another accent colour.
+  Umber is a dark, warm editorial brand with one deliberate light pivot
+  (the About section) — not a light/dark-mode toggle, a fixed choice per
+  surface. --color-accent is the one line you'd touch to swap terracotta
+  for another accent colour.
 
-  Contrast checked against WCAG AA (4.5:1 for normal text) against
-  --color-bg: ink 15.1:1, ink-muted 8.3:1, ink-faint 5.5:1,
-  accent-strong 8.2:1, accent 5.9:1. --color-accent-soft is only ever
-  used for non-text fills/lines (never as text colour), so it isn't
-  held to the text ratio.
+  Three dark-surface tones (bg/bg-raised/bg-raised-hover) plus one light
+  surface (bg-light) and its own text/accent set, since none of the dark
+  surface's text colours are safe on cream.
+
+  Contrast checked against WCAG AA (4.5:1 for normal text):
+  against --color-bg: ink 15.5:1, ink-muted 8.5:1, ink-faint 5.6:1,
+  accent-strong 8.4:1, accent 6.1:1.
+  against --color-bg-light: ink-on-light 13.8:1, ink-on-light-muted 7.1:1,
+  accent-on-light 5.4:1. accent-strong measures 1.8:1 on bg-light and
+  must never be used there — accent-on-light is the light-surface
+  equivalent. accent-soft doubles as accent-on-light's value; it's used
+  as a text colour only on the light surface, never on dark (there it
+  stays fills/lines only, per its original role).
 */
 @theme {
-  /* ---- Colour ---- */
-  --color-bg: #1b1512;
-  --color-bg-raised: #251e19;
-  --color-bg-raised-hover: #2f2620;
+  /* ---- Colour: dark surfaces ---- */
+  --color-bg: #17120f;
+  --color-bg-raised: #211814;
+  --color-bg-raised-hover: #2b2019;
   --color-ink: #f3e9dc;
   --color-ink-muted: #c3ac91;
   --color-ink-faint: #9c8b76;
@@ -26,6 +35,13 @@
   --color-accent-strong: #f0996b;
   --color-accent-soft: #8a4a2c;
   --color-accent-ink: #1e1712;
+
+  /* ---- Colour: the one light surface (About) ---- */
+  --color-bg-light: #ede4d7;
+  --color-ink-on-light: #211814;
+  --color-ink-on-light-muted: #55473a;
+  --color-border-on-light: #ddd0ba;
+  --color-accent-on-light: #8a4a2c;
 
   /* ---- Typography ---- */
   --font-display: var(--font-display), "Fraunces", serif;

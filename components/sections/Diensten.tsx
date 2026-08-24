@@ -1,32 +1,47 @@
 import Container from "../ui/Container";
+import ScrollLine from "../ui/ScrollLine";
 import { services } from "../../lib/data/services";
 import { processSteps } from "../../lib/data/process";
 import { site } from "../../lib/data/site";
+import { RibbonKnot, HorizonSweep, Flourish } from "../ui/MarkMotif";
 
-// One 12-column grid, reused identically by all three rows — same start
-// column and span for number / heading / description+price every time.
-// Previously each row improvised its own column spans (01's description
-// sat at col-start-9, 02's at col-start-7, 03's ran underneath instead of
-// beside), which is why the headings never shared an x-position and the
-// page read as unfinished. Equal weight only means something if the
-// structure is actually parallel.
+// One shared grammar with Work's lead cases: a small hanging mono number
+// sits directly against the title instead of stranded in its own grid
+// column — that gap was the actual bug, not the row layout around it.
 const headingClass = "text-3xl sm:text-4xl lg:text-5xl";
 const descriptionClass = "text-base leading-relaxed text-ink-muted";
 const priceLabelClass = "mt-3 font-mono text-xs text-ink-faint";
 const priceNoteClass = "mt-1 text-xs text-ink-faint";
 
+// One motif per service, from the shared signature graphic language —
+// the closed ribbon-knot for content ("consider it from every angle"),
+// the horizon line for sites, the scattered flourish (the least
+// geometric of the three) for bespoke/custom work.
+const motifByTier = {
+  primary: RibbonKnot,
+  secondary: HorizonSweep,
+  onRequest: Flourish,
+} as const;
+
 function ServiceRow({ number, service }: { number: string; service: (typeof services)[number] }) {
+  const Motif = motifByTier[service.tier];
   return (
-    <div className="grid grid-cols-1 gap-x-8 gap-y-4 py-10 first:pt-0 lg:grid-cols-12">
-      {/* Fixed to one column, holds a number and nothing else — this is
-          what "03 — By arrangement" broke: a two-character column asked
-          to also fit a whole phrase. */}
-      <span className="font-mono text-sm text-ink-faint lg:col-span-1">{number}</span>
-      <h2 className={`lg:col-span-6 lg:col-start-2 ${headingClass}`}>{service.titel}</h2>
-      <div className="lg:col-span-4 lg:col-start-9">
-        <p className={descriptionClass}>{service.omschrijving}</p>
-        <p className={priceLabelClass}>{service.priceLabel}</p>
-        {service.priceNote && <p className={priceNoteClass}>{service.priceNote}</p>}
+    <div className="group relative overflow-hidden border-t border-border py-10 first:border-t-0 first:pt-0">
+      {/* Hover reveal — slow, low-opacity, art-direction rather than a
+          UI affordance. Bleeds into the row's own right-side margin so
+          it never displaces the text under it. */}
+      <Motif className="pointer-events-none absolute top-1/2 right-0 h-[220%] w-auto translate-x-1/4 -translate-y-1/2 text-accent-strong opacity-0 transition-all duration-700 ease-editorial group-hover:translate-x-8 group-hover:opacity-[0.16]" />
+
+      <div className="relative grid grid-cols-1 gap-x-8 gap-y-4 lg:grid-cols-12">
+        <div className="flex items-baseline gap-4 sm:gap-6 lg:col-span-7">
+          <span className="font-mono text-sm text-ink-faint">{number}</span>
+          <h2 className={headingClass}>{service.titel}</h2>
+        </div>
+        <div className="lg:col-span-4 lg:col-start-9">
+          <p className={descriptionClass}>{service.omschrijving}</p>
+          <p className={priceLabelClass}>{service.priceLabel}</p>
+          {service.priceNote && <p className={priceNoteClass}>{service.priceNote}</p>}
+        </div>
       </div>
     </div>
   );
@@ -53,22 +68,25 @@ export default function Diensten() {
           </div>
         </div>
 
-        {/* How it works — separation from the services above comes from
-            space, not a rule; the site keeps borders to the few doing
-            real structural work elsewhere. */}
+        {/* How it works — a horizontal progression with a line that
+            draws itself in once, connecting the four steps, instead of
+            four cards that happen to sit in a row. */}
         <div className="py-section-sm">
-          <p className="pb-10 font-mono text-xs tracking-[0.15em] text-ink-faint uppercase lg:pb-14">
-            How it works
-          </p>
-          <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-            {processSteps.map((step) => (
-              <div key={step.stap}>
-                <span className="font-mono text-sm text-ink-faint">{step.stap}</span>
-                <p className="mt-3 text-lg text-ink">{step.titel}</p>
-                <p className="mt-2 text-sm text-ink-muted">{step.omschrijving}</p>
-                <p className="mt-3 font-mono text-xs text-ink-faint uppercase">{step.tijdlijn}</p>
-              </div>
-            ))}
+          <p className="pb-10 font-mono text-xs tracking-[0.15em] text-ink-faint uppercase lg:pb-14">How it works</p>
+          <div className="relative">
+            <ScrollLine className="absolute top-[9px] left-0 hidden h-px w-full bg-border-strong sm:block" />
+            <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+              {processSteps.map((step) => (
+                <div key={step.stap}>
+                  <span className="relative z-10 -ml-1 inline-block bg-bg-raised pr-2 font-mono text-sm text-ink-faint">
+                    {step.stap}
+                  </span>
+                  <p className="mt-3 text-lg text-ink">{step.titel}</p>
+                  <p className="mt-2 text-sm text-ink-muted">{step.omschrijving}</p>
+                  <p className="mt-3 font-mono text-xs text-ink-faint uppercase">{step.tijdlijn}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 

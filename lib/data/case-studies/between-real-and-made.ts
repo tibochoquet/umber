@@ -26,10 +26,16 @@ export const betweenRealAndMade: Case = {
   tools: ["Nano Banana 2", "Kling 3.0", "Next.js"],
   summary:
     "A CMD graduation research project on how generative AI changes how people experience, value and discuss music, built as a four-part participant experience.",
-  video: null,
+  // The 2:40 film itself — was never wired in before (video stayed null),
+  // so the case page could only ever show the static site cover with
+  // nothing to click. Master (source-material/video/
+  // between-real-and-made-master.mp4, 188MB, 1080p) re-encoded to h264
+  // CRF 28 for web delivery; see the commit message for size reasoning.
+  video: "/video/between-real-and-made.mp4",
   // Cover is a live capture of the site itself (scripts/capture-covers.mjs)
   // rather than a still from the AI-generated film — old poster.jpg left
-  // in place, unreferenced, in case you want it back.
+  // in place, unreferenced, in case you want it back. Also doubles as the
+  // <video>'s poster frame now that video is wired in.
   poster: "/assets/between-real-and-made/cover-1920.webp",
   gallery: [
     {

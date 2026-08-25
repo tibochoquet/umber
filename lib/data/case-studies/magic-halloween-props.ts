@@ -17,8 +17,16 @@ export const magicHalloweenProps: Case = {
   summary:
     "A niche e-commerce site for premium Halloween animatronics (zombies, witches, clowns and more), imported and stocked in the Netherlands.",
   video: null,
-  poster: "/assets/magic-halloween-props/poster.jpg",
-  gallery: [],
+  // Cover is a live capture of the site itself (scripts/capture-covers.mjs)
+  // rather than a staged product shot — old poster.jpg left in place,
+  // unreferenced, in case you want it back.
+  poster: "/assets/magic-halloween-props/cover-1920.webp",
+  gallery: [
+    {
+      src: "/assets/magic-halloween-props/cover-1920.webp",
+      alt: "Homepage of Magic Halloween Props, showing a glowing-eyed animatronic clown prop reaching toward the camera against a dark haunted-house backdrop.",
+    },
+  ],
   liveUrl: "https://magic-halloween-props.vercel.app",
   credits: [],
   // Carousel line-up is now Daily Pet Goods / Between Real and Made /

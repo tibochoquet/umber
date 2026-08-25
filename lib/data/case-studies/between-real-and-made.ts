@@ -27,12 +27,31 @@ export const betweenRealAndMade: Case = {
   summary:
     "A CMD graduation research project on how generative AI changes how people experience, value and discuss music, built as a four-part participant experience.",
   video: null,
-  poster: "/assets/between-real-and-made/poster.jpg",
+  // Cover is a live capture of the site itself (scripts/capture-covers.mjs)
+  // rather than a still from the AI-generated film — old poster.jpg left
+  // in place, unreferenced, in case you want it back.
+  poster: "/assets/between-real-and-made/cover-1920.webp",
   gallery: [
-    "/assets/between-real-and-made/scene-scroll.jpg",
-    "/assets/between-real-and-made/scene-street-musician.jpg",
-    "/assets/between-real-and-made/scene-dj-set.jpg",
-    "/assets/between-real-and-made/scene-jazz-bar.jpg",
+    {
+      src: "/assets/between-real-and-made/scene-scroll.jpg",
+      alt: "Still of a person scrolling through a phone, from the Between Real and Made AI-generated short film.",
+    },
+    {
+      src: "/assets/between-real-and-made/scene-street-musician.jpg",
+      alt: "Still of a street musician performing, from the Between Real and Made AI-generated short film.",
+    },
+    {
+      src: "/assets/between-real-and-made/scene-dj-set.jpg",
+      alt: "Still of a DJ performing to a crowd, from the Between Real and Made AI-generated short film.",
+    },
+    {
+      src: "/assets/between-real-and-made/scene-jazz-bar.jpg",
+      alt: "Still of a jazz bar performance, from the Between Real and Made AI-generated short film — the scene participants named as producing the most emotion.",
+    },
+    {
+      src: "/assets/between-real-and-made/cover-1920.webp",
+      alt: "Homepage of Between Real and Made, showing the illustrated title treatment over a photo of festival-goers seated around a table.",
+    },
   ],
   liveUrl: "https://betweenrealandmade.nl",
   credits: [],

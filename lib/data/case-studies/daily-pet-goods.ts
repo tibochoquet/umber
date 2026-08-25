@@ -20,8 +20,16 @@ export const dailyPetGoods: Case = {
   summary:
     "A direct-to-consumer webshop for premium pet products, built as a second channel alongside bol.com for more control over pricing and promotions.",
   video: null,
+  // Cover deliberately stays the lifestyle photo, not a site capture — see
+  // scripts/capture-covers.mjs's commit message for why. The site capture
+  // is here instead, leading the gallery.
   poster: "/assets/daily-pet-goods/poster.jpg",
-  gallery: [],
+  gallery: [
+    {
+      src: "/assets/daily-pet-goods/site-screenshot-1920.webp",
+      alt: 'Homepage of the Daily Pet Goods webshop, showing a golden retriever and a cat in a living room beside the headline "Dagelijkse essentials waar ze dol op zijn."',
+    },
+  ],
   liveUrl: "https://daily-pet-goods.vercel.app",
   credits: [],
   // Promoted to lead/"main projects" carousel, first in the running

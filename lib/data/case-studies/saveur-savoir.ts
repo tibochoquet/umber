@@ -19,8 +19,16 @@ export const saveurSavoir: Case = {
   summary:
     "An e-commerce site bringing French products to Dutch customers, balancing a distinct French identity with a familiar, accessible shopping experience.",
   video: null,
-  poster: "/assets/saveur-savoir/poster.jpg",
-  gallery: [],
+  // Cover is a live capture of the site itself (scripts/capture-covers.mjs)
+  // rather than a staged product shot — old poster.jpg left in place,
+  // unreferenced, in case you want it back.
+  poster: "/assets/saveur-savoir/cover-1920.webp",
+  gallery: [
+    {
+      src: "/assets/saveur-savoir/cover-1920.webp",
+      alt: "Homepage of Saveur & Savoir, showing a French country table spread with wine, bread and cheese beside the headline \"Elke dag een vleugje Frankrijk bij u thuis.\"",
+    },
+  ],
   liveUrl: "https://saveursavoir.nl",
   credits: [],
   tier: "supporting",

@@ -48,7 +48,7 @@ function assertPublishableCasesAreClean(cases: Case[]) {
       c.body.outcome,
       ...c.role,
       ...c.tools,
-      ...c.gallery,
+      ...c.gallery.flatMap((img) => [img.src, img.alt]),
       ...c.credits.flatMap((credit) => [credit.name, credit.role]),
     ];
     const leaked = stringFields.find((field) => field.includes("TODO"));

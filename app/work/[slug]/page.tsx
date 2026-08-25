@@ -157,12 +157,16 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
           </div>
         </div>
 
-        {/* Gallery — only rendered when a case actually has extra images. */}
+        {/* Gallery — only rendered when a case actually has extra images.
+            Sharp corners: a site screenshot in a rounded card reads like a
+            device-mockup cliché, and mixing sharp/rounded within the same
+            grid (once a screenshot sits next to an existing rounded scene
+            still) would look like an inconsistency rather than a choice. */}
         {caseStudy.gallery.length > 0 && (
           <div className="mt-20 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {caseStudy.gallery.map((src) => (
-              <div key={src} className="relative aspect-video overflow-hidden rounded-2xl bg-bg-raised">
-                <Image src={src} alt={`${caseStudy.title} still`} fill className="object-cover" sizes="(max-width: 640px) 100vw, 50vw" />
+            {caseStudy.gallery.map((img) => (
+              <div key={img.src} className="relative aspect-video overflow-hidden bg-bg-raised">
+                <Image src={img.src} alt={img.alt} fill className="object-cover" sizes="(max-width: 640px) 100vw, 50vw" />
               </div>
             ))}
           </div>

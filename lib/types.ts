@@ -35,6 +35,13 @@ export interface CaseCredit {
   role: string;
 }
 
+export interface CaseGalleryImage {
+  src: string;
+  /** Real, specific alt text — what the image actually shows, not a
+   *  generic "<title> still". */
+  alt: string;
+}
+
 export interface CaseBody {
   context: string;
   approach: string;
@@ -56,7 +63,7 @@ export interface Case {
   video: string | null;
   /** Path under /public/, a real frame/hero image, or a TODO note. */
   poster: string;
-  gallery: string[];
+  gallery: CaseGalleryImage[];
   liveUrl: string | null;
   credits: CaseCredit[];
   tier: CaseTier;

@@ -32,11 +32,16 @@ export const betweenRealAndMade: Case = {
   // between-real-and-made-master.mp4, 188MB, 1080p) re-encoded to h264
   // CRF 28 for web delivery; see the commit message for size reasoning.
   video: "/video/between-real-and-made.mp4",
-  // Cover is a live capture of the site itself (scripts/capture-covers.mjs)
-  // rather than a still from the AI-generated film — old poster.jpg left
-  // in place, unreferenced, in case you want it back. Also doubles as the
-  // <video>'s poster frame now that video is wired in.
-  poster: "/assets/between-real-and-made/cover-1920.webp",
+  // This is a video, so the cover is the video's own cover — the actual
+  // exhibition poster (source-material/covers/between-real-and-made-
+  // poster.jpg, found alongside the other project files), top-anchored
+  // when cropped to 16:9 so the title stays in frame rather than getting
+  // cropped out by a center crop. Also doubles as the <video>'s poster
+  // frame. The site-screenshot cover (previous pass) stays in the
+  // gallery — genuinely useful there, just not the right cover for a
+  // video-first case. The original (pre-screenshot) poster.jpg is still
+  // sitting in public/assets/, unreferenced, untouched either way.
+  poster: "/assets/between-real-and-made/poster-1920.webp",
   gallery: [
     {
       src: "/assets/between-real-and-made/scene-scroll.jpg",

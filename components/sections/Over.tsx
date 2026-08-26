@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Container from "../ui/Container";
 import { site } from "../../lib/data/site";
 import { FullMark } from "../ui/MarkMotif";
@@ -36,26 +35,6 @@ export default function Over() {
           </div>
         </div>
       </Container>
-
-      {/* The signature graphic gets a full-bleed moment of its own, a
-          sibling to Container so it isn't capped by the 7xl content
-          width — the one place on the site an image breaks the grid.
-          Shown whole via object-contain, not cropped or zoomed: the
-          enormous cream margin already in the photograph is the point,
-          not something to trim away. Decorative — the mark is already
-          named by the logo elsewhere on the page. */}
-      <div className="relative w-full pb-section-lg">
-        <div className="relative mx-auto aspect-square w-full max-w-3xl px-6">
-          <Image
-            src="/art/04-signature-1920.webp"
-            alt=""
-            aria-hidden="true"
-            fill
-            sizes="(min-width: 1024px) 48rem, 100vw"
-            className="object-contain"
-          />
-        </div>
-      </div>
     </section>
   );
 }

@@ -11,7 +11,10 @@ import type { Case } from "../../types";
 // context + summary komt rechtstreeks van jouw eigen Outcome-antwoord —
 // nieuwe info van de maker zelf, geen ander-sitebron, dus geen probleem
 // met de bron-firewall.
-// status: "complete" — Outcome hieronder is nu echt, rechtstreeks van jou.
+// status: "draft" — set back to draft at your request: a traditionally
+// shot commercial, not AI-generated work, doesn't fit the site's AI
+// creative technologist positioning. Content below is untouched and
+// still real; flip back to "complete" if you want it live again.
 export const clothingBrandCommercial: Case = {
   title: "CTRL.RUE",
   slug: "clothing-brand-commercial",
@@ -39,7 +42,7 @@ export const clothingBrandCommercial: Case = {
     { name: "Amélia Candelon", role: "Production Director" },
   ],
   tier: "supporting",
-  status: "complete",
+  status: "draft",
   body: {
     context:
       "A streetwear commercial for a fictional clothing brand, made as coursework with a full production team. Built around a bold, energetic visual identity: graffiti-inspired elements, vibrant colour and an urban aesthetic communicate the brand's attitude and character.",

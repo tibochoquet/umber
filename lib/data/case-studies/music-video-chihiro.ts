@@ -8,7 +8,11 @@ import type { Case } from "../../types";
 // antwoord — nieuwe info van de maker zelf, geen ander-sitebron.
 // Video is 2:47 en weegt na compressie ~40MB, dus nog boven de 25MB-grens
 // uit de brief — zie HARVEST-REPORT.md, langer clip dan de rest.
-// status: "complete" — Outcome hieronder is nu echt, rechtstreeks van jou.
+// status: "draft" — set back to draft at your request: a traditionally
+// shot school project (real director, DoP, actors), not AI-generated
+// work, doesn't fit the site's AI creative technologist positioning.
+// Content below is untouched and still real; flip back to "complete" if
+// you want it live again.
 export const musicVideoChihiro: Case = {
   title: "Chihiro: Music Video",
   slug: "music-video-chihiro",
@@ -32,7 +36,7 @@ export const musicVideoChihiro: Case = {
     { name: "Clémence Crouïgneau", role: "Actor" },
   ],
   tier: "supporting",
-  status: "complete",
+  status: "draft",
   body: {
     context:
       "A school assignment: pick a song and build an original music video around it. The team reinterpreted Billie Eilish's \"Chihiro\" as the story of a girl reflecting on different memories, with the visual language shifting depending on how she experiences each one: yellow for warm, positive memories, blue for the more difficult and melancholic ones, letting the audience read the emotional shifts without anything being explained literally. The video closes on the yellow gradually turning to blue, as positive memories become tangled with harder emotions in hindsight.",

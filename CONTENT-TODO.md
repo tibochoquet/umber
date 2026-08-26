@@ -6,13 +6,18 @@
 
 Case data lives in `lib/data/case-studies/<slug>.ts`.
 
-## Status: all 8 cases complete
+## Status: 6 cases published, 2 drafted
 
-- the-first-shot, music-prototype, between-real-and-made, CTRL.RUE
-  (renamed from clothing-brand-commercial), music-video-chihiro,
-  daily-pet-goods, magic-halloween-props, saveur-savoir — every case now
-  has real content in every field, no `"TODO"` values or strings left
-  anywhere in `lib/data/case-studies/`.
+- the-first-shot, music-prototype, between-real-and-made, daily-pet-goods,
+  magic-halloween-props, saveur-savoir — published, every field has real
+  content, no `"TODO"` values or strings left anywhere in
+  `lib/data/case-studies/`.
+- **CTRL.RUE** (clothing-brand-commercial) and **music-video-chihiro** —
+  set back to `status: "draft"` at your request: neither is AI-generated
+  work, and the site's positioning is specifically AI creative
+  technologist. Content is untouched and intact in their files, just not
+  rendered anywhere (marquee, grid, or their own case pages all 404) —
+  flip `status` back to `"complete"` if you want them live again.
 
 ## Not built (P2, still your call, not started)
 
@@ -23,12 +28,12 @@ Case data lives in `lib/data/case-studies/<slug>.ts`.
 - **showreel** — excluded per the brief itself. Video is in
   `source-material/video/showreel.mp4` if you change your mind.
 
-## One open flag, not a content gap
+## One open flag, not a content gap (dormant while drafted)
 
 - **music-video-chihiro**'s video is 40MB, still over the brief's 25MB
   target — it's a 2:47 clip, nearly 3x the length of the other three.
   Compressed as far as felt reasonable without visibly hurting quality.
-  Your call whether that's fine to ship or needs more work.
+  Moot while the case is drafted; worth another look if it goes back live.
 
 ## Corrections made along the way (for your awareness)
 

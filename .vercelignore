@@ -1,0 +1,10 @@
+# Mirrors .gitignore's intent for deployment uploads — Vercel CLI does not
+# automatically read .gitignore, so without this file everything below
+# (1.3GB+ of raw video masters and scrape dumps) gets uploaded on every
+# deploy even though it was never meant to leave this machine.
+/source-material/
+/audit/
+/node_modules
+/.next/
+/.git
+.DS_Store

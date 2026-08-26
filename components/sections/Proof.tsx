@@ -1,9 +1,9 @@
 import Container from "../ui/Container";
 import { site } from "../../lib/data/site";
 
-// Short and un-sectioned on purpose — no id, no MarginIndex rail entry.
-// The point is to surface the claim immediately, not to make it a whole
-// destination someone has to navigate to.
+// Short and un-sectioned on purpose — no id, no nav entry. The point is
+// to surface the claim immediately, not to make it a whole destination
+// someone has to navigate to.
 export default function Proof() {
   return (
     <div className="py-section-sm">

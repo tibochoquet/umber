@@ -11,10 +11,8 @@ export default function Work() {
   const supportingCases = getSupportingCases();
 
   return (
-    <section id="work" className="px-6 py-section sm:px-8 lg:pr-12 lg:pl-20">
-      <p className="pb-12 font-mono text-xs tracking-[0.15em] text-ink-faint uppercase lg:pb-20">
-        Selected work
-      </p>
+    <section id="work" className="px-6 py-section sm:px-8 lg:px-12">
+      <p className="pb-12 text-xs tracking-[0.15em] text-accent uppercase lg:pb-20">Selected work</p>
 
       <CaseCarousel cases={leadCases} />
 

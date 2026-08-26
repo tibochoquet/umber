@@ -18,9 +18,8 @@ const navSectionIds = navItems.map((item) => item.href.slice(1));
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  // Shares the exact observer MarginIndex uses (same rootMargin, same
-  // section ids minus "hero") so nav gets a real active-state without a
-  // second parallel IntersectionObserver watching the same elements.
+  // Drives the active-state highlight below via the shared
+  // IntersectionObserver hook.
   const active = useActiveSection(navSectionIds);
 
   return (
@@ -30,7 +29,7 @@ export default function Header() {
           <LogoLockupHorizontal className="h-8 w-auto" />
         </Link>
 
-        <nav className="hidden items-center gap-8 font-mono text-xs tracking-[0.1em] text-ink-muted uppercase lg:flex">
+        <nav className="hidden items-center gap-8 text-xs tracking-[0.1em] text-ink uppercase lg:flex">
           {navItems.map((item) => {
             const isActive = active === item.href.slice(1);
             return (
@@ -70,7 +69,7 @@ export default function Header() {
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
-              className="py-3 font-mono text-sm tracking-[0.1em] text-ink-muted uppercase hover:text-accent-strong"
+              className="py-3 text-sm tracking-[0.1em] text-ink uppercase hover:text-accent-strong"
             >
               {item.label}
             </a>

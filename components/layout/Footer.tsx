@@ -4,13 +4,13 @@ import { site } from "../../lib/data/site";
 
 export default function Footer() {
   return (
-    <footer className="bg-bg px-6 pt-20 pb-8 sm:px-8 lg:pr-12 lg:pl-20">
+    <footer className="bg-bg px-6 pt-20 pb-8 sm:px-8 lg:px-12">
       <Link href="/" className="block text-ink transition-colors duration-200 hover:text-accent-strong">
         <LogoLockupVertical className="h-auto w-[clamp(14rem,45vw,28rem)]" />
       </Link>
 
       <div className="mt-16 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-4">
-        <div className="flex flex-wrap gap-x-8 gap-y-2 font-mono text-xs tracking-[0.1em] text-ink-muted uppercase">
+        <div className="flex flex-wrap gap-x-8 gap-y-2 text-xs tracking-[0.1em] text-ink uppercase">
           <a href="#services" className="hover:text-ink">
             Services
           </a>
@@ -22,7 +22,7 @@ export default function Footer() {
           </a>
         </div>
 
-        <div className="flex gap-x-6 font-mono text-xs tracking-[0.1em] text-ink-muted uppercase">
+        <div className="flex gap-x-6 text-xs tracking-[0.1em] text-ink uppercase">
           {site.socials.map((social) => (
             <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
               {social.label}

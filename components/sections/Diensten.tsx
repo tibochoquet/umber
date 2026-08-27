@@ -36,26 +36,28 @@ function ServiceRow({ number, service }: { number: string; service: (typeof serv
   const image = imageByTier[service.tier];
 
   return (
-    <div className="group border-t border-border py-10 first:border-t-0 first:pt-0">
-      <div className="grid grid-cols-1 gap-x-8 gap-y-4 lg:grid-cols-12">
+    <div className="group relative overflow-hidden border-t border-border py-10 first:border-t-0 first:pt-0">
+      {/* Desktop only — the image is the full background of this row on
+          hover, not just a small inset box, with a dark scrim baked in so
+          text stays legible over it. Opacity only, no scale or movement.
+          "hidden" below lg means display:none, which browsers never fetch
+          images out of, so nothing downloads on narrower viewports just
+          because this markup exists in the DOM. */}
+      <div className="absolute inset-0 hidden opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 motion-reduce:transition-none lg:block">
+        <Image
+          src={`/art/${image.name}-1920.webp`}
+          alt={image.alt}
+          fill
+          sizes="(min-width: 1024px) 100vw, 0px"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-bg/80" />
+      </div>
+
+      <div className="relative grid grid-cols-1 gap-x-8 gap-y-4 lg:grid-cols-12">
         <div className="flex items-baseline gap-4 sm:gap-6 lg:col-span-5">
           <span className="font-mono text-sm text-ink-faint">{number}</span>
           <h2 className={headingClass}>{service.titel}</h2>
-        </div>
-
-        {/* Desktop only — fills the empty middle column on hover. Opacity
-            only, no scale or movement, so the text around it never shifts.
-            "hidden" below lg means display:none, which browsers never
-            fetch images out of, so nothing downloads on narrower viewports
-            just because this markup exists in the DOM. */}
-        <div className="relative hidden lg:col-span-3 lg:col-start-6 lg:block">
-          <Image
-            src={`/art/${image.name}-1280.webp`}
-            alt={image.alt}
-            fill
-            sizes="(min-width: 1024px) 22vw, 0px"
-            className="object-cover opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 motion-reduce:transition-none"
-          />
         </div>
 
         <div className="lg:col-span-4 lg:col-start-9">

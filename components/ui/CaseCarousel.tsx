@@ -95,6 +95,12 @@ export default function CaseCarousel({ cases }: { cases: Case[] }) {
   }
 
   function handlePointerDown(e: React.PointerEvent) {
+    // Touch/pen: no custom drag math (native touch-scroll already handles
+    // the swipe via overflow-x-auto + touch-pan-y below), just pause the
+    // autoplay for as long as a finger is actually down — mouse pause is
+    // owned by onMouseEnter/Leave instead, since hovering (without a
+    // click) should already pause on desktop.
+    if (e.pointerType !== "mouse") pausedRef.current = true;
     if (e.pointerType !== "mouse" || !trackRef.current) return;
     draggingRef.current = true;
     draggedRef.current = false;
@@ -115,6 +121,7 @@ export default function CaseCarousel({ cases }: { cases: Case[] }) {
   function handlePointerUp(e: React.PointerEvent) {
     if (draggingRef.current) applyDrag(e.clientX);
     draggingRef.current = false;
+    if (e.pointerType !== "mouse") pausedRef.current = false;
   }
 
   function handleScroll() {
@@ -132,6 +139,7 @@ export default function CaseCarousel({ cases }: { cases: Case[] }) {
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerLeave={handlePointerUp}
+      onPointerCancel={handlePointerUp}
       onMouseEnter={() => (pausedRef.current = true)}
       onMouseLeave={() => {
         pausedRef.current = false;

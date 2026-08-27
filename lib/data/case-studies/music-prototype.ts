@@ -20,13 +20,10 @@ export const musicPrototype: Case = {
   summary:
     "A late-night practice scene, the first prototype for a graduation project on AI's future role in music: the music keeps playing after he stops.",
   video: "/video/music-prototype.mp4",
-  // Swapped the tight hands-on-guitar crop for a wider designated still
-  // (source-material/covers/music-prototype-still.png, "filmstill-
-  // prototype01" — found alongside the project's other files) that keeps
-  // the room, the desk and the lyrics sheet in frame instead of just the
-  // instrument. Center-crop to 16:9 worked cleanly since the subject
-  // already sits mid-frame. Old poster.jpg left in place, unreferenced.
-  poster: "/assets/music-prototype/poster-1920.webp",
+  // Back to the original shot-from-the-video cover at your request — the
+  // wider designated-still swap (poster-*.webp, still there, unreferenced)
+  // didn't stick.
+  poster: "/assets/music-prototype/poster.jpg",
   gallery: [],
   liveUrl: "https://betweenrealandmade.nl",
   credits: [],

@@ -28,6 +28,15 @@ export const saveurSavoir: Case = {
       src: "/assets/saveur-savoir/cover-1920.webp",
       alt: "Homepage of Saveur & Savoir, showing a French country table spread with wine, bread and cheese beside the headline \"Elke dag een vleugje Frankrijk bij u thuis.\"",
     },
+    {
+      src: "/assets/saveur-savoir/shop-1920.webp",
+      alt: "Webshop page of Saveur & Savoir, showing category filters and a grid of French grocery products including jam, a recipe card and a herb mix.",
+    },
+    {
+      src: "/assets/saveur-savoir/product-1920.webp",
+      alt: "Product photo of a Bonne Maman crème de marrons (chestnut spread), showing the jar's gingham lid and embossed glass.",
+      aspect: "square",
+    },
   ],
   liveUrl: "https://saveursavoir.nl",
   credits: [],

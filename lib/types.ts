@@ -40,6 +40,10 @@ export interface CaseGalleryImage {
   /** Real, specific alt text — what the image actually shows, not a
    *  generic "<title> still". */
   alt: string;
+  /** "video" (16:9, the default) fits wide establishing shots — a site
+   *  screenshot, a film still. "square" (1:1) fits a close product photo,
+   *  where a wide crop would cut off the product. */
+  aspect?: "video" | "square";
 }
 
 export interface CaseBody {

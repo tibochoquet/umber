@@ -29,6 +29,15 @@ export const dailyPetGoods: Case = {
       src: "/assets/daily-pet-goods/site-screenshot-1920.webp",
       alt: 'Homepage of the Daily Pet Goods webshop, showing a golden retriever and a cat in a living room beside the headline "Dagelijkse essentials waar ze dol op zijn."',
     },
+    {
+      src: "/assets/daily-pet-goods/shop-1920.webp",
+      alt: "Shop page of Daily Pet Goods, showing the product collection with price tags overlaid on a living-room lifestyle photo of a dog bed and feeding bowls.",
+    },
+    {
+      src: "/assets/daily-pet-goods/product-1920.webp",
+      alt: "Product photo of the Hondenmand Sambo, a grey velvet dog bed with black metal legs, on a plain white background.",
+      aspect: "square",
+    },
   ],
   liveUrl: "https://daily-pet-goods.vercel.app",
   credits: [],

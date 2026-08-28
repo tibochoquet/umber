@@ -165,7 +165,10 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
         {caseStudy.gallery.length > 0 && (
           <div className="mt-20 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {caseStudy.gallery.map((img) => (
-              <div key={img.src} className="relative aspect-video overflow-hidden bg-bg-raised">
+              <div
+                key={img.src}
+                className={`relative overflow-hidden bg-bg-raised ${img.aspect === "square" ? "aspect-square" : "aspect-video"}`}
+              >
                 <Image src={img.src} alt={img.alt} fill className="object-cover" sizes="(max-width: 640px) 100vw, 50vw" />
               </div>
             ))}

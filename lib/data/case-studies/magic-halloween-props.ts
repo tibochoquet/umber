@@ -26,6 +26,15 @@ export const magicHalloweenProps: Case = {
       src: "/assets/magic-halloween-props/cover-1920.webp",
       alt: "Homepage of Magic Halloween Props, showing a glowing-eyed animatronic clown prop reaching toward the camera against a dark haunted-house backdrop.",
     },
+    {
+      src: "/assets/magic-halloween-props/shop-1920.webp",
+      alt: "Shop page of Magic Halloween Props, showing the full animatronics collection with category filters for zombies, witches, clowns and more.",
+    },
+    {
+      src: "/assets/magic-halloween-props/product-1920.webp",
+      alt: "Product photo of the Terrifying Witch animatronic, a hooded figure with glowing red eyes on a dark teal-lit background.",
+      aspect: "square",
+    },
   ],
   liveUrl: "https://magic-halloween-props.vercel.app",
   credits: [],

@@ -92,6 +92,15 @@
     text-underline-offset: 0.2em;
   }
 
+  /* Global keyboard-focus fallback — Button.tsx already sets this
+     explicitly per-element, but nav links, footer links and the copy
+     buttons in Contact.tsx had nothing but the browser's inconsistent
+     default outline. One rule, applied everywhere. */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+
   ::selection {
     background: var(--color-accent);
     color: var(--color-accent-ink);

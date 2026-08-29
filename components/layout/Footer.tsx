@@ -31,8 +31,16 @@ export default function Footer() {
         </div>
       </div>
 
-      <p className="mt-8 font-mono text-[11px] text-ink-faint">
-        &copy; {new Date().getFullYear()} {site.naam}
+      <p className="mt-8 flex flex-wrap items-baseline gap-x-4 gap-y-1 font-mono text-[11px] text-ink-faint">
+        <span>
+          &copy; {new Date().getFullYear()} {site.naam}
+        </span>
+        <Link href="/privacy" className="hover:text-ink-muted hover:underline">
+          Privacy
+        </Link>
+        <Link href="/voorwaarden" className="hover:text-ink-muted hover:underline">
+          Algemene voorwaarden
+        </Link>
       </p>
     </footer>
   );

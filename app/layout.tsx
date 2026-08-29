@@ -3,6 +3,7 @@ import { Fraunces, DM_Sans, IBM_Plex_Mono } from "next/font/google";
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
 import NoiseOverlay from "../components/ui/NoiseOverlay";
+import { SITE_URL } from "../lib/site-url";
 import "./globals.css";
 
 // Variable font — full weight range (300-900) available via arbitrary
@@ -26,7 +27,7 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://umber.studio"),
+  metadataBase: new URL(SITE_URL),
   title: "Umber: content and products that sell",
   description:
     "Umber makes AI product content, websites and AI solutions for webshops and brands that want to sell, not just look good.",

@@ -63,6 +63,11 @@ export interface Case {
   tools: string[];
   /** One sentence, max 160 chars. */
   summary: string;
+  /** Overrides `summary` for the <meta name="description"> tag only —
+   *  e.g. when the on-page summary reads well but lands under the
+   *  ~140-char floor a search-result snippet wants. Falls back to
+   *  `summary` when omitted. */
+  metaDescription?: string;
   /** Path under /public/video/, or null if no video source exists yet. */
   video: string | null;
   /** Path under /public/, a real frame/hero image, or a TODO note. */

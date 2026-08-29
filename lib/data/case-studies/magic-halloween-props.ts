@@ -16,6 +16,11 @@ export const magicHalloweenProps: Case = {
   tools: ["Next.js"],
   summary:
     "A niche e-commerce site for premium Halloween animatronics (zombies, witches, clowns and more), imported and stocked in the Netherlands.",
+  // summary is 136 chars — under the ~140 floor a search snippet wants.
+  // This is the same claim with one clause added, purely for <meta
+  // description>; the on-page summary above is untouched.
+  metaDescription:
+    "A niche e-commerce site for premium Halloween animatronics (zombies, witches, clowns and more), imported and stocked in the Netherlands for haunted houses.",
   video: null,
   // Cover is a live capture of the site itself (scripts/capture-covers.mjs)
   // rather than a staged product shot — old poster.jpg left in place,

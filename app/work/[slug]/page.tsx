@@ -27,9 +27,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const caseStudy = getCaseBySlug(slug);
+  if (!caseStudy) {
+    return { title: "Not found — Umber", robots: { index: false, follow: true } };
+  }
   return {
-    title: caseStudy ? `${caseStudy.title} | Umber` : "Umber",
-    description: caseStudy?.summary,
+    title: `${caseStudy.title} — Umber`,
+    description: caseStudy.metaDescription ?? caseStudy.summary,
   };
 }
 

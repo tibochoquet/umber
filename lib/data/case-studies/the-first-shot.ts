@@ -18,6 +18,11 @@ export const theFirstShot: Case = {
   tools: ["Claude", "ChatGPT", "Kling 01", "Kling 2.5", "Kling 2.6", "Google Nano Banana", "Suno", "ElevenLabs v3"],
   summary:
     "A one-minute AI-generated film about how fear and inherited instincts for conflict create violence even when there is no real enemy.",
+  // summary is 132 chars — under the ~140 floor a search snippet wants.
+  // Same claim, one clause added, purely for <meta description>; the
+  // on-page summary above is untouched.
+  metaDescription:
+    "A one-minute AI-generated short film about how fear and inherited instincts for conflict create violence and division even when there is no real enemy to fight.",
   video: "/video/the-first-shot.mp4",
   poster: "/assets/the-first-shot/poster.jpg",
   gallery: [],

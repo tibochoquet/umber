@@ -39,7 +39,7 @@ export default function Footer() {
           Privacy
         </Link>
         <Link href="/voorwaarden" className="hover:text-ink-muted hover:underline">
-          Algemene voorwaarden
+          Terms &amp; conditions
         </Link>
       </p>
     </footer>

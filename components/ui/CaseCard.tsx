@@ -88,33 +88,46 @@ export default function CaseCard({ caseStudy, index, size = "medium" }: Props) {
   }
 
   const aspectClass = size === "large" ? "aspect-[16/10]" : "aspect-[4/3]";
-  const titleClass = size === "large" ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl";
+  // Three steps, not two: tiny on the phone (these run small, side by
+  // side there — less prominent than Selected Work above, which is the
+  // point), the original size from sm: up.
+  const titleClass =
+    size === "large"
+      ? "text-[13px] leading-snug sm:text-2xl sm:leading-normal lg:text-3xl"
+      : "text-[11px] leading-snug sm:text-xl sm:leading-normal lg:text-2xl";
 
   return (
     <Link href={`/work/${caseStudy.slug}`} className="group block">
-      <div className={`relative ${aspectClass} overflow-hidden rounded-2xl bg-bg-raised`}>
+      <div className={`relative ${aspectClass} overflow-hidden rounded-lg bg-bg-raised sm:rounded-2xl`}>
         <Image
           src={caseStudy.poster}
           alt={caseStudy.title}
           fill
           className="object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]"
-          sizes="(max-width: 640px) 100vw, 18rem"
+          sizes="(max-width: 640px) 33vw, 18rem"
         />
         {caseStudy.video && <PlayBadge />}
       </div>
 
-      <div className="mt-4">
-        <MetaRow caseStudy={caseStudy} />
-        <h3 className={`mt-2 inline-flex items-baseline gap-2 ${titleClass} text-ink underline decoration-transparent underline-offset-4 transition-colors duration-200 group-hover:text-accent-strong group-hover:decoration-accent-strong`}>
+      <div className="mt-2 sm:mt-4">
+        {/* Meta row and summary are the first things to go at the small
+            mobile size — the title alone plus the image carries enough
+            to identify the piece. */}
+        <div className="hidden sm:block">
+          <MetaRow caseStudy={caseStudy} />
+        </div>
+        <h3
+          className={`inline-flex items-baseline gap-2 ${titleClass} text-ink underline decoration-transparent underline-offset-4 transition-colors duration-200 group-hover:text-accent-strong group-hover:decoration-accent-strong sm:mt-2`}
+        >
           {caseStudy.title}
           <span
             aria-hidden="true"
-            className="inline-block -translate-x-1 text-base opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
+            className="hidden -translate-x-1 text-base opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 sm:inline-block"
           >
             →
           </span>
         </h3>
-        <p className="mt-2 text-sm text-ink-muted">{caseStudy.summary}</p>
+        <p className="mt-2 hidden text-sm text-ink-muted sm:block">{caseStudy.summary}</p>
       </div>
     </Link>
   );

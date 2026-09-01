@@ -17,7 +17,10 @@ export default function Work() {
       <CaseCarousel cases={leadCases} />
 
       {supportingCases.length > 0 && (
-        <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-14 border-t border-border pt-10 sm:mt-16 sm:grid-cols-2 sm:pt-16 lg:grid-cols-3 lg:pt-20">
+        // grid-cols-3 on the phone specifically: small tiles, side by
+        // side, deliberately less prominent than Selected Work above —
+        // sm:/lg: keep the original one-per-row-then-three-per-row sizing.
+        <div className="mt-10 grid grid-cols-3 gap-x-3 gap-y-6 border-t border-border pt-10 sm:mt-16 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-14 sm:pt-16 lg:grid-cols-3 lg:pt-20">
           {supportingCases.map((caseStudy, i) => (
             <CaseCard key={caseStudy.slug} caseStudy={caseStudy} index={leadCases.length + i} />
           ))}

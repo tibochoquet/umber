@@ -46,6 +46,8 @@ export default function CaseCarousel({ cases }: { cases: Case[] }) {
   const draggedRef = useRef(false);
   const dragStartXRef = useRef(0);
   const dragStartScrollRef = useRef(0);
+  const touchActiveRef = useRef(false);
+  const resumeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const doubled = [...cases, ...cases];
   // Sub-pixel remainder not yet written to the DOM — see the tick()
@@ -104,6 +106,12 @@ export default function CaseCarousel({ cases }: { cases: Case[] }) {
     return () => cancelAnimationFrame(raf);
   }, [shouldReduceMotion]);
 
+  useEffect(() => {
+    return () => {
+      if (resumeTimeoutRef.current) clearTimeout(resumeTimeoutRef.current);
+    };
+  }, []);
+
   function applyDrag(clientX: number) {
     if (!trackRef.current) return;
     const dx = clientX - dragStartXRef.current;
@@ -114,11 +122,16 @@ export default function CaseCarousel({ cases }: { cases: Case[] }) {
 
   function handlePointerDown(e: React.PointerEvent) {
     // Touch/pen: no custom drag math (native touch-scroll already handles
-    // the swipe via overflow-x-auto + touch-pan-y below), just pause the
-    // autoplay for as long as a finger is actually down — mouse pause is
-    // owned by onMouseEnter/Leave instead, since hovering (without a
-    // click) should already pause on desktop.
-    if (e.pointerType !== "mouse") pausedRef.current = true;
+    // the swipe via overflow-x-auto + touch-pan-x below), just pause the
+    // autoplay for as long as a finger is actually down (and, per
+    // handleScroll below, for as long as its momentum keeps going after
+    // that) — mouse pause is owned by onMouseEnter/Leave instead, since
+    // hovering (without a click) should already pause on desktop.
+    if (e.pointerType !== "mouse") {
+      pausedRef.current = true;
+      touchActiveRef.current = true;
+      if (resumeTimeoutRef.current) clearTimeout(resumeTimeoutRef.current);
+    }
     if (e.pointerType !== "mouse" || !trackRef.current) return;
     draggingRef.current = true;
     draggedRef.current = false;
@@ -139,7 +152,14 @@ export default function CaseCarousel({ cases }: { cases: Case[] }) {
   function handlePointerUp(e: React.PointerEvent) {
     if (draggingRef.current) applyDrag(e.clientX);
     draggingRef.current = false;
-    if (e.pointerType !== "mouse") pausedRef.current = false;
+    // A released touch on a native overflow-x-scroll element keeps
+    // moving under its own momentum for a while — resuming the autoplay
+    // tick immediately here made it fight that momentum for a second or
+    // so (both writing scrollLeft the same frame), which read as janky
+    // stutter rather than a clean handoff. touchActiveRef flips off, but
+    // pausedRef itself only clears once handleScroll sees scroll events
+    // stop, i.e. once momentum has actually settled.
+    if (e.pointerType !== "mouse") touchActiveRef.current = false;
   }
 
   function handleScroll() {
@@ -147,6 +167,16 @@ export default function CaseCarousel({ cases }: { cases: Case[] }) {
     // through the drag handlers above — keep the loop in sync regardless
     // of what moved it.
     if (!draggingRef.current) normalize();
+
+    // Only relevant while actually paused waiting on momentum — the tick
+    // loop's own writes also fire 'scroll' events, and re-arming this
+    // timer on every one of those during normal playback would just be
+    // wasted work 60 times a second.
+    if (touchActiveRef.current || !pausedRef.current) return;
+    if (resumeTimeoutRef.current) clearTimeout(resumeTimeoutRef.current);
+    resumeTimeoutRef.current = setTimeout(() => {
+      pausedRef.current = false;
+    }, 150);
   }
 
   return (

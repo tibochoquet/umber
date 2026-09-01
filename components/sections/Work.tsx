@@ -11,13 +11,13 @@ export default function Work() {
   const supportingCases = getSupportingCases();
 
   return (
-    <section id="work" className="px-6 py-section sm:px-8 lg:px-12">
+    <section id="work" className="px-6 py-section-sm sm:px-8 sm:py-section lg:px-12">
       <p className="pb-12 text-xs tracking-[0.15em] text-accent uppercase lg:pb-20">Selected work</p>
 
       <CaseCarousel cases={leadCases} />
 
       {supportingCases.length > 0 && (
-        <div className="mt-16 grid grid-cols-1 gap-x-8 gap-y-14 border-t border-border pt-16 sm:grid-cols-2 lg:grid-cols-3 lg:pt-20">
+        <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-14 border-t border-border pt-10 sm:mt-16 sm:grid-cols-2 sm:pt-16 lg:grid-cols-3 lg:pt-20">
           {supportingCases.map((caseStudy, i) => (
             <CaseCard key={caseStudy.slug} caseStudy={caseStudy} index={leadCases.length + i} />
           ))}

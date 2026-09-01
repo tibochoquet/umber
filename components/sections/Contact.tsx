@@ -21,7 +21,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="py-section-xl">
+    <section id="contact" className="py-section sm:py-section-xl">
       {/* 05-texture sits behind this one typographic moment only (not the
           whole section) — mirrored so its brighter left edge shifts away
           from the left-aligned heading, plus a bg/80 overlay. Contrast

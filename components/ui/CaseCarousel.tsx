@@ -48,13 +48,16 @@ export default function CaseCarousel({ cases }: { cases: Case[] }) {
   const dragStartScrollRef = useRef(0);
 
   const doubled = [...cases, ...cases];
+  // Sub-pixel remainder not yet written to the DOM — see the tick()
+  // comment below for why this exists.
+  const carryRef = useRef(0);
 
   useEffect(() => {
     const el = trackRef.current;
     if (!el) return;
 
     function measure() {
-      setWidthRef.current = el!.scrollWidth / 2;
+      setWidthRef.current = Math.round(el!.scrollWidth / 2);
     }
     measure();
 
@@ -77,8 +80,23 @@ export default function CaseCarousel({ cases }: { cases: Case[] }) {
     let raf: number;
     function tick() {
       if (el && !pausedRef.current && !draggingRef.current) {
-        el.scrollLeft += SPEED_PX_PER_FRAME;
-        normalize();
+        // el.scrollLeft += SPEED_PX_PER_FRAME (0.6) looked fine in
+        // Chromium, which rounds fractional scrollLeft writes to the
+        // nearest integer — that rounding happens to drift upward over
+        // repeated writes. Safari/WebKit instead floors every fractional
+        // write, so reading 0.6 back after writing it gives 0, every
+        // single frame: the carousel never moved at all in any
+        // WebKit-based browser, which by App Store policy is every
+        // browser on iOS. Carrying the sub-pixel remainder in JS (rather
+        // than trusting the DOM to remember it) and only ever writing
+        // whole-pixel deltas sidesteps the rounding entirely.
+        carryRef.current += SPEED_PX_PER_FRAME;
+        const delta = Math.trunc(carryRef.current);
+        if (delta !== 0) {
+          carryRef.current -= delta;
+          el.scrollLeft += delta;
+          normalize();
+        }
       }
       raf = requestAnimationFrame(tick);
     }
@@ -151,7 +169,15 @@ export default function CaseCarousel({ cases }: { cases: Case[] }) {
       // per-frame autoplay tick both do this) returns the stale
       // pre-animation value. The RAF loop already produces its own smooth
       // motion one small increment at a time.
-      className="flex touch-pan-y gap-6 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] cursor-grab select-none active:cursor-grabbing [&::-webkit-scrollbar]:hidden"
+      //
+      // touch-pan-x, not touch-pan-y: this track scrolls horizontally, so
+      // the browser needs permission to natively pan the X axis on touch.
+      // pan-y (the previous value) does the opposite — it tells the
+      // browser native panning is only for the axis this element doesn't
+      // even scroll on, which silently blocked real touch-swipe from ever
+      // moving it. Synthetic/CDP-dispatched touch events in testing didn't
+      // reliably surface this; a real touchscreen does.
+      className="flex touch-pan-x gap-6 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] cursor-grab select-none active:cursor-grabbing [&::-webkit-scrollbar]:hidden"
     >
       {doubled.map((caseStudy, i) => {
         const showRole = !caseStudy.solo && caseStudy.role.length > 0;

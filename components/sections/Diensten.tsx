@@ -36,7 +36,7 @@ function ServiceRow({ number, service }: { number: string; service: (typeof serv
   const image = imageByTier[service.tier];
 
   return (
-    <div className="group relative overflow-hidden border-t border-border py-10 first:border-t-0 first:pt-0">
+    <div className="group relative overflow-hidden border-t border-border py-8 first:border-t-0 first:pt-0 lg:py-10">
       {/* Desktop only — the image is the full background of this row on
           hover, not just a small inset box, with a dark scrim baked in so
           text stays legible over it. Opacity only, no scale or movement.
@@ -101,11 +101,11 @@ export default function Diensten() {
         {/* How it works — a horizontal progression with a line that
             draws itself in once, connecting the four steps, instead of
             four cards that happen to sit in a row. */}
-        <div className="py-section-sm">
+        <div className="py-12 sm:py-section-sm">
           <p className="pb-10 font-mono text-xs tracking-[0.15em] text-ink-faint uppercase lg:pb-14">How it works</p>
           <div className="relative">
             <ScrollLine className="absolute top-[9px] left-0 hidden h-px w-full bg-border-strong sm:block" />
-            <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-8 lg:grid-cols-4">
               {processSteps.map((step) => (
                 <div key={step.stap}>
                   <span className="relative z-10 -ml-1 inline-block bg-bg-raised pr-2 font-mono text-sm text-ink-faint">

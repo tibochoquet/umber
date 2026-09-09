@@ -42,6 +42,16 @@ export default function Footer() {
           Terms &amp; conditions
         </Link>
       </p>
+
+      {/* Dienstenwet / art. 3:15d BW identification duty — trade name, KVK
+          and VAT id, findable on every page via the footer. Same
+          text-ink-faint treatment as the copyright line above it (5.6:1
+          against --color-bg, AA-safe): legible, not attention-grabbing. */}
+      <p className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 font-mono text-[11px] text-ink-faint">
+        <span>Umber, part of Daily Lifegoods</span>
+        <span>KVK 99864819</span>
+        <span>VAT NL004426224B17</span>
+      </p>
     </footer>
   );
 }

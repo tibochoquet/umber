@@ -6,7 +6,7 @@ import { site } from "../../lib/data/site";
 // someone has to navigate to.
 export default function Proof() {
   return (
-    <div className="py-section-sm">
+    <div className="flex min-h-[220px] items-center">
       <Container wide>
         <p className="max-w-2xl font-display text-2xl leading-snug text-ink sm:text-3xl">{site.proof}</p>
       </Container>

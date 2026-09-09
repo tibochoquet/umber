@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Container from "../ui/Container";
 import ScrollLine from "../ui/ScrollLine";
@@ -16,79 +17,180 @@ const descriptionClass = "text-base leading-relaxed text-ink-muted";
 const priceLabelClass = "mt-3 font-mono text-xs text-ink-faint";
 const priceNoteClass = "mt-1 text-xs text-ink-faint";
 
+type Tier = (typeof services)[number]["tier"];
+
 const rowIds = ["service-row-01", "service-row-02", "service-row-03"];
 
-// Brand art assets (source-material/art/, generated via
-// source-material/optimize_art.py into public/art/ as webp/avif at
-// 640/1280/1920w). These are decorative brand imagery, not case-study
-// content — they never appear in Work.
-const imageByTier: Record<(typeof services)[number]["tier"], { name: string; alt: string }> = {
+// Row order top-to-bottom on the page — which service renders in which
+// row, and (via rowPosition below) which pre-cropped third of the active
+// image that row shows.
+const tierOrder: Tier[] = ["primary", "secondary", "onRequest"];
+const rowPosition = ["top", "middle", "bottom"] as const;
+
+// Brand art assets (source-material/art/, cropped into exact top/middle/
+// bottom thirds by source-material/crop_thirds.py, then resized into
+// public/art/ as webp/avif at 640/1280/1920w by that same script). All
+// three are the same Umber ribbon-knot mark (MarkMotif.tsx), physically
+// rendered in a medium that echoes its service: stitched, grown, and
+// burned. Pre-cropping — rather than cropping via object-position at
+// render time — is what makes plain object-fit: cover work identically on
+// both the fixed-aspect desktop rows and the text-driven-height mobile
+// rows: cover just zooms the already-correct third to fill whatever box
+// it's given, narrow phone screen or wide desktop row alike.
+const imageByTier: Record<Tier, { name: string; alt: string }> = {
   primary: {
     name: "01-product-content",
-    alt: "Close-up product photography of a glazed ceramic pitcher, an example of editorial AI product content.",
+    alt: "The Umber ribbon-knot mark hand-embroidered onto raw linen fabric under a sewing machine needle.",
   },
   secondary: {
     name: "02-websites-landing",
-    alt: "A laptop on a desk displaying a minimal landing page for a handmade leather goods brand.",
+    alt: "The Umber ribbon-knot mark cut as a hedge maze into a formal garden, seen from directly above.",
   },
   onRequest: {
     name: "03-custom-ai",
-    alt: "An abstract illustration of interlocking circular forms and fine lines, standing in for bespoke digital systems work.",
+    alt: "The Umber ribbon-knot mark burning into a cracked plaster wall at night.",
   },
 };
+
+// Stack of all three tiers' pre-cropped thirds for one row, crossfading
+// via opacity between whichever tier is currently active — used by both
+// the desktop (hover-driven) and mobile (scroll-driven) bands so that
+// switching the active service never abruptly swaps an <img> src, always
+// crossfades. The two rows that aren't the active tier stay visible but
+// dimmed under the flat scrim, instead of disappearing — that's what
+// keeps the picture reading as one continuous image across all three rows
+// rather than three unrelated crops.
+function ImageStack({
+  rowIndex,
+  ownTier,
+  activeTier,
+  imageWidth,
+  scrim,
+}: {
+  rowIndex: number;
+  ownTier: Tier;
+  activeTier: Tier | null;
+  imageWidth: 1920 | 1280;
+  scrim: "horizontal" | "vertical";
+}) {
+  const position = rowPosition[rowIndex];
+  const isThisRowActive = activeTier === ownTier;
+
+  return (
+    <>
+      {tierOrder.map((tier) => {
+        const img = imageByTier[tier];
+        return (
+          <Image
+            key={tier}
+            src={`/art/${img.name}-${position}-${imageWidth}.webp`}
+            alt={tier === ownTier ? img.alt : ""}
+            fill
+            sizes="100vw"
+            className={`object-cover transition-opacity duration-[600ms] ease-editorial motion-reduce:transition-none ${activeTier === tier ? "opacity-100" : "opacity-0"}`}
+          />
+        );
+      })}
+      {scrim === "horizontal" ? (
+        // Dark at the edges where the heading and description columns
+        // sit, lighter through the empty middle gap (lg:col-span-5 then a
+        // gap then lg:col-start-9) — which is also where each source
+        // photo's ribbon-knot is framed, so the mark reads clearly
+        // through the one part of the scrim that isn't holding text.
+        <div className="absolute inset-0 bg-gradient-to-r from-bg via-bg/20 to-bg" />
+      ) : (
+        // Text stacks in one column on mobile (no left/right split to
+        // open a gap through), so the scrim goes dark-to-light
+        // top-to-bottom instead, easing off around the vertical middle.
+        <div className="absolute inset-0 bg-gradient-to-b from-bg/75 via-bg/45 to-bg/75" />
+      )}
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 bg-bg transition-opacity duration-[600ms] ease-editorial motion-reduce:transition-none ${activeTier && !isThisRowActive ? "opacity-65" : "opacity-0"}`}
+      />
+    </>
+  );
+}
 
 function ServiceRow({
   id,
   number,
+  rowIndex,
   service,
-  isActiveOnMobile,
+  hoveredTier,
+  onHoverTier,
+  mobileActiveTier,
 }: {
   id: string;
   number: string;
+  rowIndex: number;
   service: (typeof services)[number];
-  isActiveOnMobile: boolean;
+  hoveredTier: Tier | null;
+  onHoverTier: (tier: Tier) => void;
+  mobileActiveTier: Tier;
 }) {
-  const image = imageByTier[service.tier];
-
   return (
-    <div id={id} className="group relative overflow-hidden border-t border-border py-8 first:border-t-0 first:pt-0 lg:py-10">
-      {/* Desktop only — the image is the full background of this row on
-          hover, not just a small inset box, with a dark scrim baked in so
-          text stays legible over it. Opacity only, no scale or movement.
-          "hidden" below lg means display:none, which browsers never fetch
-          images out of, so nothing downloads on narrower viewports just
-          because this markup exists in the DOM. */}
-      <div className="absolute inset-0 hidden opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 motion-reduce:transition-none lg:block">
-        <Image
-          src={`/art/${image.name}-1920.webp`}
-          alt={image.alt}
-          fill
-          sizes="(min-width: 1024px) 100vw, 0px"
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-bg/80" />
+    <div
+      id={id}
+      className="group relative min-h-[340px] lg:min-h-[205px]"
+      onMouseEnter={() => onHoverTier(service.tier)}
+    >
+      {/* Desktop only — in normal flow (not absolutely positioned) and
+          locked to a 16:3 box via aspect-[16/3], so it's the thing that
+          sets this row's height instead of the text. Whichever service is
+          hovered anywhere in the block "owns" the frame: all three rows
+          switch to showing that one image, each at the exact third
+          matching its own row position, so hovering row 2 shows the full
+          picture across all three rows at once — row 2 clear, rows 1 and
+          3 dimmed. Still breaks out to the viewport edges via the
+          left-1/2 + -translate-x-1/2 + w-screen trick — the row stays the
+          positioning anchor, which works because Container centers it, so
+          the row's own horizontal midpoint already sits on the viewport's
+          midpoint. "hidden" below lg means display:none, which browsers
+          never fetch images out of, so nothing downloads on narrower
+          viewports just because this markup exists in the DOM. */}
+      <div
+        className={`pointer-events-none relative left-1/2 hidden w-screen -translate-x-1/2 transition-opacity duration-[600ms] ease-editorial motion-reduce:transition-none lg:block lg:aspect-[16/3] lg:min-h-[205px] ${hoveredTier ? "opacity-100" : "opacity-0"}`}
+      >
+        <ImageStack rowIndex={rowIndex} ownTier={service.tier} activeTier={hoveredTier} imageWidth={1920} scrim="horizontal" />
       </div>
 
-      {/* Below lg there's no hover to trigger this with, so whichever row
-          is most centered in the viewport as you scroll gets the same
-          full-background reveal instead — same scroll-spy pattern
-          (useActiveSection) already driving the header's nav
-          active-state, just scoped to these three rows. */}
+      {/* Below lg there's no hover to trigger this with, so whichever
+          service is closest to the viewport's vertical centre as you
+          scroll "owns" the frame instead — same idea and same
+          three-rows-at-once picture as the desktop band above, just
+          driven by scroll position (useActiveSection) rather than the
+          pointer. Locked to a fixed aspect ratio (plus the same
+          min-h-[340px] floor as the row itself) and in normal flow — same
+          reasoning as the desktop band: every row needs the exact same
+          image height, otherwise each row's text-driven height would give
+          object-fit: cover a different box to zoom into, and the three
+          thirds would no longer line up edge to edge when stacked. Text
+          overlays this band (see below) rather than following it, same as
+          desktop. Always shows something (mobileActiveTier is never
+          null), unlike the desktop band, so there's no opacity gate on
+          the wrapper here. */}
       <div
         aria-hidden="true"
-        className={`absolute inset-0 opacity-0 transition-opacity duration-500 ease-out motion-reduce:transition-none lg:hidden ${isActiveOnMobile ? "opacity-100" : ""}`}
+        className="pointer-events-none relative left-1/2 aspect-square min-h-[340px] w-screen -translate-x-1/2 lg:hidden"
       >
-        <Image
-          src={`/art/${image.name}-1280.webp`}
-          alt=""
-          fill
-          sizes="(max-width: 1024px) 100vw, 0px"
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-bg/80" />
+        <ImageStack rowIndex={rowIndex} ownTier={service.tier} activeTier={mobileActiveTier} imageWidth={1280} scrim="vertical" />
       </div>
 
-      <div className="relative grid grid-cols-1 gap-x-8 gap-y-4 lg:grid-cols-12">
+      {/* Divider between rows, drawn as its own layer (not a CSS border)
+          so it paints above the image bands instead of underneath them —
+          the three sections need to stay legible as separate "vakken"
+          even while a single image spans all of them. */}
+      {rowIndex > 0 && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-border" />
+      )}
+
+      {/* Overlaid on the image band and vertically centred, on both
+          breakpoints — the fixed-height band (aspect-square + min-h on
+          mobile, aspect-[16/3] + min-h on desktop) is what defines the
+          row's height either way, so text just centers within whichever
+          one is active at the current breakpoint. */}
+      <div className="absolute inset-0 grid grid-cols-1 content-center gap-x-8 gap-y-4 lg:grid-cols-12 lg:gap-y-0">
         <div className="flex items-baseline gap-4 sm:gap-6 lg:col-span-5">
           <span className="font-mono text-sm text-ink-faint">{number}</span>
           <h2 className={headingClass}>{service.titel}</h2>
@@ -109,21 +211,44 @@ export default function Diensten() {
   const secundair = services.find((s) => s.tier === "secondary")!;
   const opAanvraag = services.find((s) => s.tier === "onRequest")!;
   const activeRow = useActiveSection(rowIds);
+  const mobileActiveTier = tierOrder[rowIds.indexOf(activeRow)] ?? tierOrder[0];
+  const [hoveredTier, setHoveredTier] = useState<Tier | null>(null);
 
   return (
-    <section id="services" className="bg-bg-raised">
+    <section id="services" className="overflow-x-clip bg-bg-raised">
       <Container wide>
-        <p className="pt-10 pb-8 font-mono text-xs tracking-[0.15em] text-ink-faint uppercase lg:pt-14">Services</p>
-
-        <div>
-          <ServiceRow id={rowIds[0]} number="01" service={primair} isActiveOnMobile={activeRow === rowIds[0]} />
-          <ServiceRow id={rowIds[1]} number="02" service={secundair} isActiveOnMobile={activeRow === rowIds[1]} />
-          <ServiceRow id={rowIds[2]} number="03" service={opAanvraag} isActiveOnMobile={activeRow === rowIds[2]} />
-          <div className="grid grid-cols-1 pt-2 lg:grid-cols-12">
-            <p className="font-mono text-[11px] tracking-[0.1em] text-ink-faint uppercase lg:col-span-4 lg:col-start-9">
-              All prices excluding VAT
-            </p>
-          </div>
+        {/* onMouseLeave lives here, one level up from the rows themselves,
+            so moving the pointer between rows (still inside this block)
+            doesn't reset hoveredTier — only leaving the whole three-row
+            group does. */}
+        <div onMouseLeave={() => setHoveredTier(null)}>
+          <ServiceRow
+            id={rowIds[0]}
+            number="01"
+            rowIndex={0}
+            service={primair}
+            hoveredTier={hoveredTier}
+            onHoverTier={setHoveredTier}
+            mobileActiveTier={mobileActiveTier}
+          />
+          <ServiceRow
+            id={rowIds[1]}
+            number="02"
+            rowIndex={1}
+            service={secundair}
+            hoveredTier={hoveredTier}
+            onHoverTier={setHoveredTier}
+            mobileActiveTier={mobileActiveTier}
+          />
+          <ServiceRow
+            id={rowIds[2]}
+            number="03"
+            rowIndex={2}
+            service={opAanvraag}
+            hoveredTier={hoveredTier}
+            onHoverTier={setHoveredTier}
+            mobileActiveTier={mobileActiveTier}
+          />
         </div>
 
         {/* How it works — a horizontal progression with a line that

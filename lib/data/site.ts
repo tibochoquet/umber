@@ -33,7 +33,7 @@ export const site = {
     eyebrow: "Approach",
     titel: "I sell my own products, so I make content that sells.",
     tekst: [
-      "Most AI content is made to impress, not to convert. I run my own webshop: every technique I use for clients, I've tested on my own products first.",
+      "Most AI content is made to impress, not to convert. I test what I sell to clients on my own webshop first.",
       "Full-stack creative: I deliver the content and the site or app it lives on. No handoff between agencies, one person who understands the whole thing.",
     ],
   },
@@ -42,7 +42,7 @@ export const site = {
   // hero instead of staying buried on the About section further down —
   // it's the one argument that separates this from every other AI
   // showreel. Same words, just the load-bearing clause on its own.
-  proof: "I run my own webshop: every technique I use for clients, I've tested on my own products first.",
+  proof: "I test what I sell to clients on my own webshop first.",
 
   // Demoted from a homepage nav item + band to one line at the bottom of
   // the Services page — a nav link to something still in development cost

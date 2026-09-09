@@ -32,6 +32,13 @@ export default function Over() {
                 </p>
               ))}
             </div>
+
+            {/* The whole section speaks as "I" — this is where that "I"
+                finally gets a name, since nowhere else on the site states
+                it outside the email address. */}
+            <p className="mt-6 font-mono text-xs tracking-[0.15em] text-ink-on-light-muted uppercase">
+              — {site.persoonNaam}
+            </p>
           </div>
         </div>
       </Container>

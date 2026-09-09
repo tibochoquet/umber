@@ -4,6 +4,12 @@
 export const site = {
   naam: "Umber",
 
+  // The person behind Umber — named explicitly since the whole site speaks
+  // in first person ("I make", "I run", "one person who understands the
+  // whole thing") without ever stating who "I" is anywhere but the email
+  // address. Rendered as a signature line in Over.tsx.
+  persoonNaam: "Tibo Choquet",
+
   // A mix of AI-generated clips, played back-to-back in a random order
   // that reshuffles on every visit — see components/sections/Hero.tsx.
   // heroPosterSrc is a frame from alien-forest.mp4, shown before the

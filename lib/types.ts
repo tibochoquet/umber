@@ -10,6 +10,11 @@ export interface Service {
   /** What that price actually includes, e.g. "10 images + one 10–15
    *  second video". */
   priceNote: string;
+  /** Scope boundaries — revisions, deposit, turnaround, delivery format.
+   *  Kept to at most two short lines per service on purpose: this states
+   *  the terms, it isn't a full terms-and-conditions block sitting in the
+   *  price column. */
+  terms: [string, string];
 }
 
 /** A step in the "How it works" sequence on the Services page. */

@@ -17,6 +17,12 @@ const descriptionClass = "text-base leading-relaxed text-ink-muted";
 const priceLabelClass = "mt-3 font-mono text-xs text-ink-faint";
 const priceNoteClass = "mt-1 text-xs text-ink-faint";
 
+// Same class as priceLabelClass minus the top margin — sits directly under
+// the price at the same visual weight, not demoted to fine print like
+// priceNote/terms below it. Identical across all three tiers (including
+// "By arrangement"), so it's a shared constant rather than per-service data.
+const vatNoteClass = "font-mono text-xs text-ink-faint";
+
 type Tier = (typeof services)[number]["tier"];
 
 const rowIds = ["service-row-01", "service-row-02", "service-row-03"];
@@ -132,7 +138,7 @@ function ServiceRow({
   return (
     <div
       id={id}
-      className="group relative min-h-[340px] lg:min-h-[205px]"
+      className="group relative min-h-[340px] lg:min-h-[248px]"
       onMouseEnter={() => onHoverTier(service.tier)}
     >
       {/* Desktop only — in normal flow (not absolutely positioned) and
@@ -150,7 +156,7 @@ function ServiceRow({
           never fetch images out of, so nothing downloads on narrower
           viewports just because this markup exists in the DOM. */}
       <div
-        className={`pointer-events-none relative left-1/2 hidden w-screen -translate-x-1/2 transition-opacity duration-[600ms] ease-editorial motion-reduce:transition-none lg:block lg:aspect-[16/3] lg:min-h-[205px] ${hoveredTier ? "opacity-100" : "opacity-0"}`}
+        className={`pointer-events-none relative left-1/2 hidden w-screen -translate-x-1/2 transition-opacity duration-[600ms] ease-editorial motion-reduce:transition-none lg:block lg:aspect-[16/3] lg:min-h-[248px] ${hoveredTier ? "opacity-100" : "opacity-0"}`}
       >
         <ImageStack rowIndex={rowIndex} ownTier={service.tier} activeTier={hoveredTier} imageWidth={1920} scrim="horizontal" />
       </div>
@@ -199,7 +205,13 @@ function ServiceRow({
         <div className="lg:col-span-4 lg:col-start-9">
           <p className={descriptionClass}>{service.omschrijving}</p>
           <p className={priceLabelClass}>{service.priceLabel}</p>
+          <p className={vatNoteClass}>Excl. VAT</p>
           {service.priceNote && <p className={priceNoteClass}>{service.priceNote}</p>}
+          {service.terms.map((term) => (
+            <p key={term} className={priceNoteClass}>
+              {term}
+            </p>
+          ))}
         </div>
       </div>
     </div>

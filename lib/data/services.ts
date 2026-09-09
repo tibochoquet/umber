@@ -15,7 +15,12 @@ export const services: Service[] = [
     omschrijving:
       "Videos and images for webshops and brands: content made to sell, not just to look good.",
     priceLabel: "From €600 per product set",
-    priceNote: "10 images + one 10–15 second video, delivered in web and social formats",
+    priceNote:
+      "10 images + one 10–15 second video, delivered in web and social formats. More products, formats or variations by arrangement.",
+    terms: [
+      "2 rounds of feedback included; work outside scope is quoted before it starts.",
+      "50% upfront, balance on delivery in 1–2 weeks; source files on request.",
+    ],
   },
   {
     tier: "secondary",
@@ -24,6 +29,10 @@ export const services: Service[] = [
     priceLabel: "From €1,200 per landing page",
     priceNote:
       "Single page, responsive, built and deployed, copy and imagery included. Multi-page sites by arrangement.",
+    terms: [
+      "2 rounds of feedback included; work outside scope is quoted before it starts.",
+      "50% upfront, balance on delivery in 2–3 weeks; source code handed over on final payment.",
+    ],
   },
   {
     tier: "onRequest",
@@ -31,5 +40,9 @@ export const services: Service[] = [
     omschrijving: "For problems that don't fit a standard box.",
     priceLabel: "By arrangement",
     priceNote: "Scoped per project after an intro call",
+    terms: [
+      "2 rounds of feedback included; work outside scope is quoted before it starts.",
+      "50% upfront, balance on delivery.",
+    ],
   },
 ];

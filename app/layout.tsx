@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Umber: content and products that sell",
   description:
-    "Umber makes AI product content, websites and AI solutions for webshops and brands that want to sell, not just look good.",
+    "Umber is an AI creative technologist making product content and the websites it lives on, for webshops and brands that want to sell, not just look good.",
 };
 
 export default function RootLayout({

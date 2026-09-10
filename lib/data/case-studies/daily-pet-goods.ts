@@ -39,7 +39,7 @@ export const dailyPetGoods: Case = {
       aspect: "square",
     },
   ],
-  liveUrl: "https://daily-pet-goods.vercel.app",
+  liveUrl: "https://dailypetgoods.nl",
   credits: [],
   // Promoted to lead/"main projects" carousel, first in the running
   // order — it's the direct proof of the "I run my own webshop" claim

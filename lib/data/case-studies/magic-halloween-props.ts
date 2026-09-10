@@ -41,7 +41,7 @@ export const magicHalloweenProps: Case = {
       aspect: "square",
     },
   ],
-  liveUrl: "https://magic-halloween-props.vercel.app",
+  liveUrl: "https://magichalloweenprops.nl",
   credits: [],
   // Carousel line-up is now Daily Pet Goods / Between Real and Made /
   // Magic Halloween Props specifically — see lib/data/case-studies/index.ts.

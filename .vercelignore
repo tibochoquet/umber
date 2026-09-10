@@ -8,3 +8,11 @@
 /.next/
 /.git
 .DS_Store
+
+# These two belong to draft cases (clothing-brand-commercial,
+# music-video-chihiro) that don't render on any live route — 62MB that was
+# shipping on every deploy with nothing ever linking to it. Stays tracked
+# in git (this file only controls the Vercel upload, not git), so it's
+# still here to pull back in if either case goes back to status: "complete".
+/public/video/music-video-chihiro.mp4
+/public/video/clothing-brand-commercial.mp4

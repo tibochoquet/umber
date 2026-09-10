@@ -33,6 +33,7 @@ export async function generateMetadata({
   return {
     title: `${caseStudy.title} — Umber`,
     description: caseStudy.metaDescription ?? caseStudy.summary,
+    alternates: { canonical: `/work/${slug}` },
   };
 }
 

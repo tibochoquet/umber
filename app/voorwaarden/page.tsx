@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Terms & conditions — Umber",
   description:
     "The terms and conditions that apply when you work with Umber on a project. The full text is being written and will replace this placeholder.",
+  alternates: { canonical: "/voorwaarden" },
 };
 
 export default function VoorwaardenPage() {

@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Privacy — Umber",
   description:
     "How Umber collects, stores and uses data when you get in touch or use this site. The full privacy statement is being written and will replace this placeholder.",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {

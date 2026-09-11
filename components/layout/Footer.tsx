@@ -43,14 +43,21 @@ export default function Footer() {
         </Link>
       </p>
 
-      {/* Dienstenwet / art. 3:15d BW identification duty — trade name, KVK
-          and VAT id, findable on every page via the footer. Same
-          text-ink-faint treatment as the copyright line above it (5.6:1
-          against --color-bg, AA-safe): legible, not attention-grabbing. */}
-      <p className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 font-mono text-[11px] text-ink-faint">
-        <span>Umber, part of Daily Lifegoods</span>
+      {/* Dienstenwet / art. 3:15d BW identification duty — trade name,
+          address, KVK and VAT id, findable on every page via the footer.
+          Same text-ink-faint treatment as the copyright line above it
+          (5.6:1 against --color-bg, AA-safe): legible, not
+          attention-grabbing. The "·" separators are their own spans so a
+          screen reader doesn't read "middle dot" three times between the
+          four pieces of information. */}
+      <p className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 font-mono text-[11px] text-ink-faint">
+        <span>Umber Studio</span>
+        <span aria-hidden="true">·</span>
+        <span>Zwembadweg 29, Sint-Oedenrode</span>
+        <span aria-hidden="true">·</span>
         <span>KVK 99864819</span>
-        <span>VAT NL004426224B17</span>
+        <span aria-hidden="true">·</span>
+        <span>BTW NL004426224B17</span>
       </p>
     </footer>
   );

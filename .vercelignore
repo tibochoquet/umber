@@ -16,3 +16,9 @@
 # still here to pull back in if either case goes back to status: "complete".
 /public/video/music-video-chihiro.mp4
 /public/video/clothing-brand-commercial.mp4
+
+# The shuffled multi-clip hero background these eight fed (site.ts's old
+# heroVideoClips) is gone — Hero.tsx now plays a single film
+# (public/video/hero.mp4) instead. Nothing references this folder anymore.
+# 17MB, stays tracked in git in case any clip gets reused elsewhere later.
+/public/video/header-mix/

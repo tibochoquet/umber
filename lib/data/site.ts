@@ -10,21 +10,12 @@ export const site = {
   // address. Rendered as a signature line in Over.tsx.
   persoonNaam: "Tibo Choquet",
 
-  // A mix of AI-generated clips, played back-to-back in a random order
-  // that reshuffles on every visit — see components/sections/Hero.tsx.
-  // heroPosterSrc is a frame from alien-forest.mp4, shown before the
-  // shuffle picks a starting clip and as the static prefers-reduced-motion
-  // fallback.
-  heroVideoClips: [
-    "/video/header-mix/alien-forest.mp4",
-    "/video/header-mix/alien-cry.mp4",
-    "/video/header-mix/riverbank.mp4",
-    "/video/header-mix/aerial-river.mp4",
-    "/video/header-mix/train-night.mp4",
-    "/video/header-mix/jazz-bar.mp4",
-    "/video/header-mix/nightclub.mp4",
-    "/video/header-mix/guitar-ai.mp4",
-  ] as string[],
+  // The brand film: a single 18s seamless loop, muted by default —
+  // Hero.tsx starts it at a random point on every load/reload and offers
+  // a fullscreen-with-sound option. heroPosterSrc is a frame from this
+  // clip (the sculpture-gallery scene), shown before the video's first
+  // frame is ready and as the static prefers-reduced-motion fallback.
+  heroVideoSrc: "/video/hero.mp4" as string,
   heroPosterSrc: "/assets/hero-poster.jpg" as string | null,
 
   hero: {

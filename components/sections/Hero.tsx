@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import Button from "../ui/Button";
 import { site } from "../../lib/data/site";
@@ -11,45 +11,129 @@ import { site } from "../../lib/data/site";
 // onleesbare wraptekst leidt.
 const [titelGroot, titelKlein] = site.hero.titel.split(", ");
 
-function shuffled<T>(items: T[]): T[] {
-  const copy = [...items];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
+// Matches the timestamp public/assets/hero-poster.jpg was extracted from
+// (the sculpture-gallery scene) — used to seek the paused video to that
+// exact frame under prefers-reduced-motion, see the effect below.
+const POSTER_TIMESTAMP_SECONDS = 6.2;
+
+function ExpandIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth={2} className="text-ink">
+      <path d="M8 3H4v4M16 3h4v4M8 21H4v-4M16 21h4v-4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
 }
 
 export default function Hero() {
   const shouldReduceMotion = useReducedMotion();
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isHeroVisible, setIsHeroVisible] = useState(true);
 
-  // Shuffled client-side, after mount, so every visit gets a different
-  // running order without a server/client hydration mismatch (server and
-  // first client render both show the poster only; the mix starts once
-  // mounted). Same shuffled order then loops for the rest of the visit —
-  // it doesn't need to reshuffle mid-session, just differ visit to visit.
-  const [playlist, setPlaylist] = useState<string[] | null>(null);
-  const [index, setIndex] = useState(0);
+  // The clip is a seamless loop, so starting partway in doesn't cost
+  // anything — every visit/reload just lands somewhere different in it
+  // instead of always opening on the same first frame. Can't rely on the
+  // declarative onLoadedMetadata prop alone: preload="auto" below means
+  // the browser can start fetching this element's data straight from the
+  // parsed HTML before React finishes hydrating and attaches the handler
+  // — readyState was already HAVE_ENOUGH_DATA by the first check in
+  // testing, metadata event long gone. Checking readyState on mount and
+  // seeking immediately if it's already available covers that case; the
+  // listener covers the normal case where it hasn't loaded yet.
+  //
+  // Under reduced motion the video is paused (see the effect below) but
+  // still mounted and visible — its own current frame sits on top of the
+  // poster div, not the poster image itself. A genuinely random frame
+  // risks landing on a mid-transition or not-yet-formed moment that was
+  // never meant to be seen frozen; seeking to the same timestamp the
+  // poster was extracted from instead means the paused frame always
+  // matches that one deliberately chosen, legible shot.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    function seekToStart() {
+      if (!video || !Number.isFinite(video.duration) || video.duration <= 0) return;
+      video.currentTime = shouldReduceMotion ? POSTER_TIMESTAMP_SECONDS : Math.random() * video.duration;
+    }
+
+    if (video.readyState >= 1) {
+      seekToStart();
+    } else {
+      video.addEventListener("loadedmetadata", seekToStart, { once: true });
+      return () => video.removeEventListener("loadedmetadata", seekToStart);
+    }
+  }, [shouldReduceMotion]);
+
+  // The <video> below deliberately has no autoplay attribute at all —
+  // that's what avoids a hydration mismatch here, rather than papering
+  // over one: autoPlay={!shouldReduceMotion} would render differently on
+  // the server (no reduced-motion signal available there) than on a
+  // client that actually has the preference set, and a real mismatch
+  // showed up in the dev overlay from exactly this. It also sidesteps the
+  // fact that browsers can start playing an autoplay video straight from
+  // parsed HTML before React hydrates, which meant flipping the JSX prop
+  // afterward didn't actually pause anything already playing. Starting
+  // playback here instead, imperatively, once the real preference is
+  // known, fixes both at once. useLayoutEffect rather than useEffect so
+  // this runs before the browser paints, not after — muted=true (always,
+  // unconditionally, below) is what allows .play() to succeed here
+  // without a user gesture.
+  useLayoutEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (shouldReduceMotion) video.pause();
+    else video.play().catch(() => {});
+  }, [shouldReduceMotion]);
 
   useEffect(() => {
-    // Math.random() can only run post-mount here — computing it during
-    // render (even as a lazy useState initializer) would execute on the
-    // server too and bake one random order into the SSR HTML, which then
-    // mismatches whatever the client computes on hydration.
-    if (site.heroVideoClips.length > 0) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setPlaylist(shuffled(site.heroVideoClips));
+    const video = videoRef.current;
+    if (!video) return;
+
+    function handleFullscreenChange() {
+      const active = document.fullscreenElement === video;
+      setIsFullscreen(active);
+      if (video) video.muted = !active;
     }
+
+    document.addEventListener("fullscreenchange", handleFullscreenChange);
+    return () => document.removeEventListener("fullscreenchange", handleFullscreenChange);
   }, []);
 
-  const showVideo = Boolean(playlist) && !shouldReduceMotion;
+  // Drives the fullscreen button's visibility — it's position: fixed (see
+  // below), so without this it would float over every other section for
+  // the rest of the page instead of just the hero it actually controls.
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const observer = new IntersectionObserver(([entry]) => setIsHeroVisible(entry.isIntersecting), {
+      threshold: 0.3,
+    });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  // Deliberate, not autoplaying: prefers-reduced-motion turns off the
+  // looping background playback (poster shows instead, same as before),
+  // but the fullscreen-with-sound button stays available — a visitor
+  // opting in to watch is a different thing than motion being forced on
+  // them unasked.
+  async function handleFullscreenClick() {
+    const video = videoRef.current;
+    if (!video) return;
+    if (shouldReduceMotion && video.paused) {
+      await video.play();
+    }
+    await video.requestFullscreen();
+  }
 
   return (
-    <section id="hero" className="relative min-h-[100vh] overflow-hidden">
+    <section id="hero" ref={sectionRef} className="relative min-h-[100vh] overflow-hidden">
       {/* Basislaag: altijd aanwezig als er een poster is ingevuld — niet
           alleen de prefers-reduced-motion fallback, maar ook wat er even
-          doorschijnt tussen twee clips in de mix terwijl de volgende
-          buffert. Nooit een placeholder-asset met zichtbare tekst. */}
+          doorschijnt voordat de video's eerste frame klaar is. Nooit een
+          placeholder-asset met zichtbare tekst. */}
       {site.heroPosterSrc && (
         <div
           className="absolute inset-0"
@@ -57,24 +141,50 @@ export default function Hero() {
         />
       )}
 
-      {showVideo && playlist && (
-        <video
-          key={playlist[index]}
-          autoPlay
-          muted
-          playsInline
-          preload="auto"
-          onEnded={() => setIndex((i) => (i + 1) % playlist.length)}
-          className="absolute inset-0 h-full w-full object-cover"
-        >
-          <source src={playlist[index]} type="video/mp4" />
-        </video>
-      )}
+      <video
+        ref={videoRef}
+        src={site.heroVideoSrc}
+        poster={site.heroPosterSrc ?? undefined}
+        loop
+        muted
+        playsInline
+        controls={isFullscreen}
+        preload="auto"
+        aria-label="Umber brand film"
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+
+      {/* Fullscreen-with-sound: the background loop is always muted (see
+          the video element above), this is the one deliberate way to hear
+          it. requestFullscreen() on the <video> itself, not a wrapper —
+          that's what gets native fullscreen video chrome (play/pause,
+          volume, exit) for free instead of building custom controls.
+          Muted state is driven entirely by the fullscreenchange listener
+          above, not by this click handler, so it stays correct regardless
+          of how fullscreen is exited (button, Escape, swipe on iOS).
+          Fixed (viewport-relative), not absolute against the section —
+          the section starts below the sticky header, so min-h-[100vh]
+          pushes its own bottom edge that same distance past the bottom of
+          the first viewport, and anything anchored to "bottom of section"
+          (bottom-6) lands off-screen by exactly the header's height. Fixed
+          positioning sidesteps that entirely; the IntersectionObserver
+          above fades it out once the hero itself scrolls out of view, so
+          it doesn't float over unrelated sections further down. */}
+      <button
+        type="button"
+        onClick={handleFullscreenClick}
+        aria-hidden={!isHeroVisible}
+        tabIndex={isHeroVisible ? 0 : -1}
+        className={`group fixed right-6 bottom-6 z-10 flex items-center gap-2 rounded-full bg-bg/85 py-2 pr-4 pl-3 font-mono text-[11px] tracking-[0.1em] text-ink uppercase backdrop-blur-sm transition-all duration-300 hover:bg-bg/95 hover:text-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none sm:right-8 lg:right-12 ${isHeroVisible ? "opacity-100" : "pointer-events-none opacity-0"}`}
+      >
+        <ExpandIcon />
+        Watch with sound
+      </button>
 
       {/* Dark wash — from-bg is now the dark umber background colour, so
           this automatically reads as a dark gradient rather than a light
-          one. Keeps the headline legible over whichever clip is playing
-          without flattening the footage the way a heavier wash would. */}
+          one. Keeps the headline legible over the film without flattening
+          the footage the way a heavier wash would. */}
       <div className="absolute inset-0 bg-gradient-to-t from-bg/80 via-bg/25 to-transparent" />
 
       {/* Eén verticale flow i.p.v. een gedeelde grid-rij: de subline/CTA-blok

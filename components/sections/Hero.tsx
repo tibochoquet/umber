@@ -87,6 +87,15 @@ export default function Hero() {
     else video.play().catch(() => {});
   }, [shouldReduceMotion]);
 
+  // iOS Safari has no Element.requestFullscreen() on <video> at all — the
+  // button did nothing there, silently: calling it threw ("requestFullscreen
+  // is not a function"), unhandled, no visible error. iOS instead has its
+  // own older, video-only fullscreen API (webkitEnterFullscreen(), used in
+  // handleFullscreenClick below) with its own pair of events —
+  // webkitbeginfullscreen/webkitendfullscreen fire on the *video element*,
+  // not document, and the standard fullscreenchange event never fires for
+  // this path at all. Both listener pairs are needed; each browser only
+  // ever fires one of them.
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
@@ -96,9 +105,23 @@ export default function Hero() {
       setIsFullscreen(active);
       if (video) video.muted = !active;
     }
+    function handleIOSFullscreenBegin() {
+      setIsFullscreen(true);
+      if (video) video.muted = false;
+    }
+    function handleIOSFullscreenEnd() {
+      setIsFullscreen(false);
+      if (video) video.muted = true;
+    }
 
     document.addEventListener("fullscreenchange", handleFullscreenChange);
-    return () => document.removeEventListener("fullscreenchange", handleFullscreenChange);
+    video.addEventListener("webkitbeginfullscreen", handleIOSFullscreenBegin);
+    video.addEventListener("webkitendfullscreen", handleIOSFullscreenEnd);
+    return () => {
+      document.removeEventListener("fullscreenchange", handleFullscreenChange);
+      video.removeEventListener("webkitbeginfullscreen", handleIOSFullscreenBegin);
+      video.removeEventListener("webkitendfullscreen", handleIOSFullscreenEnd);
+    };
   }, []);
 
   // Drives the fullscreen button's visibility — it's position: fixed (see
@@ -119,13 +142,30 @@ export default function Hero() {
   // but the fullscreen-with-sound button stays available — a visitor
   // opting in to watch is a different thing than motion being forced on
   // them unasked.
+  //
+  // Standard requestFullscreen() first, webkitEnterFullscreen() as the
+  // iOS fallback (see the effect above) — checked in that order since
+  // desktop Safari has both, and the standard API there integrates with
+  // the regular fullscreenchange handling rather than iOS's separate,
+  // more limited native video player. Wrapped in try/catch: previously
+  // this threw unhandled on iOS and the button just did nothing,
+  // silently, with no feedback that anything had gone wrong.
   async function handleFullscreenClick() {
     const video = videoRef.current;
     if (!video) return;
-    if (shouldReduceMotion && video.paused) {
-      await video.play();
+    try {
+      if (shouldReduceMotion && video.paused) {
+        await video.play();
+      }
+      if (video.requestFullscreen) {
+        await video.requestFullscreen();
+      } else if ("webkitEnterFullscreen" in video && typeof video.webkitEnterFullscreen === "function") {
+        video.webkitEnterFullscreen();
+      }
+    } catch {
+      // Nothing sensible to recover into here — the inline muted loop
+      // just keeps playing, same as if the button had never been pressed.
     }
-    await video.requestFullscreen();
   }
 
   return (

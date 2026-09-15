@@ -37,8 +37,8 @@ const rowPosition = ["top", "middle", "bottom"] as const;
 // bottom thirds by source-material/crop_thirds.py, then resized into
 // public/art/ as webp/avif at 640/1280/1920w by that same script). All
 // three are the same Umber ribbon-knot mark (MarkMotif.tsx), physically
-// rendered in a medium that echoes its service: stitched, grown, and
-// burned. Pre-cropping — rather than cropping via object-position at
+// rendered in a medium that echoes its service: carved into sand, grown,
+// and burned. Pre-cropping — rather than cropping via object-position at
 // render time — is what makes plain object-fit: cover work identically on
 // both the fixed-aspect desktop rows and the text-driven-height mobile
 // rows: cover just zooms the already-correct third to fill whatever box
@@ -46,7 +46,7 @@ const rowPosition = ["top", "middle", "bottom"] as const;
 const imageByTier: Record<Tier, { name: string; alt: string }> = {
   primary: {
     name: "01-product-content",
-    alt: "The Umber ribbon-knot mark hand-embroidered onto raw linen fabric under a sewing machine needle.",
+    alt: "The Umber ribbon-knot mark carved into wet beach sand, the incoming tide washing in beside it.",
   },
   secondary: {
     name: "02-websites-landing",

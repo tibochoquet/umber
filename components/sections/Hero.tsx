@@ -225,7 +225,17 @@ export default function Hero() {
           this automatically reads as a dark gradient rather than a light
           one. Keeps the headline legible over the film without flattening
           the footage the way a heavier wash would. */}
-      <div className="absolute inset-0 bg-gradient-to-t from-bg/80 via-bg/25 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-bg/85 via-bg/45 to-bg/20" />
+
+      {/* Second pass, left and right rather than bottom to top: the
+          headline is hard against the left gutter and the intro and CTA
+          against the right one, so both edges hold copy while the middle
+          holds none. Darkening the two sides and leaving the centre open
+          keeps the film readable as film — the frame's subject is
+          centred — while the type gains its ground back. The vertical
+          wash above alone left the copy sitting on whatever the footage
+          happened to be doing at the edges, which changes shot to shot. */}
+      <div className="absolute inset-0 bg-gradient-to-r from-bg/95 via-bg/35 to-bg/95" />
 
       {/* Eén verticale flow i.p.v. een gedeelde grid-rij: de subline/CTA-blok
           volgt de headline altijd direct in de content, en wordt dus nooit

@@ -31,7 +31,7 @@ import { useActiveSection } from "../../lib/hooks/useActiveSection";
 //  top of them, and while there is a scrim over the image, a bright
 //  frame will still fight the copy.
 // ═════════════════════════════════════════════════════════════════════
-const HOW_IT_WORKS_IMAGE_01: string | null = null;
+const HOW_IT_WORKS_IMAGE_01: string | null = "/how-it-works/01-get-in-touch.webp";
 const HOW_IT_WORKS_IMAGE_02: string | null = null;
 const HOW_IT_WORKS_IMAGE_03: string | null = null;
 const HOW_IT_WORKS_IMAGE_04: string | null = null;
@@ -77,9 +77,17 @@ function ImageStage({ activeIndex }: { activeIndex: number }) {
       )}
 
       {/* Flat wash first, for overall level — the cream type sits
-          directly on the photograph. */}
-      <div className="absolute inset-0 bg-bg/60" />
-      {/* Then a vertical fade into the section's own colour top and
+          directly on the photograph. Heavier below lg, where the copy
+          runs the full width and the directional gradient underneath
+          this has nothing to aim at. */}
+      <div className="absolute inset-0 bg-bg/82 lg:bg-bg/55" />
+      {/* Then, from lg up, darkest along the left edge where every line
+          of copy sits, easing off to the right so the photograph still
+          reads across the half of the stage nothing is set over. Copy
+          side and picture side get different treatment rather than the
+          whole frame being flattened to reach one contrast number. */}
+      <div className="absolute inset-0 hidden bg-gradient-to-r from-bg via-bg/60 to-bg/15 lg:block" />
+      {/* And a vertical fade into the section's own colour top and
           bottom, so the stage has no hard horizontal edge anywhere. */}
       <div className="absolute inset-0 bg-gradient-to-b from-bg-raised via-transparent to-bg-raised" />
     </div>
@@ -126,7 +134,12 @@ export default function HowItWorks() {
           wide
           className="relative pt-16 pb-28 lg:grid lg:min-h-[80vh] lg:grid-cols-4 lg:grid-rows-[auto_1fr_auto] lg:pt-24 lg:pb-0"
         >
-          <h2 className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase lg:col-span-4 lg:row-start-1">
+          {/* ink-muted rather than the ink-faint these small mono labels
+              use elsewhere: faint measures 5.6:1 on the flat background
+              and has nothing left to give once a photograph is behind
+              it — sampled against the stage it lands under 4.5:1. Same
+              reason the timing line below is muted rather than faint. */}
+          <h2 className="font-mono text-xs tracking-[0.15em] text-ink-muted uppercase lg:col-span-4 lg:row-start-1">
             How it works
           </h2>
 
@@ -231,7 +244,7 @@ export default function HowItWorks() {
                     ))}
                   </ul>
 
-                  <p className="mt-6 font-mono text-[11px] tracking-[0.12em] text-ink-faint uppercase">
+                  <p className="mt-6 font-mono text-[11px] tracking-[0.12em] text-ink-muted uppercase">
                     {step.tijdlijn}
                   </p>
                 </div>

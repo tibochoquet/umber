@@ -32,7 +32,7 @@ import { useActiveSection } from "../../lib/hooks/useActiveSection";
 //  frame will still fight the copy.
 // ═════════════════════════════════════════════════════════════════════
 const HOW_IT_WORKS_IMAGE_01: string | null = "/how-it-works/01-get-in-touch.webp";
-const HOW_IT_WORKS_IMAGE_02: string | null = null;
+const HOW_IT_WORKS_IMAGE_02: string | null = "/how-it-works/02-introduction.webp";
 const HOW_IT_WORKS_IMAGE_03: string | null = null;
 const HOW_IT_WORKS_IMAGE_04: string | null = null;
 
@@ -76,20 +76,26 @@ function ImageStage({ activeIndex }: { activeIndex: number }) {
         ) : null,
       )}
 
-      {/* Flat wash first, for overall level — the cream type sits
-          directly on the photograph. Heavier below lg, where the copy
-          runs the full width and the directional gradient underneath
-          this has nothing to aim at. */}
-      <div className="absolute inset-0 bg-bg/82 lg:bg-bg/55" />
-      {/* Then, from lg up, darkest along the left edge where every line
-          of copy sits, easing off to the right so the photograph still
-          reads across the half of the stage nothing is set over. Copy
-          side and picture side get different treatment rather than the
-          whole frame being flattened to reach one contrast number. */}
-      <div className="absolute inset-0 hidden bg-gradient-to-r from-bg via-bg/60 to-bg/15 lg:block" />
-      {/* And a vertical fade into the section's own colour top and
-          bottom, so the stage has no hard horizontal edge anywhere. */}
-      <div className="absolute inset-0 bg-gradient-to-b from-bg-raised via-transparent to-bg-raised" />
+      {/* Below lg the copy runs the full width of the screen, so there
+          is no clear side to protect and a flat wash is the only thing
+          that works. */}
+      <div className="absolute inset-0 bg-bg/82 lg:hidden" />
+
+      {/* From lg up nothing is flat — the scrim only covers what the
+          copy actually sits on. Two directional layers: the left
+          column, which holds the label and the whole body, and the
+          strip along the bottom, which holds the nav row. The top right
+          is empty at every step, so nothing is laid over it and the
+          photograph is simply visible there. */}
+      <div className="absolute inset-0 hidden bg-gradient-to-r from-bg from-0% via-bg/80 via-50% to-transparent to-72% lg:block" />
+      <div className="absolute inset-x-0 bottom-0 hidden h-1/2 bg-gradient-to-t from-bg via-bg/55 to-transparent lg:block" />
+
+      {/* Short fades at the two horizontal edges so the stage doesn't
+          cut a hard seam against the section above and below it. 6rem
+          each, rather than a wash reaching into the middle of the
+          frame. */}
+      <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-bg-raised to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-bg-raised to-transparent" />
     </div>
   );
 }
@@ -154,9 +160,14 @@ export default function HowItWorks() {
             // hydration mismatch and nothing recomputed on resize. Every
             // branch is a complete literal class string, for the same
             // reason navColumn above is.
+            // 55, not the 40 the body drops to: these four are the
+            // section's navigation, so they stay functional rather than
+            // decorative. Measured against the stage at 40 they landed
+            // around 3.2:1, under AA — the hierarchy still reads at 55,
+            // helped by the accent numeral and rule on the active one.
             const navState = [
-              hoverActive ? "lg:opacity-100" : "lg:opacity-40",
-              scrollActive ? "max-lg:opacity-100" : "max-lg:opacity-40",
+              hoverActive ? "lg:opacity-100" : "lg:opacity-55",
+              scrollActive ? "max-lg:opacity-100" : "max-lg:opacity-55",
             ].join(" ");
 
             // The body is what makes the active state substantial: above

@@ -221,21 +221,36 @@ export default function Hero() {
         Watch with sound
       </button>
 
-      {/* Dark wash — from-bg is now the dark umber background colour, so
-          this automatically reads as a dark gradient rather than a light
-          one. Keeps the headline legible over the film without flattening
-          the footage the way a heavier wash would. */}
-      <div className="absolute inset-0 bg-gradient-to-t from-bg/85 via-bg/45 to-bg/20" />
-
-      {/* Second pass, left and right rather than bottom to top: the
-          headline is hard against the left gutter and the intro and CTA
-          against the right one, so both edges hold copy while the middle
-          holds none. Darkening the two sides and leaving the centre open
-          keeps the film readable as film — the frame's subject is
-          centred — while the type gains its ground back. The vertical
-          wash above alone left the copy sitting on whatever the footage
-          happened to be doing at the edges, which changes shot to shot. */}
-      <div className="absolute inset-0 bg-gradient-to-r from-bg/95 via-bg/35 to-bg/95" />
+      {/* Not a wash over the frame — two soft pools of shade, one under
+          the headline block and one under the intro and CTA, plus a
+          light edge fall-off. The film runs to white in places (the
+          gallery shot is a near-white room, where cream type measures
+          1.0:1 against it), so something has to sit behind the copy; but
+          covering the whole frame to solve two corners is what made it
+          look overlaid. Elliptical and feathered all the way to nothing,
+          so there is no edge, no rectangle and no diagonal to see, and
+          the centre of the frame — where the mark is — carries nothing
+          at all. Percentages, so the pools follow the copy as the
+          layout reflows rather than drifting off it. */}
+      <div
+        className="absolute inset-0"
+        style={{
+          backgroundImage: [
+            // Under the eyebrow, headline and subline, upper left. Holds
+            // its level across the text and only then feathers: an
+            // evenly falling pool is already too thin by the end of a
+            // line, which is where the film is brightest.
+            "radial-gradient(74% 46% at 26% 47%, color-mix(in srgb, var(--color-bg) 88%, transparent) 0%, color-mix(in srgb, var(--color-bg) 86%, transparent) 48%, color-mix(in srgb, var(--color-bg) 62%, transparent) 70%, color-mix(in srgb, var(--color-bg) 24%, transparent) 87%, transparent 100%)",
+            // Under the intro paragraph and the CTA, lower right.
+            "radial-gradient(46% 34% at 82% 73%, color-mix(in srgb, var(--color-bg) 90%, transparent) 0%, color-mix(in srgb, var(--color-bg) 88%, transparent) 58%, color-mix(in srgb, var(--color-bg) 54%, transparent) 78%, transparent 100%)",
+            // A trace of vignette so the frame doesn't end abruptly at
+            // the viewport edge, and a lift off the floor into the
+            // section below. Both far too light to read as a layer.
+            "radial-gradient(125% 110% at 50% 45%, transparent 55%, color-mix(in srgb, var(--color-bg) 18%, transparent) 80%, color-mix(in srgb, var(--color-bg) 42%, transparent) 100%)",
+            "linear-gradient(to top, color-mix(in srgb, var(--color-bg) 62%, transparent) 0%, color-mix(in srgb, var(--color-bg) 22%, transparent) 18%, transparent 38%)",
+          ].join(", "),
+        }}
+      />
 
       {/* Eén verticale flow i.p.v. een gedeelde grid-rij: de subline/CTA-blok
           volgt de headline altijd direct in de content, en wordt dus nooit

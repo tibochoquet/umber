@@ -87,6 +87,8 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
             src={caseStudy.poster}
             alt={caseStudy.title}
             fill
+            quality={90}
+            style={{ objectPosition: caseStudy.posterPosition }}
             className="object-cover"
             sizes="100vw"
             priority

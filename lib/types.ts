@@ -86,6 +86,11 @@ export interface Case {
   video: string | null;
   /** Path under /public/, a real frame/hero image, or a TODO note. */
   poster: string;
+  /** object-position for the poster, for frames whose subject isn't
+   *  centred and would be cropped away by the default. Omit unless the
+   *  picture actually needs it — one blanket rule for every cover is
+   *  what loses compositions. */
+  posterPosition?: string;
   gallery: CaseGalleryImage[];
   liveUrl: string | null;
   credits: CaseCredit[];

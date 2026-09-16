@@ -121,16 +121,25 @@ function ImageStage({ activeIndex }: { activeIndex: number }) {
             fill
             priority={i === 0}
             sizes="100vw"
+            quality={90}
             style={{ objectPosition: stepImagePosition[i] }}
             className={`object-cover transition-opacity duration-700 ease-editorial motion-reduce:transition-none ${activeIndex === i ? "opacity-100" : "opacity-0"}`}
           />
         ) : null,
       )}
 
-      {/* Below lg the copy runs the full width of the screen, so there
-          is no clear side to protect and a flat wash is the only thing
-          that works. */}
-      <div className="absolute inset-0 bg-bg/82 lg:hidden" />
+      {/* Nothing over the picture below lg any more: the steps sit
+          beside the band rather than on it, so the copy has the
+          section's own colour behind it and the photograph is left
+          alone. Only its two horizontal edges are feathered, so the
+          band dissolves into the page instead of ending on a line. */}
+      <div
+        className="absolute inset-0 lg:hidden"
+        style={{
+          backgroundImage:
+            "linear-gradient(to bottom, var(--color-bg-raised) 0%, color-mix(in srgb, var(--color-bg-raised) 35%, transparent) 6%, transparent 14%, transparent 86%, color-mix(in srgb, var(--color-bg-raised) 35%, transparent) 94%, var(--color-bg-raised) 100%)",
+        }}
+      />
 
       {/* From lg up nothing is flat — the scrim only covers what the
           copy actually sits on. Both halves are drawn and crossfade
@@ -184,16 +193,16 @@ export default function HowItWorks() {
   return (
     <>
       <div className="relative">
-        {/* Below lg the stage pins to the top of the viewport and fills
-            it, so the steps travel up across one continuous backdrop
-            rather than past a band that only covers part of the screen.
-            The negative margin pulls the pinned block back out of the
-            flow it would otherwise occupy, so the steps start at the top
-            of the block and sit on the stage from the first one.
-            top-[72px] clears the sticky site header, and svh rather than
-            vh so the pinned height doesn't jump when mobile browser
-            chrome collapses on scroll. */}
-        <div className="sticky top-[72px] -mb-[calc(100svh-72px)] h-[calc(100svh-72px)] lg:hidden">
+        {/* Below lg the stage is a 16:9 band pinned under the header, not
+            a full-height backdrop: a landscape frame stretched over a
+            portrait viewport shows a narrow vertical slice of it and
+            throws the composition away, which is the most aggressive
+            crop anywhere on the site. At the source ratio the whole
+            picture is there. The steps scroll up behind it (the band
+            carries the higher z-index), so the copy is read against the
+            section's own colour rather than over a photograph, and
+            needs no scrim at all down here. */}
+        <div className="sticky top-[72px] z-10 aspect-video lg:hidden">
           <ImageStage activeIndex={mobileIndex} />
         </div>
 
@@ -205,7 +214,12 @@ export default function HowItWorks() {
 
         <Container
           wide
-          className="relative pt-16 pb-28 lg:grid lg:min-h-[80vh] lg:grid-cols-4 lg:grid-rows-[auto_1fr_auto] lg:pt-24 lg:pb-0"
+          // 56.25vw is 16:9 of the viewport, which is what the full-bleed
+          // stage behind this is as wide as — so the source frame lands
+          // in a box its own shape and object-cover has nothing to crop.
+          // The floor only engages at the narrowest desktop widths, where
+          // the copy would otherwise run out of room.
+          className="relative pt-16 pb-28 lg:grid lg:h-[56.25vw] lg:min-h-[38rem] lg:grid-cols-4 lg:grid-rows-[auto_1fr_auto] lg:pt-24 lg:pb-0"
         >
           {/* ink-muted rather than the ink-faint these small mono labels
               use elsewhere: faint measures 5.6:1 on the flat background

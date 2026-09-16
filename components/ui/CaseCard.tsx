@@ -72,6 +72,8 @@ export default function CaseCard({ caseStudy, index, size = "medium" }: Props) {
                 alt={caseStudy.title}
                 fill
                 className="object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]"
+                quality={90}
+                style={{ objectPosition: caseStudy.posterPosition }}
                 sizes="(max-width: 1024px) 100vw, 90vw"
               />
               {caseStudy.video && <PlayBadge />}
@@ -103,6 +105,8 @@ export default function CaseCard({ caseStudy, index, size = "medium" }: Props) {
           src={caseStudy.poster}
           alt={caseStudy.title}
           fill
+          quality={90}
+          style={{ objectPosition: caseStudy.posterPosition }}
           className="object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]"
           sizes="(max-width: 640px) 33vw, 18rem"
         />

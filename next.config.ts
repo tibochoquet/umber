@@ -7,6 +7,11 @@ const nextConfig: NextConfig = {
     // optimizer offer avif to browsers that support it instead of only ever
     // falling back to webp, which is its default.
     formats: ["image/avif", "image/webp"],
+    // 75 is the default and it tells on the large full-bleed frames.
+    // This is an image-led site, so the ones actually carrying it ask
+    // for 90 at the call site; both values have to be declared here or
+    // the optimizer rejects the request.
+    qualities: [75, 90],
   },
 };
 

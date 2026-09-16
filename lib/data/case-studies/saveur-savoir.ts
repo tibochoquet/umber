@@ -23,6 +23,11 @@ export const saveurSavoir: Case = {
   // capture (cover-1920.webp) is untouched and still the first gallery
   // image below: that one is the site, this one is the case.
   poster: "/assets/saveur-savoir/cover-hero.webp",
+  // Everything in this frame — the board, the wine, the bread, the
+  // cheese — sits in its right third; the left is an empty counter. A
+  // centred crop throws the subject away, so the right edge is what's
+  // held on to when the card is narrower than 16:9.
+  posterPosition: "100% 50%",
   gallery: [
     {
       src: "/assets/saveur-savoir/cover-1920.webp",

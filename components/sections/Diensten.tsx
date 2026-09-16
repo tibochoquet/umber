@@ -260,9 +260,11 @@ export default function Diensten() {
             mobileActiveTier={mobileActiveTier}
           />
         </div>
-
-        <HowItWorks />
       </Container>
+
+      {/* Outside the Container on purpose — it runs its own full-bleed
+          image stage and applies the same gutters to its own copy. */}
+      <HowItWorks />
     </section>
   );
 }

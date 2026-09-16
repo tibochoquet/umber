@@ -2,14 +2,18 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import ScrollLine from "../ui/ScrollLine";
+import Container from "../ui/Container";
 import { processSteps } from "../../lib/data/process";
 import { useActiveSection } from "../../lib/hooks/useActiveSection";
 
 // ═════════════════════════════════════════════════════════════════════
 //  STEP IMAGES — PUT YOUR FOUR FILES HERE
 //
-//  One image per process step, in order: 01, 02, 03, 04.
+//  One image per process step, in order: 01, 02, 03, 04. They are not
+//  four separate pictures on the page — they are four states of one
+//  shared stage, so they should be shot or chosen as a set: same
+//  treatment, same darkness, same crop energy. A bright one among three
+//  dark ones will flash when it crossfades in.
 //
 //  Drop the files anywhere under /public, then write the path the way
 //  the browser sees it — that is, WITHOUT the leading "/public":
@@ -17,12 +21,15 @@ import { useActiveSection } from "../../lib/hooks/useActiveSection";
 //      file on disk:   /public/how-it-works/01-get-in-touch.webp
 //      value here:     "/how-it-works/01-get-in-touch.webp"
 //
-//  Leave a slot on null and that step simply has no photo behind it: no
-//  broken image, no 404 in the console, the rest of the section carries
-//  on working. So these can be filled in one at a time, in any order.
+//  Leave a slot on null and that step falls back to the stage's own
+//  dark ground: no broken image, no 404 in the console, nothing else
+//  about the section changes. So these can be filled in one at a time,
+//  in any order.
 //
-//  Pick dark, low-contrast frames. They sit under a scrim, but a bright
-//  image will still fight the type in front of it.
+//  Landscape, and large — this runs full-bleed at up to 2560px wide and
+//  around 80vh tall. Dark and low-contrast: the type sits directly on
+//  top of them, and while there is a scrim over the image, a bright
+//  frame will still fight the copy.
 // ═════════════════════════════════════════════════════════════════════
 const HOW_IT_WORKS_IMAGE_01: string | null = null;
 const HOW_IT_WORKS_IMAGE_02: string | null = null;
@@ -36,34 +43,25 @@ const stepImages: (string | null)[] = [
   HOW_IT_WORKS_IMAGE_04,
 ];
 
-const hasAnyImage = stepImages.some(Boolean);
-
 const stepIds = processSteps.map((step) => `process-step-${step.stap}`);
 
-// Which step is "active" has two independent sources, each gated to its
-// own breakpoint in CSS rather than to a JS media query: from lg up the
-// pointer decides (hover), below lg the scroll position does (whichever
-// step sits closest to the viewport's vertical centre, via the same
-// IntersectionObserver hook the service rows use). Keeping the split in
-// CSS rather than in window.matchMedia means no hydration mismatch and
-// no re-render on resize — both states are always computed, only one is
-// ever visible. Every branch below is a complete literal class string
-// because Tailwind scans source text: a constructed `lg:${...}` would
-// never be generated at all.
+// Grid placement for the desktop nav row, written out rather than
+// computed: Tailwind reads source text, so a `lg:col-start-${i}` built
+// at runtime is never generated at all.
+const navColumn = ["lg:col-start-1", "lg:col-start-2", "lg:col-start-3", "lg:col-start-4"];
 
-// The photo band, full-bleed to the viewport edges (the left-1/2 +
-// w-screen + -translate-x-1/2 trick the service rows above already use,
-// contained by section#services' overflow-x-clip). All four images stay
-// mounted and crossfade on opacity so switching steps never swaps an
-// <img> src mid-transition. Rendered twice by the section below, once
-// per breakpoint, so the hover-driven and scroll-driven states never
-// fight over the same element.
-function ImageBand({ activeIndex, className }: { activeIndex: number | null; className: string }) {
+// The one shared stage every step crossfades through — not four images
+// on the page, one image area in four states. All four stay mounted and
+// change on opacity alone, so nothing ever swaps an <img> src mid-fade.
+function ImageStage({ activeIndex }: { activeIndex: number }) {
   return (
-    <div
-      aria-hidden="true"
-      className={`pointer-events-none absolute inset-0 left-1/2 w-screen -translate-x-1/2 transition-opacity duration-[600ms] ease-editorial motion-reduce:transition-none ${activeIndex === null ? "opacity-0" : "opacity-100"} ${className}`}
-    >
+    <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
+      {/* The stage's own ground, and the whole of it while the four
+          slots are still null: a field darker than the section around
+          it, so the area reads as deliberately staged rather than as
+          space nobody filled. */}
+      <div className="absolute inset-0 bg-bg" />
+
       {stepImages.map((src, i) =>
         src ? (
           <Image
@@ -71,182 +69,183 @@ function ImageBand({ activeIndex, className }: { activeIndex: number | null; cla
             src={src}
             alt=""
             fill
+            priority={i === 0}
             sizes="100vw"
-            className={`object-cover transition-opacity duration-[600ms] ease-editorial motion-reduce:transition-none ${activeIndex === i ? "opacity-100" : "opacity-0"}`}
+            className={`object-cover transition-opacity duration-700 ease-editorial motion-reduce:transition-none ${activeIndex === i ? "opacity-100" : "opacity-0"}`}
           />
         ) : null,
       )}
-      {/* Scrim. The copy sits directly on top of the photo, so this is
-          what keeps it readable: a flat wash for overall level, plus a
-          top-and-bottom gradient so the band doesn't cut a hard edge
-          against the section around it. */}
-      <div className="absolute inset-0 bg-bg-raised/80" />
+
+      {/* Flat wash first, for overall level — the cream type sits
+          directly on the photograph. */}
+      <div className="absolute inset-0 bg-bg/60" />
+      {/* Then a vertical fade into the section's own colour top and
+          bottom, so the stage has no hard horizontal edge anywhere. */}
       <div className="absolute inset-0 bg-gradient-to-b from-bg-raised via-transparent to-bg-raised" />
     </div>
   );
 }
 
-function Step({
-  step,
-  index,
-  hoveredIndex,
-  onHover,
-  scrollActiveId,
-}: {
-  step: (typeof processSteps)[number];
-  index: number;
-  hoveredIndex: number | null;
-  onHover: (index: number) => void;
-  scrollActiveId: string;
-}) {
-  const id = stepIds[index];
-  const hoverActive = hoveredIndex === index;
-  const scrollActive = scrollActiveId === id;
-  const anyHovered = hoveredIndex !== null;
-
-  const dim = [
-    anyHovered && !hoverActive ? "lg:opacity-40" : "lg:opacity-100",
-    scrollActive ? "max-lg:opacity-100" : "max-lg:opacity-45",
-  ].join(" ");
-
-  const panel = [
-    hoverActive ? "lg:opacity-100" : "lg:opacity-0",
-    scrollActive ? "max-lg:opacity-100" : "max-lg:opacity-0",
-  ].join(" ");
-
-  const node = [
-    hoverActive ? "lg:bg-accent-strong" : "lg:bg-border-strong",
-    scrollActive ? "max-lg:bg-accent-strong" : "max-lg:bg-border-strong",
-  ].join(" ");
-
-  const numeral = [
-    hoverActive ? "lg:text-accent-strong" : "lg:text-ink-faint",
-    scrollActive ? "max-lg:text-accent-strong" : "max-lg:text-ink-faint",
-  ].join(" ");
-
-  const tag = [
-    hoverActive ? "lg:border-border-strong lg:text-ink-muted" : "lg:border-border lg:text-ink-faint",
-    scrollActive ? "max-lg:border-border-strong max-lg:text-ink-muted" : "max-lg:border-border max-lg:text-ink-faint",
-  ].join(" ");
-
-  return (
-    // isolate, so the panel below can sit at -z-10 and still land above
-    // the section's own background rather than behind it — without it, a
-    // negative z-index escapes to the nearest ancestor stacking context
-    // and the panel disappears entirely.
-    //
-    // From lg up this is both a grid item (spanning all six rows of the
-    // parent) and a subgrid container, so numeral, title, lead, body,
-    // tags and timing each share a row across all four columns. Copy of
-    // different lengths would otherwise leave every column's tags and
-    // timing at its own height, which is the one thing that makes a
-    // four-column layout look assembled rather than set. Browsers
-    // without subgrid fall back to the block stack, which is what this
-    // already is below lg.
-    <div
-      id={id}
-      onMouseEnter={() => onHover(index)}
-      className={`relative isolate pl-8 transition-opacity duration-[600ms] ease-editorial motion-reduce:transition-none lg:row-span-6 lg:grid lg:grid-rows-subgrid lg:gap-0 lg:pt-10 lg:pl-0 ${dim}`}
-    >
-      {/* The active step's own patch of ground — a single tonal step up
-          (bg-raised-hover over bg-raised), no border, no radius, bled
-          past the text on every side. Faded out top and bottom rather
-          than filled flat: a hard-edged rectangle behind one column
-          reads as a card, the same shape with its ends dissolved reads
-          as light coming up under the step, which is the thing this is
-          actually for. Also what carries the active state on its own
-          until images are added. */}
-      <span
-        aria-hidden="true"
-        className={`pointer-events-none absolute -inset-x-5 -inset-y-10 -z-10 bg-gradient-to-b from-transparent via-bg-raised-hover to-transparent transition-opacity duration-[600ms] ease-editorial motion-reduce:transition-none ${panel}`}
-      />
-
-      {/* Node on the connecting line: a 7px square turned 45°, centred on
-          the hairline — the vertical one below lg, the horizontal one
-          above. */}
-      <span
-        aria-hidden="true"
-        className={`absolute top-2 left-0 h-[7px] w-[7px] rotate-45 transition-colors duration-[600ms] ease-editorial motion-reduce:transition-none lg:top-[-3px] ${node}`}
-      />
-
-      <p
-        className={`font-display text-5xl leading-none transition-colors duration-[600ms] ease-editorial motion-reduce:transition-none sm:text-6xl ${numeral}`}
-      >
-        {step.stap}
-      </p>
-
-      <h3 className="mt-5 font-mono text-xs tracking-[0.18em] text-ink uppercase">{step.titel}</h3>
-
-      <p className="mt-4 font-display text-xl leading-snug text-ink">{step.lead}</p>
-
-      <p className="mt-3 text-sm leading-relaxed text-ink-muted">{step.omschrijving}</p>
-
-      {/* The capability tags. They live at the step where each one
-          actually comes into play rather than being collected into one
-          list of everything on offer somewhere else. */}
-      <ul className="mt-6 flex flex-wrap gap-2 lg:content-start">
-        {step.diensten.map((dienst) => (
-          <li
-            key={dienst}
-            className={`rounded-full border px-3 py-[5px] font-mono text-[10px] leading-none tracking-[0.12em] uppercase transition-colors duration-[600ms] ease-editorial motion-reduce:transition-none ${tag}`}
-          >
-            {dienst}
-          </li>
-        ))}
-      </ul>
-
-      <p className="mt-5 font-mono text-[11px] tracking-[0.12em] text-ink-faint uppercase">{step.tijdlijn}</p>
-    </div>
-  );
-}
-
 export default function HowItWorks() {
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  // Desktop: the last step the pointer (or keyboard focus) landed on
+  // stays active rather than snapping back on mouse-out — the stage
+  // holding where you left it is the whole point of it being one image
+  // area. Opens on 01 so the section is never inert.
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  // Below lg there is no pointer, so the scroll position decides:
+  // whichever step is closest to the viewport's vertical centre, via
+  // the same IntersectionObserver hook the service rows use. Passive
+  // observation only, nothing bound to the scroll event itself.
   const scrollActiveId = useActiveSection(stepIds);
-  const scrollActiveIndex = stepIds.indexOf(scrollActiveId);
+  const mobileIndex = Math.max(0, stepIds.indexOf(scrollActiveId));
 
   return (
-    <div className="relative py-section-sm lg:py-section" onMouseLeave={() => setHoveredIndex(null)}>
-      {hasAnyImage && (
-        <>
-          <ImageBand activeIndex={hoveredIndex} className="hidden lg:block" />
-          <ImageBand activeIndex={scrollActiveIndex === -1 ? 0 : scrollActiveIndex} className="lg:hidden" />
-        </>
-      )}
-
+    <>
       <div className="relative">
-        <h2 className="pb-12 font-mono text-xs tracking-[0.15em] text-ink-faint uppercase lg:pb-20">How it works</h2>
-
-        <div className="relative">
-          {/* Above lg the four steps sit side by side under one horizontal
-              hairline that draws itself in as it comes into view. Below
-              lg the layout turns vertical and so does the line, running
-              down the left past every step — same connective idea,
-              rotated with the layout. */}
-          <ScrollLine className="absolute top-0 left-0 hidden h-px w-full bg-border-strong lg:block" />
-          <div aria-hidden="true" className="absolute top-2 bottom-2 left-[3px] w-px bg-border lg:hidden" />
-
-          {/* Six explicit rows — numeral, title, lead, body, tags,
-              timing — for the steps' subgrid to hang off, so the same
-              element lands at the same height in every column. */}
-          <div className="grid gap-y-16 lg:grid-cols-4 lg:grid-rows-[auto_auto_auto_auto_1fr_auto] lg:gap-x-8 lg:gap-y-0">
-            {processSteps.map((step, index) => (
-              <Step
-                key={step.stap}
-                step={step}
-                index={index}
-                hoveredIndex={hoveredIndex}
-                onHover={setHoveredIndex}
-                scrollActiveId={scrollActiveId}
-              />
-            ))}
-          </div>
+        {/* Below lg the stage pins to the top of the viewport and fills
+            it, so the steps travel up across one continuous backdrop
+            rather than past a band that only covers part of the screen.
+            The negative margin pulls the pinned block back out of the
+            flow it would otherwise occupy, so the steps start at the top
+            of the block and sit on the stage from the first one.
+            top-[72px] clears the sticky site header, and svh rather than
+            vh so the pinned height doesn't jump when mobile browser
+            chrome collapses on scroll. */}
+        <div className="sticky top-[72px] -mb-[calc(100svh-72px)] h-[calc(100svh-72px)] lg:hidden">
+          <ImageStage activeIndex={mobileIndex} />
         </div>
 
-        <p className="mt-20 max-w-md text-sm text-ink-faint italic lg:mt-24">
+        {/* From lg up the stage fills the whole block instead, full-bleed
+            past the container's gutters, with the process sitting on it. */}
+        <div className="pointer-events-none absolute inset-0 hidden lg:block">
+          <ImageStage activeIndex={activeIndex} />
+        </div>
+
+        <Container
+          wide
+          className="relative pt-16 pb-28 lg:grid lg:min-h-[80vh] lg:grid-cols-4 lg:grid-rows-[auto_1fr_auto] lg:pt-24 lg:pb-0"
+        >
+          <h2 className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase lg:col-span-4 lg:row-start-1">
+            How it works
+          </h2>
+
+          {processSteps.map((step, index) => {
+            const id = stepIds[index];
+            const hoverActive = activeIndex === index;
+            const scrollActive = mobileIndex === index;
+
+            // Two sources of truth for "active", each gated to its own
+            // breakpoint in CSS rather than to a JS media query: pointer
+            // above lg, scroll position below it. No matchMedia, so no
+            // hydration mismatch and nothing recomputed on resize. Every
+            // branch is a complete literal class string, for the same
+            // reason navColumn above is.
+            const navState = [
+              hoverActive ? "lg:opacity-100" : "lg:opacity-40",
+              scrollActive ? "max-lg:opacity-100" : "max-lg:opacity-40",
+            ].join(" ");
+
+            // The body is what makes the active state substantial: above
+            // lg only the active step's copy is on the stage at all, and
+            // the four of them crossfade in one place. Below lg there is
+            // no hover to reveal anything with, so all four stay
+            // readable and the active one simply comes forward.
+            const bodyState = [
+              hoverActive ? "lg:opacity-100" : "lg:opacity-0",
+              scrollActive ? "max-lg:opacity-100" : "max-lg:opacity-40",
+            ].join(" ");
+
+            const numeralState = [
+              hoverActive ? "lg:text-accent-strong" : "lg:text-ink-faint",
+              scrollActive ? "max-lg:text-accent-strong" : "max-lg:text-ink-faint",
+            ].join(" ");
+
+            const ruleState = [
+              hoverActive ? "lg:scale-x-100" : "lg:scale-x-0",
+              scrollActive ? "max-lg:scale-x-100" : "max-lg:scale-x-0",
+            ].join(" ");
+
+            const tagState = [
+              hoverActive ? "lg:border-border-strong lg:text-ink" : "lg:border-border lg:text-ink-muted",
+              scrollActive
+                ? "max-lg:border-border-strong max-lg:text-ink"
+                : "max-lg:border-border max-lg:text-ink-muted",
+            ].join(" ");
+
+            return (
+              // display:contents from lg up, so the button and the body
+              // below become items of the section grid directly and can
+              // be placed in different rows — nav across the bottom, all
+              // four bodies stacked in the one area above it. Below lg
+              // this is an ordinary block and they simply follow each
+              // other.
+              <div key={step.stap} id={id} className="lg:contents">
+                {/* Hover is the intended desktop gesture, but onClick
+                    carries the same thing for anything that reaches this
+                    breakpoint without a pointer — a tablet in landscape
+                    is over 1024px wide and has no hover at all — and
+                    onFocus carries it for the keyboard. */}
+                <button
+                  type="button"
+                  onMouseEnter={() => setActiveIndex(index)}
+                  onFocus={() => setActiveIndex(index)}
+                  onClick={() => setActiveIndex(index)}
+                  aria-pressed={hoverActive}
+                  className={`group relative mt-16 block w-full border-t border-border pt-5 text-left transition-opacity duration-700 ease-editorial motion-reduce:transition-none lg:row-start-3 lg:mt-0 lg:cursor-pointer lg:border-l lg:pr-6 lg:pb-8 lg:pl-6 lg:first:border-l-0 lg:first:pl-0 ${navColumn[index]} ${navState}`}
+                >
+                  {/* Rides on top of the cell's own border, so the line
+                      above the active step lights up in place rather
+                      than a new element appearing next to it. */}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -top-px left-0 h-px w-full origin-left bg-accent transition-transform duration-700 ease-editorial motion-reduce:transition-none ${ruleState}`}
+                  />
+                  <span
+                    className={`block font-display text-4xl leading-none transition-colors duration-700 ease-editorial motion-reduce:transition-none sm:text-5xl ${numeralState}`}
+                  >
+                    {step.stap}
+                  </span>
+                  <span className="mt-4 block font-mono text-xs tracking-[0.16em] text-ink uppercase">
+                    {step.titel}
+                  </span>
+                </button>
+
+                <div
+                  aria-hidden={!hoverActive}
+                  className={`mt-6 max-w-xl transition-opacity duration-700 ease-editorial motion-reduce:transition-none lg:col-span-4 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:self-end lg:pb-16 ${bodyState} ${hoverActive ? "" : "lg:pointer-events-none"}`}
+                >
+                  <p className="font-display text-2xl leading-snug text-ink sm:text-3xl lg:text-4xl">{step.lead}</p>
+                  <p className="mt-4 max-w-md text-sm leading-relaxed text-ink-muted lg:text-base">
+                    {step.omschrijving}
+                  </p>
+
+                  <ul className="mt-7 flex flex-wrap gap-2">
+                    {step.diensten.map((dienst) => (
+                      <li
+                        key={dienst}
+                        className={`rounded-full border px-3 py-[5px] font-mono text-[10px] leading-none tracking-[0.12em] uppercase transition-colors duration-700 ease-editorial motion-reduce:transition-none ${tagState}`}
+                      >
+                        {dienst}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <p className="mt-6 font-mono text-[11px] tracking-[0.12em] text-ink-faint uppercase">
+                    {step.tijdlijn}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </Container>
+      </div>
+
+      <Container wide className="pt-16 pb-section-sm lg:pt-20">
+        <p className="max-w-md text-sm text-ink-faint italic">
           Need something that doesn&apos;t fit neatly into a process? Tell us what you&apos;re working on.
         </p>
-      </div>
-    </div>
+      </Container>
+    </>
   );
 }

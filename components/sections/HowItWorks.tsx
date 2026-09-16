@@ -33,7 +33,7 @@ import { useActiveSection } from "../../lib/hooks/useActiveSection";
 // ═════════════════════════════════════════════════════════════════════
 const HOW_IT_WORKS_IMAGE_01: string | null = "/how-it-works/01-get-in-touch.webp";
 const HOW_IT_WORKS_IMAGE_02: string | null = "/how-it-works/02-introduction.webp";
-const HOW_IT_WORKS_IMAGE_03: string | null = null;
+const HOW_IT_WORKS_IMAGE_03: string | null = "/how-it-works/03-proposal.webp";
 const HOW_IT_WORKS_IMAGE_04: string | null = null;
 
 const stepImages: (string | null)[] = [
@@ -50,10 +50,20 @@ const stepIds = processSteps.map((step) => `process-step-${step.stap}`);
 // at runtime is never generated at all.
 const navColumn = ["lg:col-start-1", "lg:col-start-2", "lg:col-start-3", "lg:col-start-4"];
 
+// Which half of the stage each step's copy sits on, from lg up. It
+// switches at the halfway point so the sequence doesn't read as one
+// static column for all four steps, and so each photograph can be
+// framed with its subject on the side the copy has vacated — step 03
+// has the figure hard left and an empty wall to the right, which is
+// only usable if the words move across. The scrim mirrors with it.
+const copySide = ["left", "left", "right", "right"] as const;
+
 // The one shared stage every step crossfades through — not four images
 // on the page, one image area in four states. All four stay mounted and
 // change on opacity alone, so nothing ever swaps an <img> src mid-fade.
 function ImageStage({ activeIndex }: { activeIndex: number }) {
+  const copyOnRight = copySide[activeIndex] === "right";
+
   return (
     <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
       {/* The stage's own ground, and the whole of it while the four
@@ -82,13 +92,27 @@ function ImageStage({ activeIndex }: { activeIndex: number }) {
       <div className="absolute inset-0 bg-bg/82 lg:hidden" />
 
       {/* From lg up nothing is flat — the scrim only covers what the
-          copy actually sits on. Two directional layers: the left
-          column, which holds the label and the whole body, and the
-          strip along the bottom, which holds the nav row. The top right
-          is empty at every step, so nothing is laid over it and the
-          photograph is simply visible there. */}
-      <div className="absolute inset-0 hidden bg-gradient-to-r from-bg from-0% via-bg/80 via-50% to-transparent to-72% lg:block" />
+          copy actually sits on. Both halves are drawn and crossfade
+          against each other on the same 700ms as the images, so the
+          dark side travels with the copy when a step moves it across
+          instead of snapping. Whichever half the copy has vacated
+          carries nothing at all, and the photograph is simply visible
+          there. The strip along the bottom is separate and always full
+          width, because the nav row always is. */}
+      <div
+        className={`absolute inset-0 hidden bg-gradient-to-r from-bg from-0% via-bg/80 via-50% to-transparent to-72% transition-opacity duration-700 ease-editorial motion-reduce:transition-none lg:block ${copyOnRight ? "opacity-0" : "opacity-100"}`}
+      />
+      <div
+        className={`absolute inset-0 hidden bg-gradient-to-l from-bg from-0% via-bg/80 via-50% to-transparent to-72% transition-opacity duration-700 ease-editorial motion-reduce:transition-none lg:block ${copyOnRight ? "opacity-100" : "opacity-0"}`}
+      />
       <div className="absolute inset-x-0 bottom-0 hidden h-1/2 bg-gradient-to-t from-bg via-bg/55 to-transparent lg:block" />
+
+      {/* The section label stays top left at every step, but the dark
+          half moves out from under it on 03 and 04 — measured at 1.3:1
+          over the bright side of step 03's frame, which is no label at
+          all. A patch under those two words only, rather than putting
+          the whole left gradient back and losing the picture again. */}
+      <div className="absolute top-0 left-0 hidden h-80 w-[34rem] bg-[radial-gradient(ellipse_at_top_left,var(--color-bg)_0%,var(--color-bg)_35%,transparent_80%)] lg:block" />
 
       {/* Short fades at the two horizontal edges so the stage doesn't
           cut a hard seam against the section above and below it. 6rem
@@ -190,6 +214,16 @@ export default function HowItWorks() {
               scrollActive ? "max-lg:scale-x-100" : "max-lg:scale-x-0",
             ].join(" ");
 
+            // Only from lg up: below that the copy runs the full width
+            // of the screen and has no side to sit on. text-right on the
+            // block plus ml-auto on the two elements that carry their
+            // own narrower measure, which would otherwise stay pinned
+            // left inside a right-aligned block.
+            const isRight = copySide[index] === "right";
+            const bodyPlacement = isRight ? "lg:ml-auto lg:text-right" : "";
+            const descPlacement = isRight ? "lg:ml-auto" : "";
+            const tagsPlacement = isRight ? "lg:justify-end" : "";
+
             const tagState = [
               hoverActive ? "lg:border-border-strong lg:text-ink" : "lg:border-border lg:text-ink-muted",
               scrollActive
@@ -237,14 +271,14 @@ export default function HowItWorks() {
 
                 <div
                   aria-hidden={!hoverActive}
-                  className={`mt-6 max-w-xl transition-opacity duration-700 ease-editorial motion-reduce:transition-none lg:col-span-4 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:self-end lg:pb-16 ${bodyState} ${hoverActive ? "" : "lg:pointer-events-none"}`}
+                  className={`mt-6 max-w-xl transition-opacity duration-700 ease-editorial motion-reduce:transition-none lg:col-span-4 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:self-end lg:pb-16 ${bodyPlacement} ${bodyState} ${hoverActive ? "" : "lg:pointer-events-none"}`}
                 >
                   <p className="font-display text-2xl leading-snug text-ink sm:text-3xl lg:text-4xl">{step.lead}</p>
-                  <p className="mt-4 max-w-md text-sm leading-relaxed text-ink-muted lg:text-base">
+                  <p className={`mt-4 max-w-md text-sm leading-relaxed text-ink-muted lg:text-base ${descPlacement}`}>
                     {step.omschrijving}
                   </p>
 
-                  <ul className="mt-7 flex flex-wrap gap-2">
+                  <ul className={`mt-7 flex flex-wrap gap-2 ${tagsPlacement}`}>
                     {step.diensten.map((dienst) => (
                       <li
                         key={dienst}

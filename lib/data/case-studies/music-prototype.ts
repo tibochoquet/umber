@@ -20,10 +20,12 @@ export const musicPrototype: Case = {
   summary:
     "A late-night practice scene, the first prototype for a graduation project on AI's future role in music: the music keeps playing after he stops.",
   video: "/video/music-prototype.mp4",
-  // Back to the original shot-from-the-video cover at your request — the
-  // wider designated-still swap (poster-*.webp, still there, unreferenced)
-  // didn't stick.
-  poster: "/assets/music-prototype/poster.jpg",
+  // Art-directed cover rather than a frame lifted from the video: the
+  // late-night bedroom the scene is set in. Earlier covers (poster.jpg,
+  // poster-*.webp) are still there, unreferenced. This is also the
+  // <video>'s poster frame, so it is the first thing the case page shows
+  // before playback.
+  poster: "/assets/music-prototype/cover-hero.webp",
   gallery: [],
   liveUrl: "https://betweenrealandmade.nl",
   credits: [],

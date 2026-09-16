@@ -24,7 +24,11 @@ export const theFirstShot: Case = {
   metaDescription:
     "A one-minute AI-generated short film about how fear and inherited instincts for conflict create violence and division even when there is no real enemy to fight.",
   video: "/video/the-first-shot.mp4",
-  poster: "/assets/the-first-shot/poster.jpg",
+  // Art-directed cover rather than a frame lifted from the video: the
+  // crystalline forest and one of the native creatures the film's humans
+  // fire on. Old poster.jpg left in place, unreferenced. Doubles as the
+  // <video>'s poster frame.
+  poster: "/assets/the-first-shot/cover-hero.webp",
   gallery: [],
   liveUrl: null,
   credits: [],

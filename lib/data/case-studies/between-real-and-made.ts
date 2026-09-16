@@ -32,12 +32,14 @@ export const betweenRealAndMade: Case = {
   // between-real-and-made-master.mp4, 188MB, 1080p) re-encoded to h264
   // CRF 28 for web delivery; see the commit message for size reasoning.
   video: "/video/between-real-and-made.mp4",
-  // Back to the site-screenshot cover (the first one set, in the
-  // capture-covers pass) at your request — the exhibition-poster swap
-  // (public/assets/between-real-and-made/poster-*.webp, still there,
-  // unreferenced) didn't stick. Also still doubles as the <video>'s
-  // poster frame.
-  poster: "/assets/between-real-and-made/cover-1920.webp",
+  // The film's own cover frame — the club — at your request, in place of
+  // the site screenshot. The two similarly named files here are not the
+  // same picture: poster.jpg is this still, while poster-*.webp is the
+  // exhibition poster (the branded layout with the TV and the phone),
+  // which is what the earlier swap used and is still there unreferenced.
+  // Also doubles as the <video>'s poster frame, which is what this frame
+  // was cut for in the first place.
+  poster: "/assets/between-real-and-made/poster.jpg",
   gallery: [
     {
       src: "/assets/between-real-and-made/scene-scroll.jpg",

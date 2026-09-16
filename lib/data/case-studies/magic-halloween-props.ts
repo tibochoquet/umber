@@ -22,10 +22,10 @@ export const magicHalloweenProps: Case = {
   metaDescription:
     "A niche e-commerce site for premium Halloween animatronics (zombies, witches, clowns and more), imported and stocked in the Netherlands for haunted houses.",
   video: null,
-  // Cover is a live capture of the site itself (scripts/capture-covers.mjs)
-  // rather than a staged product shot — old poster.jpg left in place,
-  // unreferenced, in case you want it back.
-  poster: "/assets/magic-halloween-props/cover-1920.webp",
+  // Art-directed cover now, in place of the live site capture. The
+  // capture (cover-1920.webp) is untouched and still the first gallery
+  // image below: that one is the site, this one is the case.
+  poster: "/assets/magic-halloween-props/cover-hero.webp",
   gallery: [
     {
       src: "/assets/magic-halloween-props/cover-1920.webp",

@@ -52,10 +52,7 @@ export const site = {
     eyebrow: "Contact",
     titel: "Let's start a project.",
     tekst: "Tell me briefly what you need help with. I'll reply personally.",
-    // hello@umber.studio was never a real inbox — swapped for the address
-    // that's actually checked. Domain email can replace this later if
-    // umber.studio ever becomes a real, monitored address.
-    email: "tibo.choquet@gmail.com",
+    email: "tibo@umberstudio.nl",
     phone: "0614026769",
     responseTime: "Within 24 hours",
     whatIAsk:

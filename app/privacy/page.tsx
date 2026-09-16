@@ -23,7 +23,7 @@ export default function PrivacyPage() {
           <ul className="list-disc space-y-2 pl-5 marker:text-ink-faint">
             <li>KVK: 99864819</li>
             <li>BTW-id: NL004426224B17</li>
-            <li>E-mail: tibo.choquet@gmail.com</li>
+            <li>E-mail: tibo@umberstudio.nl</li>
             <li>Adres: Zwembadweg 29, 5491 TE Sint-Oedenrode</li>
           </ul>
           <p>Ik ben verwerkingsverantwoordelijke voor de gegevens die hieronder beschreven staan.</p>

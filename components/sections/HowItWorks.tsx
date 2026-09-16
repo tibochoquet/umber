@@ -34,7 +34,7 @@ import { useActiveSection } from "../../lib/hooks/useActiveSection";
 const HOW_IT_WORKS_IMAGE_01: string | null = "/how-it-works/01-get-in-touch.webp";
 const HOW_IT_WORKS_IMAGE_02: string | null = "/how-it-works/02-introduction.webp";
 const HOW_IT_WORKS_IMAGE_03: string | null = "/how-it-works/03-proposal.webp";
-const HOW_IT_WORKS_IMAGE_04: string | null = null;
+const HOW_IT_WORKS_IMAGE_04: string | null = "/how-it-works/04-production-delivery.webp";
 
 const stepImages: (string | null)[] = [
   HOW_IT_WORKS_IMAGE_01,
@@ -57,6 +57,46 @@ const navColumn = ["lg:col-start-1", "lg:col-start-2", "lg:col-start-3", "lg:col
 // has the figure hard left and an empty wall to the right, which is
 // only usable if the words move across. The scrim mirrors with it.
 const copySide = ["left", "left", "right", "right"] as const;
+
+// Framing for the stage's object-fit: cover, per image. Centre is the
+// default; step 03's figure stands high in her frame and loses the top
+// of her head as soon as the stage is shorter than the source, so that
+// one is pulled down towards the top edge.
+const stepImagePosition = ["50% 50%", "50% 50%", "50% 22%", "50% 50%"];
+
+// A two- or three-stop gradient leaves a visible kink where its rate
+// changes and a hard edge where it stops — over a scrim this wide that
+// shows as a band. These stops trace a smoothstep instead, so the
+// darkness runs out with no seam anywhere in it. Written as a string
+// and set inline rather than as an arbitrary Tailwind class: one set of
+// stops serves every direction, and as a class it would be a single
+// unreadable 400-character token.
+// Holds near-opaque across the half the copy occupies, then falls away.
+// An evenly eased curve reads smoothly but is already half gone by the
+// time it reaches the end of a line of text — it dropped the step 01
+// tags from 5.3:1 to 3.0:1 when it replaced the old hard three-stop
+// version. The plateau is what the copy needs; the long tail is what
+// makes it look like light rather than a panel.
+const SCRIM_CURVE: [number, number][] = [
+  [0, 1],
+  [0.3, 0.98],
+  [0.45, 0.93],
+  [0.55, 0.81],
+  [0.64, 0.63],
+  [0.72, 0.43],
+  [0.8, 0.25],
+  [0.88, 0.1],
+  [0.95, 0.02],
+  [1, 0],
+];
+
+function scrim(direction: string, colour = "--color-bg", strength = 1, scale = 1) {
+  const stops = SCRIM_CURVE.map(
+    ([pos, alpha]) =>
+      `color-mix(in srgb, var(${colour}) ${Math.round(alpha * strength * 100)}%, transparent) ${Math.round(pos * scale * 100)}%`,
+  );
+  return `linear-gradient(${direction}, ${stops.join(", ")})`;
+}
 
 // The one shared stage every step crossfades through — not four images
 // on the page, one image area in four states. All four stay mounted and
@@ -81,6 +121,7 @@ function ImageStage({ activeIndex }: { activeIndex: number }) {
             fill
             priority={i === 0}
             sizes="100vw"
+            style={{ objectPosition: stepImagePosition[i] }}
             className={`object-cover transition-opacity duration-700 ease-editorial motion-reduce:transition-none ${activeIndex === i ? "opacity-100" : "opacity-0"}`}
           />
         ) : null,
@@ -100,26 +141,24 @@ function ImageStage({ activeIndex }: { activeIndex: number }) {
           there. The strip along the bottom is separate and always full
           width, because the nav row always is. */}
       <div
-        className={`absolute inset-0 hidden bg-gradient-to-r from-bg from-0% via-bg/80 via-50% to-transparent to-72% transition-opacity duration-700 ease-editorial motion-reduce:transition-none lg:block ${copyOnRight ? "opacity-0" : "opacity-100"}`}
+        style={{ backgroundImage: scrim("to right", "--color-bg", 1, 0.88) }}
+        className={`absolute inset-0 hidden transition-opacity duration-700 ease-editorial motion-reduce:transition-none lg:block ${copyOnRight ? "opacity-0" : "opacity-100"}`}
       />
       <div
-        className={`absolute inset-0 hidden bg-gradient-to-l from-bg from-0% via-bg/80 via-50% to-transparent to-72% transition-opacity duration-700 ease-editorial motion-reduce:transition-none lg:block ${copyOnRight ? "opacity-100" : "opacity-0"}`}
+        style={{ backgroundImage: scrim("to left", "--color-bg", 1, 0.88) }}
+        className={`absolute inset-0 hidden transition-opacity duration-700 ease-editorial motion-reduce:transition-none lg:block ${copyOnRight ? "opacity-100" : "opacity-0"}`}
       />
-      <div className="absolute inset-x-0 bottom-0 hidden h-1/2 bg-gradient-to-t from-bg via-bg/55 to-transparent lg:block" />
-
-      {/* The section label stays top left at every step, but the dark
-          half moves out from under it on 03 and 04 — measured at 1.3:1
-          over the bright side of step 03's frame, which is no label at
-          all. A patch under those two words only, rather than putting
-          the whole left gradient back and losing the picture again. */}
-      <div className="absolute top-0 left-0 hidden h-80 w-[34rem] bg-[radial-gradient(ellipse_at_top_left,var(--color-bg)_0%,var(--color-bg)_35%,transparent_80%)] lg:block" />
+      <div
+        style={{ backgroundImage: scrim("to top", "--color-bg", 0.85) }}
+        className="absolute inset-x-0 bottom-0 hidden h-1/2 lg:block"
+      />
 
       {/* Short fades at the two horizontal edges so the stage doesn't
           cut a hard seam against the section above and below it. 6rem
           each, rather than a wash reaching into the middle of the
           frame. */}
-      <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-bg-raised to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-bg-raised to-transparent" />
+      <div style={{ backgroundImage: scrim("to bottom", "--color-bg-raised") }} className="absolute inset-x-0 top-0 h-24" />
+      <div style={{ backgroundImage: scrim("to top", "--color-bg-raised") }} className="absolute inset-x-0 bottom-0 h-24" />
     </div>
   );
 }
@@ -137,6 +176,10 @@ export default function HowItWorks() {
   // observation only, nothing bound to the scroll event itself.
   const scrollActiveId = useActiveSection(stepIds);
   const mobileIndex = Math.max(0, stepIds.indexOf(scrollActiveId));
+
+  // Desktop state only: below lg the copy runs full width, there is no
+  // side, and the label stays where it is.
+  const labelOnRight = copySide[activeIndex] === "right";
 
   return (
     <>
@@ -168,9 +211,30 @@ export default function HowItWorks() {
               use elsewhere: faint measures 5.6:1 on the flat background
               and has nothing left to give once a photograph is behind
               it — sampled against the stage it lands under 4.5:1. Same
-              reason the timing line below is muted rather than faint. */}
-          <h2 className="font-mono text-xs tracking-[0.15em] text-ink-muted uppercase lg:col-span-4 lg:row-start-1">
-            How it works
+              reason the timing line below is muted rather than faint.
+
+              The label travels with the copy, left for 01 and 02 and
+              right for 03 and 04, so it stays on the scrimmed half
+              instead of being stranded over the bare picture. Two spans
+              crossfading in one grid cell rather than one span changing
+              text-align: alignment can't transition, and a label that
+              jumps while everything around it fades reads as a glitch.
+              The second is display:none below lg, where the copy runs
+              full width and has no side, and whichever one isn't
+              showing is out of the accessibility tree. */}
+          <h2 className="font-mono text-xs tracking-[0.15em] text-ink-muted uppercase lg:col-span-4 lg:row-start-1 lg:grid">
+            <span
+              aria-hidden={labelOnRight}
+              className={`lg:col-start-1 lg:row-start-1 lg:transition-opacity lg:duration-700 lg:ease-editorial motion-reduce:lg:transition-none ${labelOnRight ? "lg:opacity-0" : "lg:opacity-100"}`}
+            >
+              How it works
+            </span>
+            <span
+              aria-hidden={!labelOnRight}
+              className={`hidden lg:col-start-1 lg:row-start-1 lg:block lg:text-right lg:transition-opacity lg:duration-700 lg:ease-editorial motion-reduce:lg:transition-none ${labelOnRight ? "lg:opacity-100" : "lg:opacity-0"}`}
+            >
+              How it works
+            </span>
           </h2>
 
           {processSteps.map((step, index) => {

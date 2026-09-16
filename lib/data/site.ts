@@ -41,13 +41,6 @@ export const site = {
   // showreel. Same words, just the load-bearing clause on its own.
   proof: "I test what I sell to clients on my own webshop first.",
 
-  // Demoted from a homepage nav item + band to one line at the bottom of
-  // the Services page — a nav link to something still in development cost
-  // more trust than the interest it generated. Phrased as an inquiry
-  // ("tell me if..."), not an offer.
-  aiLessen:
-    "Also weighing hands-on AI lessons for teams. Nothing scheduled yet, but tell me if that's something you'd want.",
-
   contact: {
     eyebrow: "Contact",
     titel: "Let's start a project.",

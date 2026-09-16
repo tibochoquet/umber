@@ -21,8 +21,17 @@ export interface Service {
 export interface ProcessStep {
   stap: string;
   titel: string;
+  /** The one-line statement of what this step is, set in the display face
+   *  a size up from the body copy under it. */
+  lead: string;
   omschrijving: string;
   tijdlijn: string;
+  /** Which Umber capabilities are involved at this stage, rendered as
+   *  small tags under the step. This is deliberately the only place the
+   *  full range of capabilities appears — it stays attached to the point
+   *  in the process where each one is actually used, rather than being
+   *  split off into a separate list of everything on offer. */
+  diensten: string[];
 }
 
 // ---------------------------------------------------------------------

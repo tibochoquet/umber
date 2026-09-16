@@ -3,10 +3,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import Container from "../ui/Container";
-import ScrollLine from "../ui/ScrollLine";
+import HowItWorks from "./HowItWorks";
 import { services } from "../../lib/data/services";
-import { processSteps } from "../../lib/data/process";
-import { site } from "../../lib/data/site";
 import { useActiveSection } from "../../lib/hooks/useActiveSection";
 
 // One shared grammar with Work's lead cases: a small hanging mono number
@@ -263,35 +261,7 @@ export default function Diensten() {
           />
         </div>
 
-        {/* How it works — a horizontal progression with a line that
-            draws itself in once, connecting the four steps, instead of
-            four cards that happen to sit in a row. Below sm there's no
-            line (nothing to connect four boxes stacked 2x2 to), so each
-            step gets a bordered block instead — otherwise four floating
-            text stacks with no visual separation just read as a jumble. */}
-        <div className="py-12 sm:py-section-sm">
-          <p className="pb-10 font-mono text-xs tracking-[0.15em] text-ink-faint uppercase lg:pb-14">How it works</p>
-          <div className="relative">
-            <ScrollLine className="absolute top-[9px] left-0 hidden h-px w-full bg-border-strong sm:block" />
-            <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-8 lg:grid-cols-4">
-              {processSteps.map((step) => (
-                <div
-                  key={step.stap}
-                  className="rounded-xl border border-border p-4 sm:rounded-none sm:border-0 sm:p-0"
-                >
-                  <span className="relative z-10 -ml-1 inline-block bg-bg-raised pr-2 font-mono text-sm text-ink-faint">
-                    {step.stap}
-                  </span>
-                  <p className="mt-3 text-lg text-ink">{step.titel}</p>
-                  <p className="mt-2 text-sm text-ink-muted">{step.omschrijving}</p>
-                  <p className="mt-3 font-mono text-xs text-ink-faint uppercase">{step.tijdlijn}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <p className="pb-section-sm text-sm text-ink-faint italic">{site.aiLessen}</p>
+        <HowItWorks />
       </Container>
     </section>
   );

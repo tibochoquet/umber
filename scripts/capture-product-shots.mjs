@@ -25,8 +25,8 @@ const OUT_DIR = path.join(__dirname, "..", "source-material", "screenshots");
 const TARGETS = [
   {
     slug: "daily-pet-goods",
-    shopUrl: "https://daily-pet-goods.vercel.app/shop",
-    productUrl: "https://daily-pet-goods.vercel.app/products/hondenmand-sambo",
+    shopUrl: "https://dailypetgoods.nl/shop",
+    productUrl: "https://dailypetgoods.nl/products/hondenmand-sambo",
   },
   {
     slug: "saveur-savoir",
@@ -35,8 +35,8 @@ const TARGETS = [
   },
   {
     slug: "magic-halloween-props",
-    shopUrl: "https://magic-halloween-props.vercel.app/shop",
-    productUrl: "https://magic-halloween-props.vercel.app/products/halloween-pop-terrifying-witch",
+    shopUrl: "https://www.magichalloweenprops.nl/shop",
+    productUrl: "https://www.magichalloweenprops.nl/products/halloween-pop-terrifying-witch",
   },
 ];
 

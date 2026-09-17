@@ -37,12 +37,22 @@ export const dailyPetGoods: Case = {
     },
     {
       src: "/assets/daily-pet-goods/site-screenshot-1920.webp",
-      alt: 'Homepage of the Daily Pet Goods webshop, showing a golden retriever and a cat in a living room beside the headline "Dagelijkse essentials waar ze dol op zijn."',
+      alt: 'Homepage of the Daily Pet Goods webshop, a golden retriever and a cat sharing a bed in a sunlit living room beside the headline "Dagelijkse essentials waar ze dol op zijn."',
       span: "half",
     },
     {
       src: "/assets/daily-pet-goods/shop-1920.webp",
-      alt: "Shop page of Daily Pet Goods, showing the product collection with price tags overlaid on a living-room lifestyle photo of a dog bed and feeding bowls.",
+      alt: 'Shop page, "Alles voor jouw huisdier", the full range listed over a living-room scene with a cat asleep beside a sofa bed.',
+      span: "half",
+    },
+    {
+      src: "/assets/daily-pet-goods/gallery/screen-category-dogs.webp",
+      alt: 'The dog category, "Eten wordt een ritueel", headed by a long-haired dachshund beside a feeding station.',
+      span: "half",
+    },
+    {
+      src: "/assets/daily-pet-goods/gallery/screen-category-cats.webp",
+      alt: "The cat category, a British shorthair curled on a sofa bed in a bright room, with the collection listed beneath.",
       span: "half",
     },
     {
@@ -78,6 +88,23 @@ export const dailyPetGoods: Case = {
       alt: "Product photo of the mango-wood bowl with its stainless steel insert, filled with kibble, on a plain white background.",
       span: "third",
       aspect: "square",
+    },
+    {
+      src: "/assets/daily-pet-goods/gallery/screen-mobile-home.webp",
+      alt: "The homepage on a phone: the hero, the category tiles and the start of the range.",
+      span: "third",
+      aspect: "portrait",
+    },
+    {
+      src: "/assets/daily-pet-goods/gallery/screen-mobile-shop.webp",
+      alt: "The shop on a phone: the product grid with prices, one column wide.",
+      span: "third",
+      aspect: "portrait",
+    },
+    {
+      src: "/assets/daily-pet-goods/gallery/screen-blog.webp",
+      alt: 'The blog, "Tips & gidsen over huisdierverzorging", which carries the care guides the product pages link out to.',
+      span: "third",
     },
     {
       src: "/assets/daily-pet-goods/gallery/garden-pool.webp",

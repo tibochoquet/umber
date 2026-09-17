@@ -39,12 +39,22 @@ export const saveurSavoir: Case = {
     },
     {
       src: "/assets/saveur-savoir/cover-1920.webp",
-      alt: "Homepage of Saveur & Savoir, showing a French country table spread with wine, bread and cheese beside the headline \"Elke dag een vleugje Frankrijk bij u thuis.\"",
+      alt: 'Homepage of Saveur & Savoir, a French table spread of bread, cheese and wine beside the headline "Elke dag een vleugje Frankrijk bij u thuis."',
       span: "half",
     },
     {
       src: "/assets/saveur-savoir/shop-1920.webp",
       alt: "Shop page of Saveur & Savoir, the French product range listed with prices.",
+      span: "half",
+    },
+    {
+      src: "/assets/saveur-savoir/gallery/screen-services.webp",
+      alt: 'The services page, "Voor een snufje Frankrijk in uw keuken", which sits alongside the shop.',
+      span: "half",
+    },
+    {
+      src: "/assets/saveur-savoir/gallery/screen-recipes.webp",
+      alt: "The recipe index, where each dish links through to the ingredients the shop stocks.",
       span: "half",
     },
     {
@@ -86,6 +96,12 @@ export const saveurSavoir: Case = {
       src: "/assets/saveur-savoir/product-1920.webp",
       alt: "Product page of Saveur & Savoir, showing one item with its description and price.",
       span: "half",
+    },
+    {
+      src: "/assets/saveur-savoir/gallery/screen-mobile-home.webp",
+      alt: "The homepage on a phone.",
+      span: "third",
+      aspect: "portrait",
     },
   ],
   liveUrl: "https://saveursavoir.nl",

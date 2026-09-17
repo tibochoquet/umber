@@ -19,9 +19,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUT_DIR = path.join(__dirname, "..", "source-material", "screenshots");
 
 const SITES = [
-  { slug: "daily-pet-goods", url: "https://daily-pet-goods.vercel.app" },
+  { slug: "daily-pet-goods", url: "https://dailypetgoods.nl" },
   { slug: "saveur-savoir", url: "https://saveursavoir.nl" },
-  { slug: "magic-halloween", url: "https://magic-halloween-props.vercel.app" },
+  { slug: "magic-halloween", url: "https://www.magichalloweenprops.nl" },
   { slug: "between-real-made", url: "https://betweenrealandmade.nl" },
 ];
 

@@ -32,7 +32,7 @@ export const magicHalloweenProps: Case = {
   gallery: [
     {
       src: "/assets/magic-halloween-props/cover-1920.webp",
-      alt: "Homepage of Magic Halloween Props, showing a glowing-eyed animatronic clown prop reaching toward the camera against a dark haunted-house backdrop.",
+      alt: "Homepage of Magic Halloween Props, a headless horseman and two robed figures lit against a night graveyard scene.",
       span: "full",
     },
     {
@@ -55,7 +55,7 @@ export const magicHalloweenProps: Case = {
     },
     {
       src: "/assets/magic-halloween-props/shop-1920.webp",
-      alt: "Collection page of Magic Halloween Props, the animatronics listed with prices.",
+      alt: 'The "Horror Collectie" page, the animatronics lined up against the graveyard backdrop with prices.',
       span: "wide",
     },
     {
@@ -92,6 +92,12 @@ export const magicHalloweenProps: Case = {
       src: "/assets/magic-halloween-props/product-1920.webp",
       alt: "Product page of Magic Halloween Props, showing one animatronic with its specifications.",
       span: "wide",
+    },
+    {
+      src: "/assets/magic-halloween-props/gallery/screen-mobile-home.webp",
+      alt: "The homepage on a phone.",
+      span: "third",
+      aspect: "portrait",
     },
   ],
   liveUrl: "https://magichalloweenprops.nl",

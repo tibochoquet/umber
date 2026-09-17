@@ -28,19 +28,64 @@ export const saveurSavoir: Case = {
   // centred crop throws the subject away, so the right edge is what's
   // held on to when the card is narrower than 16:9.
   posterPosition: "100% 50%",
+  // The shop and the recipes that sit alongside it — the recipes are
+  // what carry the French identity the brief was built around, so they
+  // belong in the case rather than being treated as filler content.
   gallery: [
+    {
+      src: "/assets/saveur-savoir/gallery/landscape-vosges.webp",
+      alt: "Campaign photograph: a wide valley of forested hills and pasture in eastern France.",
+      span: "full",
+    },
     {
       src: "/assets/saveur-savoir/cover-1920.webp",
       alt: "Homepage of Saveur & Savoir, showing a French country table spread with wine, bread and cheese beside the headline \"Elke dag een vleugje Frankrijk bij u thuis.\"",
+      span: "half",
     },
     {
       src: "/assets/saveur-savoir/shop-1920.webp",
-      alt: "Webshop page of Saveur & Savoir, showing category filters and a grid of French grocery products including jam, a recipe card and a herb mix.",
+      alt: "Shop page of Saveur & Savoir, the French product range listed with prices.",
+      span: "half",
+    },
+    {
+      src: "/assets/saveur-savoir/gallery/recipe-tian.webp",
+      alt: "Recipe photograph: a Provençal tian of sliced tomato and courgette in a terracotta dish.",
+      span: "third",
+    },
+    {
+      src: "/assets/saveur-savoir/gallery/recipe-ratatouille.webp",
+      alt: "Recipe photograph: ratatouille in a ceramic pot on a wooden table.",
+      span: "third",
+    },
+    {
+      src: "/assets/saveur-savoir/gallery/recipe-stuffed-tomatoes.webp",
+      alt: "Recipe photograph: stuffed tomatoes baked in a shallow dish, herbs scattered over.",
+      span: "third",
+    },
+    {
+      src: "/assets/saveur-savoir/gallery/recipe-quiche.webp",
+      alt: "Recipe photograph: a slice of quiche lorraine served with dressed green salad.",
+      span: "third",
+    },
+    {
+      src: "/assets/saveur-savoir/gallery/recipe-courgette-soup.webp",
+      alt: "Recipe photograph: courgette soup finished with cream and smoked salmon, bread alongside.",
+      span: "third",
+    },
+    {
+      src: "/assets/saveur-savoir/gallery/recipe-pain-perdu.webp",
+      alt: "Recipe photograph: pain perdu dusted with sugar and topped with strawberries and blueberries.",
+      span: "third",
+    },
+    {
+      src: "/assets/saveur-savoir/gallery/cheese-board.webp",
+      alt: "Product photograph: two cut French cheeses on a plate with a bread basket behind.",
+      span: "half",
     },
     {
       src: "/assets/saveur-savoir/product-1920.webp",
-      alt: "Product photo of a Bonne Maman crème de marrons (chestnut spread), showing the jar's gingham lid and embossed glass.",
-      aspect: "square",
+      alt: "Product page of Saveur & Savoir, showing one item with its description and price.",
+      span: "half",
     },
   ],
   liveUrl: "https://saveursavoir.nl",

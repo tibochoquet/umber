@@ -29,7 +29,29 @@ export const theFirstShot: Case = {
   // fire on. Old poster.jpg left in place, unreferenced. Doubles as the
   // <video>'s poster frame.
   poster: "/assets/the-first-shot/cover-hero.webp",
-  gallery: [],
+  // Stills from the film itself, in running order.
+  gallery: [
+    {
+      src: "/assets/the-first-shot/gallery/still-06.webp",
+      alt: "Still: three figures in pressure suits walking out of the smoke, captioned \"The war was never theirs\".",
+      span: "full",
+    },
+    {
+      src: "/assets/the-first-shot/gallery/still-02.webp",
+      alt: "Still: a shallow turquoise channel running through the alien forest, mist over the water.",
+      span: "half",
+    },
+    {
+      src: "/assets/the-first-shot/gallery/still-03.webp",
+      alt: "Still: a gloved hand on a rifle, captioned \"So we made them our enemy\".",
+      span: "half",
+    },
+    {
+      src: "/assets/the-first-shot/gallery/still-04.webp",
+      alt: "Still: a crystalline creature rearing over a soldier as muzzle flashes light the ground.",
+      span: "wide",
+    },
+  ],
   liveUrl: null,
   credits: [],
   // Carousel line-up is now Daily Pet Goods / Between Real and Made /

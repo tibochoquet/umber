@@ -26,19 +26,72 @@ export const magicHalloweenProps: Case = {
   // capture (cover-1920.webp) is untouched and still the first gallery
   // image below: that one is the site, this one is the case.
   poster: "/assets/magic-halloween-props/cover-hero.webp",
+  // The animatronics themselves, shot the way the product pages show
+  // them — full height against black, which is also how they read in a
+  // haunted house.
   gallery: [
     {
       src: "/assets/magic-halloween-props/cover-1920.webp",
       alt: "Homepage of Magic Halloween Props, showing a glowing-eyed animatronic clown prop reaching toward the camera against a dark haunted-house backdrop.",
+      span: "full",
+    },
+    {
+      src: "/assets/magic-halloween-props/gallery/prop-ghost-girl.webp",
+      alt: "Animatronic prop: a ghost girl in a torn shift dress, arms outstretched.",
+      span: "third",
+      aspect: "portrait",
+    },
+    {
+      src: "/assets/magic-halloween-props/gallery/prop-pumpkin-reaper.webp",
+      alt: "Animatronic prop: a robed figure with a carved, lit pumpkin for a head.",
+      span: "third",
+      aspect: "portrait",
+    },
+    {
+      src: "/assets/magic-halloween-props/gallery/prop-evil-clown.webp",
+      alt: "Animatronic prop: a jester-collared evil clown in harlequin costume holding two puppets.",
+      span: "third",
+      aspect: "portrait",
     },
     {
       src: "/assets/magic-halloween-props/shop-1920.webp",
-      alt: "Shop page of Magic Halloween Props, showing the full animatronics collection with category filters for zombies, witches, clowns and more.",
+      alt: "Collection page of Magic Halloween Props, the animatronics listed with prices.",
+      span: "wide",
+    },
+    {
+      src: "/assets/magic-halloween-props/gallery/prop-crypt-creeper.webp",
+      alt: "Animatronic prop: a hooded crypt creeper in draped burlap.",
+      span: "third",
+      aspect: "portrait",
+    },
+    {
+      src: "/assets/magic-halloween-props/gallery/prop-butcher.webp",
+      alt: "Animatronic prop: a butcher zombie in a bloodied apron holding a cleaver.",
+      span: "third",
+      aspect: "portrait",
+    },
+    {
+      src: "/assets/magic-halloween-props/gallery/prop-reaper.webp",
+      alt: "Animatronic prop: a grim reaper with a lit skull face and a wooden staff.",
+      span: "third",
+      aspect: "portrait",
+    },
+    {
+      src: "/assets/magic-halloween-props/gallery/prop-crow-cage.webp",
+      alt: "Animatronic prop: a lit iron birdcage with a crow inside.",
+      span: "half",
+      aspect: "portrait",
+    },
+    {
+      src: "/assets/magic-halloween-props/gallery/prop-mummy.webp",
+      alt: "Animatronic prop: a mummy wrapped in aged linen, arms raised.",
+      span: "half",
+      aspect: "portrait",
     },
     {
       src: "/assets/magic-halloween-props/product-1920.webp",
-      alt: "Product photo of the Terrifying Witch animatronic, a hooded figure with glowing red eyes on a dark teal-lit background.",
-      aspect: "square",
+      alt: "Product page of Magic Halloween Props, showing one animatronic with its specifications.",
+      span: "wide",
     },
   ],
   liveUrl: "https://magichalloweenprops.nl",

@@ -40,26 +40,58 @@ export const betweenRealAndMade: Case = {
   // Also doubles as the <video>'s poster frame, which is what this frame
   // was cut for in the first place.
   poster: "/assets/between-real-and-made/poster.jpg",
+  // The four-part experience, in the order a participant met it: the
+  // film first, then the discussion tool the group used afterwards.
   gallery: [
     {
-      src: "/assets/between-real-and-made/scene-scroll.jpg",
-      alt: "Still of a person scrolling through a phone, from the Between Real and Made AI-generated short film.",
+      src: "/assets/between-real-and-made/gallery/still-club-crowd.webp",
+      alt: "Still from the film: a figure seen from behind in a crowded club, phones raised toward the DJ booth.",
+      span: "full",
     },
     {
-      src: "/assets/between-real-and-made/scene-street-musician.jpg",
-      alt: "Still of a street musician performing, from the Between Real and Made AI-generated short film.",
+      src: "/assets/between-real-and-made/gallery/still-train.webp",
+      alt: "Still from the film: a commuter on a night train wearing headphones, scrolling on a phone.",
+      span: "half",
     },
     {
-      src: "/assets/between-real-and-made/scene-dj-set.jpg",
-      alt: "Still of a DJ performing to a crowd, from the Between Real and Made AI-generated short film.",
+      src: "/assets/between-real-and-made/gallery/still-jazz-bar.webp",
+      alt: "Still from the film: a live trio playing to a full room in a warm-lit jazz bar.",
+      span: "half",
     },
     {
-      src: "/assets/between-real-and-made/scene-jazz-bar.jpg",
-      alt: "Still of a jazz bar performance, from the Between Real and Made AI-generated short film — the scene participants named as producing the most emotion.",
+      src: "/assets/between-real-and-made/gallery/still-guitar.webp",
+      alt: "Still from the film: close on hands playing an acoustic guitar, stage lights behind.",
+      span: "wide",
+    },
+    {
+      src: "/assets/between-real-and-made/gallery/tool-scepticus.webp",
+      alt: "Discussion tool, card 01 — De Scepticus: a stated position on AI and music with three questions for the group.",
+      span: "half",
+    },
+    {
+      src: "/assets/between-real-and-made/gallery/tool-twijfelaar.webp",
+      alt: "Discussion tool, card 02 — De Twijfelaar: the undecided position, with its own three questions.",
+      span: "half",
+    },
+    {
+      src: "/assets/between-real-and-made/gallery/tool-pragmaticus.webp",
+      alt: "Discussion tool, card 03 — De Pragmaticus: the situational position, framed around where the line sits.",
+      span: "half",
+    },
+    {
+      src: "/assets/between-real-and-made/gallery/tool-cynicus.webp",
+      alt: "Discussion tool, card 05 — De Cynicus: the hypocrisy position, questioning what authenticity is worth.",
+      span: "half",
+    },
+    {
+      src: "/assets/between-real-and-made/gallery/title-optimist.webp",
+      alt: "Title card for De Optimist, set over the project's gradient artwork.",
+      span: "wide",
     },
     {
       src: "/assets/between-real-and-made/cover-1920.webp",
-      alt: "Homepage of Between Real and Made, showing the illustrated title treatment over a photo of festival-goers seated around a table.",
+      alt: "Homepage of betweenrealandmade.nl, the site built to host the experience.",
+      span: "wide",
     },
   ],
   liveUrl: "https://betweenrealandmade.nl",

@@ -253,7 +253,13 @@ export default function Hero() {
             // Stops run past the corners so the darkening has no ring or
             // edge to find: clear through the middle, arriving only as it
             // reaches the sides.
-            "radial-gradient(112% 128% at 50% 46%, transparent 42%, color-mix(in srgb, var(--color-bg) 14%, transparent) 62%, color-mix(in srgb, var(--color-bg) 40%, transparent) 78%, color-mix(in srgb, var(--color-bg) 68%, transparent) 90%, color-mix(in srgb, var(--color-bg) 88%, transparent) 100%)",
+            // Sized so the fall-off actually lands inside the frame: at
+            // 112% the ellipse's outer stops sat well past the corners
+            // and almost none of it was visible, which is why the
+            // vignette read as gone. At 56% wide the left and right
+            // edges sit around 89% of the radius, so they pick up the
+            // darker end of it while the middle stays clear.
+            "radial-gradient(56% 78% at 50% 46%, transparent 36%, color-mix(in srgb, var(--color-bg) 8%, transparent) 56%, color-mix(in srgb, var(--color-bg) 20%, transparent) 72%, color-mix(in srgb, var(--color-bg) 34%, transparent) 88%, color-mix(in srgb, var(--color-bg) 48%, transparent) 100%)",
             // And a lift off the floor into the section below.
             "linear-gradient(to top, color-mix(in srgb, var(--color-bg) 66%, transparent) 0%, color-mix(in srgb, var(--color-bg) 24%, transparent) 16%, transparent 34%)",
           ].join(", "),

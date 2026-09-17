@@ -54,10 +54,11 @@ export interface CaseGalleryImage {
   /** Real, specific alt text — what the image actually shows, not a
    *  generic "<title> still". */
   alt: string;
-  /** "video" (16:9, the default) fits wide establishing shots — a site
-   *  screenshot, a film still. "square" (1:1) fits a close product photo,
-   *  where a wide crop would cut off the product. */
-  aspect?: "video" | "square" | "portrait";
+  /** The image's own width/height, written in from the file itself by
+   *  scripts/set-gallery-ratios.mjs. The box is shaped to the picture
+   *  rather than the picture cropped to the box, which is what was
+   *  cutting the tops off screenshots and the sides off the recipes. */
+  ratio?: number;
   /** How much of the gallery row this takes, which is what gives a case
    *  its rhythm instead of every image landing at one size: "full" runs
    *  to the viewport edges, "wide" fills the measure, "half" pairs up,

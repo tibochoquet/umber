@@ -16,12 +16,6 @@ const spanClass: Record<NonNullable<CaseGalleryImage["span"]>, string> = {
   third: "col-span-3 sm:col-span-2",
 };
 
-const aspectClass: Record<NonNullable<CaseGalleryImage["aspect"]>, string> = {
-  video: "aspect-video",
-  square: "aspect-square",
-  portrait: "aspect-[4/5]",
-};
-
 // What the browser should expect each slot to measure, so it can pick a
 // candidate that holds up on a retina screen instead of one sized for
 // the CSS pixel count.
@@ -37,12 +31,11 @@ export default function Gallery({ images }: { images: CaseGalleryImage[] }) {
     <div className="mt-20 grid grid-cols-6 gap-3 sm:gap-4">
       {images.map((img) => {
         const span = img.span ?? "half";
-        const aspect = img.aspect ?? "video";
         const isFull = span === "full";
 
         return (
           <figure key={img.src} className={`${spanClass[span]} ${isFull ? "relative left-1/2 w-screen -translate-x-1/2" : ""}`}>
-            <div className={`relative overflow-hidden bg-bg-raised ${aspectClass[aspect]}`}>
+            <div className="relative overflow-hidden bg-bg-raised" style={{ aspectRatio: img.ratio ?? 16 / 9 }}>
               <Image
                 src={img.src}
                 alt={img.alt}

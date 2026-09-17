@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import Container from "../../../components/ui/Container";
 import Eyebrow from "../../../components/ui/Eyebrow";
+import Gallery from "../../../components/ui/Gallery";
 import { caseStudies, getCaseBySlug } from "../../../lib/data/case-studies";
 import type { CaseMedium } from "../../../lib/types";
 
@@ -168,18 +169,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
             device-mockup cliché, and mixing sharp/rounded within the same
             grid (once a screenshot sits next to an existing rounded scene
             still) would look like an inconsistency rather than a choice. */}
-        {caseStudy.gallery.length > 0 && (
-          <div className="mt-20 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {caseStudy.gallery.map((img) => (
-              <div
-                key={img.src}
-                className={`relative overflow-hidden bg-bg-raised ${img.aspect === "square" ? "aspect-square" : "aspect-video"}`}
-              >
-                <Image src={img.src} alt={img.alt} fill className="object-cover" sizes="(max-width: 640px) 100vw, 50vw" />
-              </div>
-            ))}
-          </div>
-        )}
+        {caseStudy.gallery.length > 0 && <Gallery images={caseStudy.gallery} />}
       </Container>
     </>
   );

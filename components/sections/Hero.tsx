@@ -241,18 +241,21 @@ export default function Hero() {
         className="absolute inset-0"
         style={{
           backgroundImage: [
-            // Under the eyebrow, headline and subline, upper left. Holds
-            // its level across the text and only then feathers: an
-            // evenly falling pool is already too thin by the end of a
-            // line, which is where the film is brightest.
-            "radial-gradient(74% 46% at 26% 47%, color-mix(in srgb, var(--color-bg) 88%, transparent) 0%, color-mix(in srgb, var(--color-bg) 86%, transparent) 48%, color-mix(in srgb, var(--color-bg) 62%, transparent) 70%, color-mix(in srgb, var(--color-bg) 24%, transparent) 87%, transparent 100%)",
-            // Under the intro paragraph and the CTA, lower right.
-            "radial-gradient(46% 34% at 82% 73%, color-mix(in srgb, var(--color-bg) 90%, transparent) 0%, color-mix(in srgb, var(--color-bg) 88%, transparent) 58%, color-mix(in srgb, var(--color-bg) 54%, transparent) 78%, transparent 100%)",
-            // A trace of vignette so the frame doesn't end abruptly at
-            // the viewport edge, and a lift off the floor into the
-            // section below. Both far too light to read as a layer.
-            "radial-gradient(125% 110% at 50% 45%, transparent 55%, color-mix(in srgb, var(--color-bg) 18%, transparent) 80%, color-mix(in srgb, var(--color-bg) 42%, transparent) 100%)",
-            "linear-gradient(to top, color-mix(in srgb, var(--color-bg) 62%, transparent) 0%, color-mix(in srgb, var(--color-bg) 22%, transparent) 18%, transparent 38%)",
+            // One vignette, nothing else. The two pools that used to sit
+            // under the headline and the intro read as patches on the
+            // frame — which is what they were — so they are gone, and
+            // with them the guarantee that the copy clears AA on the
+            // film's brightest shots. That is the trade being made here
+            // deliberately: on the near-white gallery cut the type gets
+            // thin. Everywhere else the frame is open and the picture is
+            // whole.
+            //
+            // Stops run past the corners so the darkening has no ring or
+            // edge to find: clear through the middle, arriving only as it
+            // reaches the sides.
+            "radial-gradient(112% 128% at 50% 46%, transparent 42%, color-mix(in srgb, var(--color-bg) 14%, transparent) 62%, color-mix(in srgb, var(--color-bg) 40%, transparent) 78%, color-mix(in srgb, var(--color-bg) 68%, transparent) 90%, color-mix(in srgb, var(--color-bg) 88%, transparent) 100%)",
+            // And a lift off the floor into the section below.
+            "linear-gradient(to top, color-mix(in srgb, var(--color-bg) 66%, transparent) 0%, color-mix(in srgb, var(--color-bg) 24%, transparent) 16%, transparent 34%)",
           ].join(", "),
         }}
       />

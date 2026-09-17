@@ -72,12 +72,18 @@ const stepImagePosition = ["50% 50%", "50% 50%", "50% 22%", "50% 50%"];
 // held at level across it and then feathered out to nothing, so what the
 // eye reads is a photograph with a soft area of shadow in it.
 function pool(x: number, y: number, w: number, h: number, peak: number) {
+  // Short plateau, long tail — three quarters of the radius is
+  // fall-off. Holding the level out to two thirds and then dropping
+  // gives the pool a findable edge, which on step 03's flat peach wall
+  // read as a patch rather than as shading.
   const stops = [
     [0, peak],
-    [0.42, peak],
-    [0.62, peak * 0.72],
-    [0.78, peak * 0.38],
-    [0.9, peak * 0.13],
+    [0.2, peak * 0.97],
+    [0.38, peak * 0.86],
+    [0.54, peak * 0.66],
+    [0.68, peak * 0.44],
+    [0.8, peak * 0.25],
+    [0.9, peak * 0.1],
     [1, 0],
   ] as const;
   const parts = stops.map(
@@ -149,15 +155,15 @@ function ImageStage({ activeIndex }: { activeIndex: number }) {
           rather than a block. It sits low enough that the top two
           thirds of every frame is untouched. */}
       <div
-        style={{ backgroundImage: pool(24, 72, 66, 52, 0.86) }}
+        style={{ backgroundImage: pool(24, 74, 86, 68, 0.88) }}
         className={`absolute inset-0 hidden transition-opacity duration-700 ease-editorial motion-reduce:transition-none lg:block ${copyOnRight ? "opacity-0" : "opacity-100"}`}
       />
       <div
-        style={{ backgroundImage: pool(76, 72, 66, 52, 0.86) }}
+        style={{ backgroundImage: pool(76, 74, 86, 68, 0.88) }}
         className={`absolute inset-0 hidden transition-opacity duration-700 ease-editorial motion-reduce:transition-none lg:block ${copyOnRight ? "opacity-100" : "opacity-0"}`}
       />
       <div
-        style={{ backgroundImage: pool(50, 103, 120, 32, 0.92) }}
+        style={{ backgroundImage: pool(50, 106, 150, 44, 0.94) }}
         className="absolute inset-0 hidden lg:block"
       />
     </div>
@@ -181,15 +187,6 @@ export default function HowItWorks() {
 
   return (
     <>
-      {/* The label sits above the stage now, on the section's own
-          colour, rather than on the photograph. It was the one thing
-          keeping a patch of shade at the top of every frame — and the
-          top of the frame is exactly where a picture should be left
-          alone. Moving it out took the top pools and the two
-          crossfading spans with it. */}
-      <Container wide className="pt-section-sm pb-10 lg:pb-14">
-        <h2 className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">How it works</h2>
-      </Container>
 
       <div className="relative">
         {/* Below lg the stage is a 16:9 band pinned under the header, not

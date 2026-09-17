@@ -194,7 +194,7 @@ function ServiceRow({
           mobile, aspect-[16/3] + min-h on desktop) is what defines the
           row's height either way, so text just centers within whichever
           one is active at the current breakpoint. */}
-      <div className="absolute inset-0 grid grid-cols-1 content-center gap-x-8 gap-y-4 lg:grid-cols-12 lg:gap-y-0">
+      <div className="absolute inset-0 grid grid-cols-1 content-center items-center gap-x-8 gap-y-4 lg:grid-cols-12 lg:gap-y-0">
         <div className="flex items-baseline gap-4 sm:gap-6 lg:col-span-5">
           <span className="font-mono text-sm text-ink-faint">{number}</span>
           <h2 className={headingClass}>{service.titel}</h2>

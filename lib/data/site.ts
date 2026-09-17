@@ -54,6 +54,6 @@ export const site = {
 
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/tibo-choquet-078400279/" },
-    { label: "Instagram", href: "https://www.instagram.com/tibochoquet/" },
+    { label: "Instagram", href: "https://www.instagram.com/umberstudio.nl/" },
   ],
 };

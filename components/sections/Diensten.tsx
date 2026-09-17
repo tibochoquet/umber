@@ -234,7 +234,7 @@ export default function Diensten() {
         <div onMouseLeave={() => setHoveredTier(null)}>
           <ServiceRow
             id={rowIds[0]}
-            number="01"
+            number="1"
             rowIndex={0}
             service={primair}
             hoveredTier={hoveredTier}
@@ -243,7 +243,7 @@ export default function Diensten() {
           />
           <ServiceRow
             id={rowIds[1]}
-            number="02"
+            number="2"
             rowIndex={1}
             service={secundair}
             hoveredTier={hoveredTier}
@@ -252,7 +252,7 @@ export default function Diensten() {
           />
           <ServiceRow
             id={rowIds[2]}
-            number="03"
+            number="3"
             rowIndex={2}
             service={opAanvraag}
             hoveredTier={hoveredTier}

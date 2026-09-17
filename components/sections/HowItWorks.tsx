@@ -187,6 +187,14 @@ export default function HowItWorks() {
 
   return (
     <>
+      {/* Sits between the three service rows and the four steps, where
+          it reads as the aside to the services rather than a footnote
+          trailing off the end of the process. */}
+      <Container wide className="py-section-sm">
+        <p className="max-w-md text-sm text-ink-faint italic">
+          Need something that doesn&apos;t fit neatly into a process? Tell us what you&apos;re working on.
+        </p>
+      </Container>
 
       <div className="relative">
         {/* Below lg the stage is a 16:9 band pinned under the header, not
@@ -267,13 +275,11 @@ export default function HowItWorks() {
             const isRight = copySide[index] === "right";
             const bodyPlacement = isRight ? "lg:ml-auto lg:text-right" : "";
             const descPlacement = isRight ? "lg:ml-auto" : "";
-            const tagsPlacement = isRight ? "lg:justify-end" : "";
+            const tagsPlacement = isRight ? "lg:ml-auto lg:text-right" : "";
 
             const tagState = [
-              hoverActive ? "lg:border-border-strong lg:text-ink" : "lg:border-border lg:text-ink-muted",
-              scrollActive
-                ? "max-lg:border-border-strong max-lg:text-ink"
-                : "max-lg:border-border max-lg:text-ink-muted",
+              hoverActive ? "lg:border-accent-soft lg:text-ink" : "lg:border-border lg:text-ink-muted",
+              scrollActive ? "max-lg:border-accent-soft max-lg:text-ink" : "max-lg:border-border max-lg:text-ink-muted",
             ].join(" ");
 
             return (
@@ -310,7 +316,7 @@ export default function HowItWorks() {
                   >
                     {step.stap}
                   </span>
-                  <span className="mt-4 block font-mono text-xs tracking-[0.16em] text-ink uppercase">
+                  <span className="mt-4 block font-display text-base text-ink">
                     {step.titel}
                   </span>
                 </button>
@@ -325,18 +331,23 @@ export default function HowItWorks() {
                     {step.omschrijving}
                   </p>
 
-                  <ul className={`mt-7 flex flex-wrap gap-2 ${tagsPlacement}`}>
+                  {/* Not pills. A bordered capsule per capability is the
+                      single most component-looking thing a page can do,
+                      and there were four of them in a row. Set as a list
+                      under a rule instead: the rule does the grouping,
+                      the words carry themselves, nothing is drawn around
+                      anything. */}
+                  <ul
+                    className={`mt-7 max-w-[16rem] border-t pt-4 transition-colors duration-700 ease-editorial motion-reduce:transition-none ${tagState} ${tagsPlacement}`}
+                  >
                     {step.diensten.map((dienst) => (
-                      <li
-                        key={dienst}
-                        className={`rounded-full border px-3 py-[5px] font-mono text-[10px] leading-none tracking-[0.12em] uppercase transition-colors duration-700 ease-editorial motion-reduce:transition-none ${tagState}`}
-                      >
+                      <li key={dienst} className="font-display text-sm leading-relaxed">
                         {dienst}
                       </li>
                     ))}
                   </ul>
 
-                  <p className="mt-6 font-mono text-[11px] tracking-[0.12em] text-ink-muted uppercase">
+                  <p className="mt-6 text-sm text-ink-muted italic">
                     {step.tijdlijn}
                   </p>
                 </div>
@@ -346,11 +357,6 @@ export default function HowItWorks() {
         </Container>
       </div>
 
-      <Container wide className="pt-16 pb-section-sm lg:pt-20">
-        <p className="max-w-md text-sm text-ink-faint italic">
-          Need something that doesn&apos;t fit neatly into a process? Tell us what you&apos;re working on.
-        </p>
-      </Container>
     </>
   );
 }

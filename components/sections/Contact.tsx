@@ -62,10 +62,7 @@ export default function Contact() {
           </div>
         </div>
 
-        <div className="mt-20">
-          <p className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Response time</p>
-          <p className="mt-3 text-sm text-ink-muted">{site.contact.responseTime}</p>
-        </div>
+        <p className="mt-16 text-sm text-ink-faint italic">Replies within 24 hours.</p>
       </Container>
     </section>
   );

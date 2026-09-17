@@ -36,10 +36,10 @@ function MetaRow({ caseStudy }: { caseStudy: Case }) {
   // Tibo directed it or, say, edited it.
   const showRole = !caseStudy.solo && caseStudy.role.length > 0;
   return (
-    <div className="flex flex-wrap items-center gap-3 font-mono text-xs tracking-[0.15em] uppercase">
-      <span className="text-ink-faint">{mediumLabel[caseStudy.medium]}</span>
-      {caseStudy.year !== "TODO" && <span className="text-ink-faint">{caseStudy.year}</span>}
-      {showRole && <span className="text-ink-faint">{caseStudy.role[0]}</span>}
+    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-display text-sm text-ink-faint italic">
+      <span>{mediumLabel[caseStudy.medium]}</span>
+      {caseStudy.year !== "TODO" && <span>{caseStudy.year}</span>}
+      {showRole && <span>{caseStudy.role[0]}</span>}
     </div>
   );
 }

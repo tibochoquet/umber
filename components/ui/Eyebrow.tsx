@@ -8,9 +8,9 @@ interface Props {
 export default function Eyebrow({ children, className = "" }: Props) {
   return (
     <p
-      className={`flex items-center gap-3 text-xs tracking-[0.2em] text-accent uppercase ${className}`}
+      className={`flex items-baseline gap-3 font-display text-sm text-accent italic ${className}`}
     >
-      <span aria-hidden="true" className="h-px w-8 bg-accent-soft" />
+      <span aria-hidden="true" className="h-px w-6 translate-y-[-0.3em] bg-accent-soft" />
       {children}
     </p>
   );

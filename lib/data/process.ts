@@ -7,7 +7,7 @@ import type { ProcessStep } from "../types";
 // invented as fixed commitments.
 export const processSteps: ProcessStep[] = [
   {
-    stap: "01",
+    stap: "1",
     titel: "Get in touch",
     lead: "Tell us what you're building.",
     omschrijving:
@@ -16,7 +16,7 @@ export const processSteps: ProcessStep[] = [
     diensten: ["Brand Identity", "Creative Direction", "Strategy"],
   },
   {
-    stap: "02",
+    stap: "2",
     titel: "Introduction",
     lead: "Find the right direction for your project.",
     omschrijving:
@@ -25,7 +25,7 @@ export const processSteps: ProcessStep[] = [
     diensten: ["Web Development", "UX / UI Design", "AI Solutions"],
   },
   {
-    stap: "03",
+    stap: "3",
     titel: "Proposal",
     lead: "A clear plan before anything gets built.",
     omschrijving:
@@ -34,11 +34,11 @@ export const processSteps: ProcessStep[] = [
     diensten: ["Art Direction", "Content Creation", "AI Product Content"],
   },
   {
-    stap: "04",
+    stap: "4",
     titel: "Production & delivery",
     lead: "From first idea to final delivery.",
     omschrijving:
-      "We build, create, refine and deliver — bringing the project together across design, technology and content.",
+      "We build, create, refine and deliver, bringing the project together across design, technology and content.",
     tijdlijn: "Depends on scope",
     diensten: ["Web Development", "AI Development", "Video & Motion", "Custom AI Solutions"],
   },

@@ -12,7 +12,7 @@ export default function Work() {
 
   return (
     <section id="work" className="px-6 py-section-sm sm:px-8 sm:py-section lg:px-12">
-      <p className="pb-12 text-xs tracking-[0.15em] text-accent uppercase lg:pb-20">Selected work</p>
+      <p className="pb-12 font-display text-sm text-accent italic lg:pb-20">Selected work</p>
 
       <CaseCarousel cases={leadCases} />
 

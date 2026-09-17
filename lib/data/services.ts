@@ -39,7 +39,7 @@ export const services: Service[] = [
     titel: "Apps, Documents & Custom AI Solutions",
     omschrijving: "For problems that don't fit a standard box.",
     priceLabel: "By arrangement",
-    priceNote: "Scoped per project after an intro call",
+    priceNote: "Scoped per project once I know what you need",
     terms: [
       "2 rounds of feedback included; work outside scope is quoted before it starts.",
       "50% upfront, balance on delivery.",

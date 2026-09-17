@@ -64,39 +64,34 @@ const copySide = ["left", "left", "right", "right"] as const;
 // one is pulled down towards the top edge.
 const stepImagePosition = ["50% 50%", "50% 50%", "50% 22%", "50% 50%"];
 
-// A two- or three-stop gradient leaves a visible kink where its rate
-// changes and a hard edge where it stops — over a scrim this wide that
-// shows as a band. These stops trace a smoothstep instead, so the
-// darkness runs out with no seam anywhere in it. Written as a string
-// and set inline rather than as an arbitrary Tailwind class: one set of
-// stops serves every direction, and as a class it would be a single
-// unreadable 400-character token.
-// Holds near-opaque across the half the copy occupies, then falls away.
-// An evenly eased curve reads smoothly but is already half gone by the
-// time it reaches the end of a line of text — it dropped the step 01
-// tags from 5.3:1 to 3.0:1 when it replaced the old hard three-stop
-// version. The plateau is what the copy needs; the long tail is what
-// makes it look like light rather than a panel.
-const SCRIM_CURVE: [number, number][] = [
-  [0, 1],
-  [0.3, 0.98],
-  [0.45, 0.93],
-  [0.55, 0.81],
-  [0.64, 0.63],
-  [0.72, 0.43],
-  [0.8, 0.25],
-  [0.88, 0.1],
-  [0.95, 0.02],
-  [1, 0],
-];
-
-function scrim(direction: string, colour = "--color-bg", strength = 1, scale = 1) {
-  const stops = SCRIM_CURVE.map(
-    ([pos, alpha]) =>
-      `color-mix(in srgb, var(${colour}) ${Math.round(alpha * strength * 100)}%, transparent) ${Math.round(pos * scale * 100)}%`,
+// Shade is placed where the words are and nowhere else. A linear scrim
+// across a half — which is what this used to be — darkens the empty side
+// of the composition along with the copy, and its edge is findable no
+// matter how it's eased: you can see the frame getting darker on the way
+// across. These are ellipses sized to the block of text they sit under,
+// held at level across it and then feathered out to nothing, so what the
+// eye reads is a photograph with a soft area of shadow in it.
+function pool(x: number, y: number, w: number, h: number, peak: number) {
+  const stops = [
+    [0, peak],
+    [0.42, peak],
+    [0.62, peak * 0.72],
+    [0.78, peak * 0.38],
+    [0.9, peak * 0.13],
+    [1, 0],
+  ] as const;
+  const parts = stops.map(
+    ([pos, a]) => `color-mix(in srgb, var(--color-bg) ${Math.round(a * 100)}%, transparent) ${Math.round(pos * 100)}%`,
   );
-  return `linear-gradient(${direction}, ${stops.join(", ")})`;
+  return `radial-gradient(${w}% ${h}% at ${x}% ${y}%, ${parts.join(", ")})`;
 }
+
+// Belt to the pools' braces: a shadow tight enough to be invisible on
+// the dark frames, and just enough to hold small type on the bright
+// ones. It is what lets the pools sit lighter than they otherwise would
+// — the brief's own suggestion, and the right tool for a short label on
+// a flat wall where any backdrop would read as a blob.
+const ON_PHOTO = { textShadow: "0 1px 2px color-mix(in srgb, var(--color-bg) 55%, transparent), 0 2px 18px color-mix(in srgb, var(--color-bg) 70%, transparent)" };
 
 // The one shared stage every step crossfades through — not four images
 // on the page, one image area in four states. All four stay mounted and
@@ -141,33 +136,30 @@ function ImageStage({ activeIndex }: { activeIndex: number }) {
         }}
       />
 
-      {/* From lg up nothing is flat — the scrim only covers what the
-          copy actually sits on. Both halves are drawn and crossfade
-          against each other on the same 700ms as the images, so the
-          dark side travels with the copy when a step moves it across
-          instead of snapping. Whichever half the copy has vacated
-          carries nothing at all, and the photograph is simply visible
-          there. The strip along the bottom is separate and always full
-          width, because the nav row always is. */}
+      {/* From lg up: shade under the label, under the body, and along
+          the nav row — three ellipses, nothing else. The half the copy
+          has vacated carries nothing at all, the top of the frame
+          carries nothing at all, and the picture is simply the picture
+          everywhere a word isn't. Both arrangements are drawn and
+          crossfade on the images' own 700ms, so the shade travels when a
+          step moves the copy across instead of snapping.
+
+          The nav pool is flatter and wider than the other two because
+          the nav row is: four short labels strung across the full width
+          rather than a block. It sits low enough that the top two
+          thirds of every frame is untouched. */}
       <div
-        style={{ backgroundImage: scrim("to right", "--color-bg", 1, 0.88) }}
+        style={{ backgroundImage: pool(24, 72, 66, 52, 0.86) }}
         className={`absolute inset-0 hidden transition-opacity duration-700 ease-editorial motion-reduce:transition-none lg:block ${copyOnRight ? "opacity-0" : "opacity-100"}`}
       />
       <div
-        style={{ backgroundImage: scrim("to left", "--color-bg", 1, 0.88) }}
+        style={{ backgroundImage: pool(76, 72, 66, 52, 0.86) }}
         className={`absolute inset-0 hidden transition-opacity duration-700 ease-editorial motion-reduce:transition-none lg:block ${copyOnRight ? "opacity-100" : "opacity-0"}`}
       />
       <div
-        style={{ backgroundImage: scrim("to top", "--color-bg", 0.85) }}
-        className="absolute inset-x-0 bottom-0 hidden h-1/2 lg:block"
+        style={{ backgroundImage: pool(50, 103, 120, 32, 0.92) }}
+        className="absolute inset-0 hidden lg:block"
       />
-
-      {/* Short fades at the two horizontal edges so the stage doesn't
-          cut a hard seam against the section above and below it. 6rem
-          each, rather than a wash reaching into the middle of the
-          frame. */}
-      <div style={{ backgroundImage: scrim("to bottom", "--color-bg-raised") }} className="absolute inset-x-0 top-0 h-24" />
-      <div style={{ backgroundImage: scrim("to top", "--color-bg-raised") }} className="absolute inset-x-0 bottom-0 h-24" />
     </div>
   );
 }
@@ -186,12 +178,19 @@ export default function HowItWorks() {
   const scrollActiveId = useActiveSection(stepIds);
   const mobileIndex = Math.max(0, stepIds.indexOf(scrollActiveId));
 
-  // Desktop state only: below lg the copy runs full width, there is no
-  // side, and the label stays where it is.
-  const labelOnRight = copySide[activeIndex] === "right";
 
   return (
     <>
+      {/* The label sits above the stage now, on the section's own
+          colour, rather than on the photograph. It was the one thing
+          keeping a patch of shade at the top of every frame — and the
+          top of the frame is exactly where a picture should be left
+          alone. Moving it out took the top pools and the two
+          crossfading spans with it. */}
+      <Container wide className="pt-section-sm pb-10 lg:pb-14">
+        <h2 className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">How it works</h2>
+      </Container>
+
       <div className="relative">
         {/* Below lg the stage is a 16:9 band pinned under the header, not
             a full-height backdrop: a landscape frame stretched over a
@@ -221,35 +220,6 @@ export default function HowItWorks() {
           // the copy would otherwise run out of room.
           className="relative pt-16 pb-28 lg:grid lg:h-[56.25vw] lg:min-h-[38rem] lg:grid-cols-4 lg:grid-rows-[auto_1fr_auto] lg:pt-24 lg:pb-0"
         >
-          {/* ink-muted rather than the ink-faint these small mono labels
-              use elsewhere: faint measures 5.6:1 on the flat background
-              and has nothing left to give once a photograph is behind
-              it — sampled against the stage it lands under 4.5:1. Same
-              reason the timing line below is muted rather than faint.
-
-              The label travels with the copy, left for 01 and 02 and
-              right for 03 and 04, so it stays on the scrimmed half
-              instead of being stranded over the bare picture. Two spans
-              crossfading in one grid cell rather than one span changing
-              text-align: alignment can't transition, and a label that
-              jumps while everything around it fades reads as a glitch.
-              The second is display:none below lg, where the copy runs
-              full width and has no side, and whichever one isn't
-              showing is out of the accessibility tree. */}
-          <h2 className="font-mono text-xs tracking-[0.15em] text-ink-muted uppercase lg:col-span-4 lg:row-start-1 lg:grid">
-            <span
-              aria-hidden={labelOnRight}
-              className={`lg:col-start-1 lg:row-start-1 lg:transition-opacity lg:duration-700 lg:ease-editorial motion-reduce:lg:transition-none ${labelOnRight ? "lg:opacity-0" : "lg:opacity-100"}`}
-            >
-              How it works
-            </span>
-            <span
-              aria-hidden={!labelOnRight}
-              className={`hidden lg:col-start-1 lg:row-start-1 lg:block lg:text-right lg:transition-opacity lg:duration-700 lg:ease-editorial motion-reduce:lg:transition-none ${labelOnRight ? "lg:opacity-100" : "lg:opacity-0"}`}
-            >
-              How it works
-            </span>
-          </h2>
 
           {processSteps.map((step, index) => {
             const id = stepIds[index];
@@ -328,6 +298,7 @@ export default function HowItWorks() {
                   onFocus={() => setActiveIndex(index)}
                   onClick={() => setActiveIndex(index)}
                   aria-pressed={hoverActive}
+                  style={ON_PHOTO}
                   className={`group relative mt-16 block w-full border-t border-border pt-5 text-left transition-opacity duration-700 ease-editorial motion-reduce:transition-none lg:row-start-3 lg:mt-0 lg:cursor-pointer lg:border-l lg:pr-6 lg:pb-8 lg:pl-6 lg:first:border-l-0 lg:first:pl-0 ${navColumn[index]} ${navState}`}
                 >
                   {/* Rides on top of the cell's own border, so the line
@@ -349,6 +320,7 @@ export default function HowItWorks() {
 
                 <div
                   aria-hidden={!hoverActive}
+                  style={ON_PHOTO}
                   className={`mt-6 max-w-xl transition-opacity duration-700 ease-editorial motion-reduce:transition-none lg:col-span-4 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:self-end lg:pb-16 ${bodyPlacement} ${bodyState} ${hoverActive ? "" : "lg:pointer-events-none"}`}
                 >
                   <p className="font-display text-2xl leading-snug text-ink sm:text-3xl lg:text-4xl">{step.lead}</p>

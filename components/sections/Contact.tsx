@@ -1,24 +1,15 @@
-"use client";
-
-import { useState } from "react";
 import Image from "next/image";
 import Container from "../ui/Container";
 import Eyebrow from "../ui/Eyebrow";
 import { site } from "../../lib/data/site";
 
 // Grouped for readability only — site.contact.phone stays the plain
-// digits the copy button and tel: link actually use.
+// digits the tel: link actually uses.
 const phoneDisplay = "06 14 02 67 69";
 const phoneHref = "+31614026769";
 
 export default function Contact() {
-  const [copied, setCopied] = useState<"email" | "phone" | null>(null);
 
-  async function handleCopy(value: string, which: "email" | "phone") {
-    await navigator.clipboard.writeText(value);
-    setCopied(which);
-    setTimeout(() => setCopied(null), 2000);
-  }
 
   return (
     <section id="contact" className="py-section sm:py-section-xl">
@@ -50,38 +41,24 @@ export default function Contact() {
 
       <Container className="max-w-2xl">
         <div className="mt-12 space-y-4">
-          <div className="flex flex-wrap items-baseline gap-x-5 gap-y-3">
+          <div>
             <a
               href={`mailto:${site.contact.email}`}
               className="text-2xl text-ink underline decoration-transparent underline-offset-4 transition-colors duration-200 hover:text-accent-strong hover:decoration-accent-strong sm:text-3xl"
             >
               {site.contact.email}
             </a>
-            <button
-              type="button"
-              onClick={() => handleCopy(site.contact.email, "email")}
-              className="font-mono text-xs tracking-[0.15em] text-ink-muted uppercase underline-offset-4 hover:text-ink hover:underline"
-            >
-              {copied === "email" ? "Copied" : "Copy"}
-            </button>
           </div>
 
           <p className="max-w-lg text-base text-ink-muted">{site.contact.whatIAsk}</p>
 
-          <div className="flex flex-wrap items-baseline gap-x-5 gap-y-3">
+          <div>
             <a
               href={`tel:${phoneHref}`}
               className="text-lg text-ink-muted underline decoration-transparent underline-offset-4 transition-colors duration-200 hover:text-accent-strong hover:decoration-accent-strong"
             >
               {phoneDisplay}
             </a>
-            <button
-              type="button"
-              onClick={() => handleCopy(site.contact.phone, "phone")}
-              className="font-mono text-xs tracking-[0.15em] text-ink-muted uppercase underline-offset-4 hover:text-ink hover:underline"
-            >
-              {copied === "phone" ? "Copied" : "Copy"}
-            </button>
           </div>
         </div>
 

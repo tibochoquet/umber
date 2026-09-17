@@ -215,7 +215,12 @@ export default function Hero() {
         onClick={handleFullscreenClick}
         aria-hidden={!isHeroVisible}
         tabIndex={isHeroVisible ? 0 : -1}
-        className={`group fixed right-6 bottom-6 z-10 flex items-center gap-2 rounded-full bg-bg/85 py-2 pr-4 pl-3 font-mono text-[11px] tracking-[0.1em] text-ink uppercase backdrop-blur-sm transition-all duration-300 hover:bg-bg/95 hover:text-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none sm:right-8 lg:right-12 ${isHeroVisible ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        // No pill, no blurred panel: it was the one element on the page
+        // that looked like a component someone dropped in. The words and
+        // the mark carry it instead, the way the rest of the site works,
+        // and the vignette behind this corner is already enough ground
+        // for eleven pixels of mono type.
+        className={`group fixed right-6 bottom-6 z-10 flex items-center gap-2.5 font-mono text-[11px] tracking-[0.12em] text-ink-muted uppercase transition-colors duration-300 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none sm:right-8 lg:right-12 ${isHeroVisible ? "opacity-100" : "pointer-events-none opacity-0"}`}
       >
         <ExpandIcon />
         Watch with sound

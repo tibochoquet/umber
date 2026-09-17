@@ -44,7 +44,7 @@
   --color-accent-on-light: #8a4a2c;
 
   /* ---- Typography ---- */
-  --font-display: var(--font-display), "Instrument Serif", Georgia, serif;
+  --font-display: var(--font-display), "Marcellus", Georgia, serif;
   --font-body: var(--font-body), "Inter", system-ui, sans-serif;
 
   /* ---- Space: editorial, generous breathing room ---- */

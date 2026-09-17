@@ -259,7 +259,7 @@ export default function Hero() {
             // vignette read as gone. At 56% wide the left and right
             // edges sit around 89% of the radius, so they pick up the
             // darker end of it while the middle stays clear.
-            "radial-gradient(56% 78% at 50% 46%, transparent 36%, color-mix(in srgb, var(--color-bg) 8%, transparent) 56%, color-mix(in srgb, var(--color-bg) 20%, transparent) 72%, color-mix(in srgb, var(--color-bg) 34%, transparent) 88%, color-mix(in srgb, var(--color-bg) 48%, transparent) 100%)",
+            "radial-gradient(64% 82% at 50% 46%, transparent 30%, color-mix(in srgb, var(--color-bg) 12%, transparent) 50%, color-mix(in srgb, var(--color-bg) 30%, transparent) 68%, color-mix(in srgb, var(--color-bg) 52%, transparent) 85%, color-mix(in srgb, var(--color-bg) 66%, transparent) 100%)",
             // And a lift off the floor into the section below.
             "linear-gradient(to top, color-mix(in srgb, var(--color-bg) 66%, transparent) 0%, color-mix(in srgb, var(--color-bg) 24%, transparent) 16%, transparent 34%)",
           ].join(", "),
@@ -272,13 +272,9 @@ export default function Hero() {
           heeft. Het geheel wordt als groep verticaal gecentreerd. */}
       <div className="relative flex min-h-[100vh] flex-col justify-center gap-8 px-6 py-24 sm:px-8 lg:px-12 lg:py-0">
         <div className="max-w-3xl">
-          <p className="flex items-baseline gap-3 font-display text-sm text-accent-strong italic">
-            <span aria-hidden="true" className="h-px w-6 translate-y-[-0.3em] bg-accent-soft" />
-            {site.hero.eyebrow}
-          </p>
           <h1 className="mt-8 text-[clamp(2.5rem,6.5vw,6.25rem)] leading-[1.02]">{titelGroot}</h1>
           {titelKlein && (
-            <p className="mt-6 max-w-md font-display text-xl text-ink-muted italic sm:text-2xl">{titelKlein}</p>
+            <p className="mt-6 max-w-md font-display text-xl text-ink-muted sm:text-2xl">{titelKlein}</p>
           )}
         </div>
 

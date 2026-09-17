@@ -235,8 +235,8 @@ export default function CaseCarousel({ cases }: { cases: Case[] }) {
             </div>
 
             <div className="mt-4">
-              <div className="flex flex-wrap items-center gap-3 font-mono text-xs tracking-[0.15em] uppercase">
-                <span className="text-ink-faint">{mediumLabel[caseStudy.medium]}</span>
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-ink-faint">
+                <span>{mediumLabel[caseStudy.medium]}</span>
                 {caseStudy.year !== "TODO" && <span className="text-ink-faint">{caseStudy.year}</span>}
                 {showRole && <span className="text-ink-faint">{caseStudy.role[0]}</span>}
               </div>

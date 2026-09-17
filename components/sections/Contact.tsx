@@ -34,7 +34,7 @@ export default function Contact() {
 
         <Container className="relative max-w-2xl">
           <Eyebrow>{site.contact.eyebrow}</Eyebrow>
-          <h2 className="mt-6 text-[clamp(2.5rem,7vw,6rem)] leading-[1.02]">{site.contact.titel}</h2>
+          <h2 className="mt-6 text-[clamp(2.25rem,5.5vw,5rem)] leading-[1.04]">{site.contact.titel}</h2>
           <p className="mt-4 text-base text-ink-muted">{site.contact.tekst}</p>
         </Container>
       </div>
@@ -62,7 +62,7 @@ export default function Contact() {
           </div>
         </div>
 
-        <p className="mt-16 text-sm text-ink-faint italic">Replies within 24 hours.</p>
+        <p className="mt-16 text-sm text-ink-faint">Replies within 24 hours.</p>
       </Container>
     </section>
   );

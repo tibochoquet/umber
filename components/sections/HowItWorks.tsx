@@ -190,11 +190,13 @@ export default function HowItWorks() {
       {/* Sits between the three service rows and the four steps, where
           it reads as the aside to the services rather than a footnote
           trailing off the end of the process. */}
-      <Container wide className="py-section-sm">
-        <p className="max-w-md text-sm text-ink-faint italic">
-          Need something that doesn&apos;t fit neatly into a process? Tell us what you&apos;re working on.
-        </p>
-      </Container>
+      <div className="bg-bg">
+        <Container wide className="py-section-sm">
+          <p className="max-w-md text-sm text-ink-muted">
+            Need something that doesn&apos;t fit neatly into a process? Tell us what you&apos;re working on.
+          </p>
+        </Container>
+      </div>
 
       <div className="relative">
         {/* Below lg the stage is a 16:9 band pinned under the header, not
@@ -347,7 +349,7 @@ export default function HowItWorks() {
                     ))}
                   </ul>
 
-                  <p className="mt-6 text-sm text-ink-muted italic">
+                  <p className="mt-6 text-sm text-ink-muted">
                     {step.tijdlijn}
                   </p>
                 </div>

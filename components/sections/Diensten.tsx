@@ -12,14 +12,14 @@ import { useActiveSection } from "../../lib/hooks/useActiveSection";
 // column — that gap was the actual bug, not the row layout around it.
 const headingClass = "text-3xl sm:text-4xl lg:text-5xl";
 const descriptionClass = "text-base leading-relaxed text-ink-muted";
-const priceLabelClass = "mt-3 font-mono text-xs text-ink-faint";
-const priceNoteClass = "mt-1 text-xs text-ink-faint";
+const priceLabelClass = "mt-4 font-display text-base text-ink-muted";
+const priceNoteClass = "mt-1 text-sm text-ink-faint";
 
 // Same class as priceLabelClass minus the top margin — sits directly under
 // the price at the same visual weight, not demoted to fine print like
 // priceNote/terms below it. Identical across all three tiers (including
 // "By arrangement"), so it's a shared constant rather than per-service data.
-const vatNoteClass = "font-mono text-xs text-ink-faint";
+const vatNoteClass = "text-sm text-ink-faint";
 
 type Tier = (typeof services)[number]["tier"];
 
@@ -118,7 +118,6 @@ function ImageStack({
 
 function ServiceRow({
   id,
-  number,
   rowIndex,
   service,
   hoveredTier,
@@ -126,7 +125,6 @@ function ServiceRow({
   mobileActiveTier,
 }: {
   id: string;
-  number: string;
   rowIndex: number;
   service: (typeof services)[number];
   hoveredTier: Tier | null;
@@ -195,8 +193,7 @@ function ServiceRow({
           row's height either way, so text just centers within whichever
           one is active at the current breakpoint. */}
       <div className="absolute inset-0 grid grid-cols-1 content-center items-center gap-x-8 gap-y-4 lg:grid-cols-12 lg:gap-y-0">
-        <div className="flex items-baseline gap-4 sm:gap-6 lg:col-span-5">
-          <span className="font-mono text-sm text-ink-faint">{number}</span>
+        <div className="lg:col-span-5">
           <h2 className={headingClass}>{service.titel}</h2>
         </div>
 
@@ -234,7 +231,6 @@ export default function Diensten() {
         <div onMouseLeave={() => setHoveredTier(null)}>
           <ServiceRow
             id={rowIds[0]}
-            number="1"
             rowIndex={0}
             service={primair}
             hoveredTier={hoveredTier}
@@ -243,7 +239,6 @@ export default function Diensten() {
           />
           <ServiceRow
             id={rowIds[1]}
-            number="2"
             rowIndex={1}
             service={secundair}
             hoveredTier={hoveredTier}
@@ -252,7 +247,6 @@ export default function Diensten() {
           />
           <ServiceRow
             id={rowIds[2]}
-            number="3"
             rowIndex={2}
             service={opAanvraag}
             hoveredTier={hoveredTier}

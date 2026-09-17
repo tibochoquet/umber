@@ -18,7 +18,7 @@ export default function Over() {
       <Container wide className="relative">
         <div className="grid grid-cols-1 gap-y-10 py-section lg:grid-cols-12 lg:py-section-lg">
           <div className="lg:col-span-7">
-            <h2 className="text-pretty text-ink-on-light text-[clamp(2rem,5vw,4.5rem)] leading-[1.05]">
+            <h2 className="text-pretty text-ink-on-light text-[clamp(2.25rem,5.5vw,5rem)] leading-[1.04]">
               {site.over.titel}
             </h2>
           </div>
@@ -36,7 +36,7 @@ export default function Over() {
             {/* The whole section speaks as "I" — this is where that "I"
                 finally gets a name, since nowhere else on the site states
                 it outside the email address. */}
-            <p className="mt-6 font-display text-base text-ink-on-light-muted italic">{site.persoonNaam}</p>
+            <p className="mt-6 font-display text-base text-ink-on-light-muted">{site.persoonNaam}</p>
           </div>
         </div>
       </Container>

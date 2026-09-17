@@ -31,7 +31,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <p className="mt-8 flex flex-wrap items-baseline gap-x-4 gap-y-1 font-mono text-[11px] text-ink-faint">
+      <p className="mt-8 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[11px] text-ink-faint">
         <span>
           &copy; {new Date().getFullYear()} {site.naam}
         </span>
@@ -50,7 +50,7 @@ export default function Footer() {
           attention-grabbing. The "·" separators are their own spans so a
           screen reader doesn't read "middle dot" three times between the
           four pieces of information. */}
-      <p className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 font-mono text-[11px] text-ink-faint">
+      <p className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[11px] text-ink-faint">
         <span>Umber Studio</span>
         <span aria-hidden="true">·</span>
         <span>Zwembadweg 29, 5491 TE Sint-Oedenrode</span>

@@ -20,7 +20,7 @@ export default function Error({ reset }: { error: Error & { digest?: string }; r
         <button
           type="button"
           onClick={() => reset()}
-          className="group inline-flex items-center gap-2 font-mono text-xs tracking-[0.15em] text-ink uppercase underline-offset-4 decoration-accent-strong transition-colors duration-200 hover:text-accent-strong hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="group inline-flex items-center gap-2 text-xs tracking-[0.15em] text-ink uppercase underline-offset-4 decoration-accent-strong transition-colors duration-200 hover:text-accent-strong hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
           Try again
           <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:translate-x-1">
@@ -29,7 +29,7 @@ export default function Error({ reset }: { error: Error & { digest?: string }; r
         </button>
         <a
           href={`mailto:${site.contact.email}`}
-          className="font-mono text-xs tracking-[0.15em] text-ink-muted uppercase underline-offset-4 hover:text-ink hover:underline"
+          className="text-xs tracking-[0.15em] text-ink-muted uppercase underline-offset-4 hover:text-ink hover:underline"
         >
           {site.contact.email}
         </a>

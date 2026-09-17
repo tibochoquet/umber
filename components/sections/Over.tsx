@@ -24,7 +24,7 @@ export default function Over() {
           </div>
 
           <div className="lg:col-span-4 lg:col-start-9 lg:self-end">
-            <p className="font-mono text-xs tracking-[0.15em] text-ink-on-light-muted uppercase">{site.over.eyebrow}</p>
+            <p className="text-xs tracking-[0.15em] text-ink-on-light-muted uppercase">{site.over.eyebrow}</p>
             <div className="mt-6 space-y-4 text-sm leading-relaxed text-ink-on-light-muted">
               {site.over.tekst.map((paragraaf) => (
                 <p key={paragraaf} className="text-pretty">

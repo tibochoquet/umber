@@ -51,14 +51,14 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
   return (
     <>
       <Container className="max-w-3xl pt-24">
-        <Link href="/#work" className="font-mono text-xs tracking-[0.1em] text-ink-muted uppercase hover:text-accent-strong">
+        <Link href="/#work" className="text-xs tracking-[0.1em] text-ink-muted uppercase hover:text-accent-strong">
           ← All work
         </Link>
 
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <Eyebrow>{mediumLabel[caseStudy.medium]}</Eyebrow>
           {caseStudy.year !== "TODO" && (
-            <span className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">{caseStudy.year}</span>
+            <span className="text-xs tracking-[0.15em] text-ink-faint uppercase">{caseStudy.year}</span>
           )}
         </div>
 
@@ -101,24 +101,24 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
         {/* Meta */}
         <dl className="mt-16 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
           <div>
-            <dt className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Role</dt>
+            <dt className="text-xs tracking-[0.15em] text-ink-faint uppercase">Role</dt>
             <dd className="mt-2 text-sm text-ink">{caseStudy.role.join(", ")}</dd>
           </div>
           {caseStudy.client && (
             <div>
-              <dt className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Client</dt>
+              <dt className="text-xs tracking-[0.15em] text-ink-faint uppercase">Client</dt>
               <dd className="mt-2 text-sm text-ink">{caseStudy.client}</dd>
             </div>
           )}
           {caseStudy.tools.length > 0 && (
             <div>
-              <dt className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Tools</dt>
+              <dt className="text-xs tracking-[0.15em] text-ink-faint uppercase">Tools</dt>
               <dd className="mt-2 text-sm text-ink">{caseStudy.tools.join(", ")}</dd>
             </div>
           )}
           {caseStudy.liveUrl && (
             <div>
-              <dt className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Site</dt>
+              <dt className="text-xs tracking-[0.15em] text-ink-faint uppercase">Site</dt>
               <dd className="mt-2 text-sm">
                 <a
                   href={caseStudy.liveUrl}
@@ -136,7 +136,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
         {/* Credits — team projects only. Solo work states the role above and stops there. */}
         {hasTeam && (
           <div className="mt-16">
-            <p className="font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">Credits</p>
+            <p className="text-xs tracking-[0.15em] text-ink-faint uppercase">Credits</p>
             <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
               {caseStudy.credits.map((credit) => (
                 <li key={`${credit.name}-${credit.role}`} className="flex items-baseline justify-between gap-4 text-sm">
@@ -151,15 +151,15 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
         {/* Body: Context, Approach, Outcome */}
         <div className="mt-20 space-y-10">
           <div>
-            <p className="font-mono text-xs tracking-[0.15em] text-accent-strong uppercase">Context</p>
+            <p className="text-xs tracking-[0.15em] text-accent-strong uppercase">Context</p>
             <p className="mt-3 text-base leading-relaxed text-ink-muted">{caseStudy.body.context}</p>
           </div>
           <div>
-            <p className="font-mono text-xs tracking-[0.15em] text-accent-strong uppercase">Approach</p>
+            <p className="text-xs tracking-[0.15em] text-accent-strong uppercase">Approach</p>
             <p className="mt-3 text-base leading-relaxed text-ink-muted">{caseStudy.body.approach}</p>
           </div>
           <div>
-            <p className="font-mono text-xs tracking-[0.15em] text-accent-strong uppercase">Outcome</p>
+            <p className="text-xs tracking-[0.15em] text-accent-strong uppercase">Outcome</p>
             <p className="mt-3 text-base leading-relaxed text-ink-muted">{caseStudy.body.outcome}</p>
           </div>
         </div>

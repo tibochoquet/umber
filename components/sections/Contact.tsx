@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Container from "../ui/Container";
-import Eyebrow from "../ui/Eyebrow";
 import { site } from "../../lib/data/site";
 
 // Grouped for readability only — site.contact.phone stays the plain
@@ -32,10 +31,9 @@ export default function Contact() {
         />
         <div className="absolute inset-0 bg-bg/80" />
 
-        <Container className="relative max-w-2xl">
-          <Eyebrow>{site.contact.eyebrow}</Eyebrow>
-          <h2 className="mt-6 text-[clamp(2.25rem,5.5vw,5rem)] leading-[1.04]">{site.contact.titel}</h2>
-          <p className="mt-4 text-base text-ink-muted">{site.contact.tekst}</p>
+        <Container className="relative max-w-2xl text-center">
+          <h2 className="text-[clamp(2.25rem,5.5vw,5rem)] leading-[1.04]">{site.contact.titel}</h2>
+          <p className="mx-auto mt-5 max-w-md text-base text-ink-muted">{site.contact.tekst}</p>
         </Container>
       </div>
 

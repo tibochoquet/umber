@@ -44,9 +44,8 @@
   --color-accent-on-light: #8a4a2c;
 
   /* ---- Typography ---- */
-  --font-display: var(--font-display), "Fraunces", serif;
-  --font-body: var(--font-body), "DM Sans", sans-serif;
-  --font-mono: var(--font-mono), "IBM Plex Mono", monospace;
+  --font-display: var(--font-display), "Instrument Serif", Georgia, serif;
+  --font-body: var(--font-body), "Inter", system-ui, sans-serif;
 
   /* ---- Space: editorial, generous breathing room ---- */
   --spacing-section-sm: 5rem;

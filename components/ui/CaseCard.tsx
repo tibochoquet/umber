@@ -59,7 +59,7 @@ export default function CaseCard({ caseStudy, index, size = "medium" }: Props) {
         className="group block border-t border-border py-12 first:border-t-0 first:pt-0 lg:py-16"
       >
         <div className="flex items-start gap-4 sm:gap-6">
-          <span aria-hidden="true" className="pt-1 font-mono text-xs text-ink-faint">
+          <span aria-hidden="true" className="pt-1 text-xs text-ink-faint">
             {number}
           </span>
 

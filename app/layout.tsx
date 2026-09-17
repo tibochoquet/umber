@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, DM_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Instrument_Serif, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
@@ -7,24 +7,25 @@ import NoiseOverlay from "../components/ui/NoiseOverlay";
 import { SITE_URL } from "../lib/site-url";
 import "./globals.css";
 
-// Variable font — full weight range (300-900) available via arbitrary
-// font-weight, not just the handful Cormorant Garamond offered. Warmer
-// and more substantial at display sizes, which is the point.
-const fraunces = Fraunces({
+// Instrument Serif for display and Inter for everything else — two
+// faces, not three. Fraunces has a lot of personality (the optical
+// sizing swells the serifs and the default axis carries a wobble) and
+// at headline scale it read as characterful rather than composed.
+// Instrument Serif is quieter and higher contrast: it holds a full-bleed
+// headline over a photograph without competing with it, which is what
+// this site asks of it. Inter carries the body and every label; the mono
+// is gone, since it was only ever doing "small label" and that is a
+// weight and a size, not a third typeface.
+const instrumentSerif = Instrument_Serif({
   variable: "--font-display",
   subsets: ["latin"],
+  weight: "400",
   style: ["normal", "italic"],
 });
 
-const dmSans = DM_Sans({
+const inter = Inter({
   variable: "--font-body",
   subsets: ["latin"],
-});
-
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -42,7 +43,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${dmSans.variable} ${plexMono.variable} h-full`}
+      className={`${instrumentSerif.variable} ${inter.variable} h-full`}
     >
       <body className="flex min-h-full flex-col bg-bg font-body text-ink antialiased">
         <NoiseOverlay />

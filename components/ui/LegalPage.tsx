@@ -34,7 +34,7 @@ export default function LegalPage({ title, languageNote, metaLine, lastUpdated, 
           already uses for its own h1, just a smaller range. */}
       <h1 className="mt-6 text-[clamp(1.875rem,8vw,3rem)]">{title}</h1>
       <p className="mt-4 text-sm text-ink-faint italic">{languageNote}</p>
-      <p className="mt-2 font-mono text-xs tracking-[0.15em] text-ink-faint uppercase">
+      <p className="mt-2 text-xs tracking-[0.15em] text-ink-faint uppercase">
         <time dateTime={lastUpdated}>{metaLine}</time>
       </p>
       <div className="mt-12 max-w-prose space-y-10 text-base leading-relaxed text-ink-muted">{children}</div>

@@ -220,7 +220,7 @@ export default function Hero() {
         // the mark carry it instead, the way the rest of the site works,
         // and the vignette behind this corner is already enough ground
         // for eleven pixels of mono type.
-        className={`group fixed right-6 bottom-6 z-10 flex items-center gap-2.5 font-mono text-[11px] tracking-[0.12em] text-ink-muted uppercase transition-colors duration-300 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none sm:right-8 lg:right-12 ${isHeroVisible ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        className={`group fixed right-6 bottom-6 z-10 flex items-center gap-2.5 text-[11px] tracking-[0.12em] text-ink-muted uppercase transition-colors duration-300 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none sm:right-8 lg:right-12 ${isHeroVisible ? "opacity-100" : "pointer-events-none opacity-0"}`}
       >
         <ExpandIcon />
         Watch with sound
@@ -259,7 +259,7 @@ export default function Hero() {
             // vignette read as gone. At 56% wide the left and right
             // edges sit around 89% of the radius, so they pick up the
             // darker end of it while the middle stays clear.
-            "radial-gradient(64% 82% at 50% 46%, transparent 30%, color-mix(in srgb, var(--color-bg) 12%, transparent) 50%, color-mix(in srgb, var(--color-bg) 30%, transparent) 68%, color-mix(in srgb, var(--color-bg) 52%, transparent) 85%, color-mix(in srgb, var(--color-bg) 66%, transparent) 100%)",
+            "radial-gradient(64% 84% at 64% 44%, transparent 20%, color-mix(in srgb, var(--color-bg) 22%, transparent) 42%, color-mix(in srgb, var(--color-bg) 46%, transparent) 60%, color-mix(in srgb, var(--color-bg) 70%, transparent) 80%, color-mix(in srgb, var(--color-bg) 88%, transparent) 100%)",
             // And a lift off the floor into the section below.
             "linear-gradient(to top, color-mix(in srgb, var(--color-bg) 66%, transparent) 0%, color-mix(in srgb, var(--color-bg) 24%, transparent) 16%, transparent 34%)",
           ].join(", "),

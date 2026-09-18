@@ -272,14 +272,14 @@ export default function Hero() {
           heeft. Het geheel wordt als groep verticaal gecentreerd. */}
       <div className="relative flex min-h-[100vh] flex-col justify-center gap-8 px-6 py-24 sm:px-8 lg:px-12 lg:py-0">
         <div className="max-w-3xl">
-          <h1 className="mt-8 text-[clamp(2.5rem,6.5vw,6.25rem)] leading-[1.02]">{titelGroot}</h1>
+          <h1 className="mt-8 text-display">{titelGroot}</h1>
           {titelKlein && (
-            <p className="mt-6 max-w-md font-display text-xl text-ink-muted sm:text-2xl">{titelKlein}</p>
+            <p className="mt-6 max-w-[34ch] font-display text-h3 text-ink-muted">{titelKlein}</p>
           )}
         </div>
 
-        <div className="max-w-md lg:ml-auto lg:text-right">
-          <p className="text-lg leading-snug text-ink-muted sm:text-xl">{site.hero.intro}</p>
+        <div className="max-w-[52ch] lg:ml-auto lg:text-right">
+          <p className="text-lead text-ink-muted">{site.hero.intro}</p>
           <Button href="#contact" className="mt-6">
             {site.hero.ctaPrimair}
           </Button>

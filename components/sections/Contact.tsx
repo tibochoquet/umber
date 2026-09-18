@@ -32,8 +32,8 @@ export default function Contact() {
         <div className="absolute inset-0 bg-bg/80" />
 
         <Container className="relative max-w-2xl text-center">
-          <h2 className="text-[clamp(2.25rem,5.5vw,5rem)] leading-[1.04]">{site.contact.titel}</h2>
-          <p className="mx-auto mt-5 max-w-md text-base text-ink-muted">{site.contact.tekst}</p>
+          <h2 className="text-h1">{site.contact.titel}</h2>
+          <p className="mx-auto mt-5 max-w-[56ch] text-lead text-ink-muted">{site.contact.tekst}</p>
         </Container>
       </div>
 
@@ -48,7 +48,7 @@ export default function Contact() {
             </a>
           </div>
 
-          <p className="max-w-lg text-base text-ink-muted">{site.contact.whatIAsk}</p>
+          <p className="max-w-[62ch] text-body text-ink-muted">{site.contact.whatIAsk}</p>
 
           <div>
             <a

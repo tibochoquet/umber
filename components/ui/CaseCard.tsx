@@ -79,10 +79,10 @@ export default function CaseCard({ caseStudy, index, size = "medium" }: Props) {
               {caseStudy.video && <PlayBadge />}
             </div>
 
-            <h3 className="mt-4 text-3xl text-ink underline decoration-transparent underline-offset-4 transition-colors duration-200 group-hover:text-accent-strong group-hover:decoration-accent-strong sm:text-4xl lg:text-5xl">
+            <h3 className="mt-4 text-h2 text-ink underline decoration-transparent underline-offset-4 transition-colors duration-200 group-hover:text-accent-strong group-hover:decoration-accent-strong sm:text-4xl lg:text-5xl">
               {caseStudy.title}
             </h3>
-            <p className="mt-2 max-w-xl text-base text-ink-muted sm:text-lg">{caseStudy.summary}</p>
+            <p className="mt-3 max-w-[58ch] text-body text-ink-muted">{caseStudy.summary}</p>
           </div>
         </div>
       </Link>

@@ -314,11 +314,11 @@ export default function HowItWorks() {
                     className={`absolute -top-px left-0 h-px w-full origin-left bg-accent transition-transform duration-700 ease-editorial motion-reduce:transition-none ${ruleState}`}
                   />
                   <span
-                    className={`block font-display text-4xl leading-none transition-colors duration-700 ease-editorial motion-reduce:transition-none sm:text-5xl ${numeralState}`}
+                    className={`block font-display text-h2 transition-colors duration-700 ease-editorial motion-reduce:transition-none sm:text-5xl ${numeralState}`}
                   >
                     {step.stap}
                   </span>
-                  <span className="mt-4 block font-display text-base text-ink">
+                  <span className="mt-4 block font-display text-lead text-ink">
                     {step.titel}
                   </span>
                 </button>
@@ -328,8 +328,8 @@ export default function HowItWorks() {
                   style={ON_PHOTO}
                   className={`mt-6 max-w-xl transition-opacity duration-700 ease-editorial motion-reduce:transition-none lg:col-span-4 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:self-end lg:pb-16 ${bodyPlacement} ${bodyState} ${hoverActive ? "" : "lg:pointer-events-none"}`}
                 >
-                  <p className="font-display text-2xl leading-snug text-ink sm:text-3xl lg:text-4xl">{step.lead}</p>
-                  <p className={`mt-4 max-w-md text-sm leading-relaxed text-ink-muted lg:text-base ${descPlacement}`}>
+                  <p className="font-display text-h2 text-ink">{step.lead}</p>
+                  <p className={`mt-4 max-w-[52ch] text-body text-ink-muted ${descPlacement}`}>
                     {step.omschrijving}
                   </p>
 
@@ -343,13 +343,13 @@ export default function HowItWorks() {
                     className={`mt-7 max-w-[16rem] border-t pt-4 transition-colors duration-700 ease-editorial motion-reduce:transition-none ${tagState} ${tagsPlacement}`}
                   >
                     {step.diensten.map((dienst) => (
-                      <li key={dienst} className="font-display text-sm leading-relaxed">
+                      <li key={dienst} className="font-display text-small">
                         {dienst}
                       </li>
                     ))}
                   </ul>
 
-                  <p className="mt-6 text-sm text-ink-muted">
+                  <p className="mt-6 text-small text-ink-muted">
                     {step.tijdlijn}
                   </p>
                 </div>

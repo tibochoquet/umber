@@ -18,14 +18,14 @@ export default function Over() {
       <Container wide className="relative">
         <div className="grid grid-cols-1 gap-y-10 py-section lg:grid-cols-12 lg:py-section-lg">
           <div className="lg:col-span-7">
-            <h2 className="text-pretty text-ink-on-light text-[clamp(2.25rem,5.5vw,5rem)] leading-[1.04]">
+            <h2 className="text-pretty text-ink-on-light text-h1">
               {site.over.titel}
             </h2>
           </div>
 
-          <div className="lg:col-span-4 lg:col-start-9 lg:self-end">
+          <div className="lg:col-span-5 lg:col-start-8 lg:self-end">
             <p className="text-xs tracking-[0.15em] text-ink-on-light-muted uppercase">{site.over.eyebrow}</p>
-            <div className="mt-6 space-y-4 text-sm leading-relaxed text-ink-on-light-muted">
+            <div className="mt-6 max-w-[62ch] space-y-4 text-body text-ink-on-light-muted">
               {site.over.tekst.map((paragraaf) => (
                 <p key={paragraaf} className="text-pretty">
                   {paragraaf}

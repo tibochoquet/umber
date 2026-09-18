@@ -8,7 +8,7 @@ export default function Proof() {
   return (
     <div className="flex min-h-[220px] items-center">
       <Container wide>
-        <p className="max-w-2xl font-display text-2xl leading-snug text-ink sm:text-3xl">{site.proof}</p>
+        <p className="max-w-[46ch] font-display text-h2 text-ink">{site.proof}</p>
       </Container>
     </div>
   );

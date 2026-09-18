@@ -10,16 +10,16 @@ import { useActiveSection } from "../../lib/hooks/useActiveSection";
 // One shared grammar with Work's lead cases: a small hanging mono number
 // sits directly against the title instead of stranded in its own grid
 // column — that gap was the actual bug, not the row layout around it.
-const headingClass = "text-3xl sm:text-4xl lg:text-5xl";
-const descriptionClass = "text-base leading-relaxed text-ink-muted";
-const priceLabelClass = "mt-4 font-display text-base text-ink-muted";
-const priceNoteClass = "mt-1 text-sm text-ink-faint";
+const headingClass = "text-h2";
+const descriptionClass = "max-w-[52ch] text-body text-ink-muted";
+const priceLabelClass = "mt-4 text-small font-medium text-ink";
+const priceNoteClass = "mt-1 max-w-[52ch] text-micro text-ink-faint";
 
 // Same class as priceLabelClass minus the top margin — sits directly under
 // the price at the same visual weight, not demoted to fine print like
 // priceNote/terms below it. Identical across all three tiers (including
 // "By arrangement"), so it's a shared constant rather than per-service data.
-const vatNoteClass = "text-sm text-ink-faint";
+const vatNoteClass = "text-micro text-ink-faint";
 
 type Tier = (typeof services)[number]["tier"];
 
@@ -197,7 +197,7 @@ function ServiceRow({
           <h2 className={headingClass}>{service.titel}</h2>
         </div>
 
-        <div className="lg:col-span-4 lg:col-start-9">
+        <div className="lg:col-span-5 lg:col-start-8">
           <p className={descriptionClass}>{service.omschrijving}</p>
           <p className={priceLabelClass}>{service.priceLabel}</p>
           <p className={vatNoteClass}>Excl. VAT</p>

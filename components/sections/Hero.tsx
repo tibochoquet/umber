@@ -279,7 +279,7 @@ export default function Hero() {
         </div>
 
         <div className="max-w-[52ch] lg:ml-auto lg:text-right">
-          <p className="text-lead text-ink-muted">{site.hero.intro}</p>
+          <p className="text-lead text-ink">{site.hero.intro}</p>
           <Button href="#contact" className="mt-6">
             {site.hero.ctaPrimair}
           </Button>

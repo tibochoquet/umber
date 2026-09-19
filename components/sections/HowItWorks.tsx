@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Container from "../ui/Container";
 import { processSteps } from "../../lib/data/process";
-import { useActiveSection } from "../../lib/hooks/useActiveSection";
+import { useScrollStep } from "../../lib/hooks/useScrollStep";
 
 // ═════════════════════════════════════════════════════════════════════
 //  STEP IMAGES — PUT YOUR FOUR FILES HERE
@@ -44,6 +44,8 @@ const stepImages: (string | null)[] = [
 ];
 
 const stepIds = processSteps.map((step) => `process-step-${step.stap}`);
+
+const SECTION_ID = "how-it-works-stage";
 
 // Grid placement for the desktop nav row, written out rather than
 // computed: Tailwind reads source text, so a `lg:col-start-${i}` built
@@ -171,18 +173,18 @@ function ImageStage({ activeIndex }: { activeIndex: number }) {
 }
 
 export default function HowItWorks() {
-  // Desktop: the last step the pointer (or keyboard focus) landed on
-  // stays active rather than snapping back on mouse-out — the stage
-  // holding where you left it is the whole point of it being one image
-  // area. Opens on 01 so the section is never inert.
-  const [activeIndex, setActiveIndex] = useState(0);
+  // Scrolling drives the steps on both breakpoints: the section counts
+  // 1 to 4 on its own as it passes, without anything being hovered or
+  // tapped. Pointing at a step overrides that and holds it, and keeps
+  // holding it — the stage staying where you left it is the point of it
+  // being one image area — until scrolling moves on to another step.
+  const scrollIndex = useScrollStep(stepIds, SECTION_ID);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const activeIndex = hoveredIndex ?? scrollIndex;
 
-  // Below lg there is no pointer, so the scroll position decides:
-  // whichever step is closest to the viewport's vertical centre, via
-  // the same IntersectionObserver hook the service rows use. Passive
-  // observation only, nothing bound to the scroll event itself.
-  const scrollActiveId = useActiveSection(stepIds);
-  const mobileIndex = Math.max(0, stepIds.indexOf(scrollActiveId));
+  // Below lg the copy is stacked and every step is on screen in turn, so
+  // there is nothing to override: scroll decides outright.
+  const mobileIndex = scrollIndex;
 
 
   return (
@@ -198,7 +200,7 @@ export default function HowItWorks() {
         </Container>
       </div>
 
-      <div className="relative">
+      <div id={SECTION_ID} className="relative" onMouseLeave={() => setHoveredIndex(null)}>
         {/* Below lg the stage is a 16:9 band pinned under the header, not
             a full-height backdrop: a landscape frame stretched over a
             portrait viewport shows a narrow vertical slice of it and
@@ -299,9 +301,9 @@ export default function HowItWorks() {
                     onFocus carries it for the keyboard. */}
                 <button
                   type="button"
-                  onMouseEnter={() => setActiveIndex(index)}
-                  onFocus={() => setActiveIndex(index)}
-                  onClick={() => setActiveIndex(index)}
+                  onMouseEnter={() => setHoveredIndex(index)}
+                  onFocus={() => setHoveredIndex(index)}
+                  onClick={() => setHoveredIndex(index)}
                   aria-pressed={hoverActive}
                   style={ON_PHOTO}
                   className={`group relative mt-16 block w-full border-t border-border pt-5 text-left transition-opacity duration-700 ease-editorial motion-reduce:transition-none lg:row-start-3 lg:mt-0 lg:cursor-pointer lg:border-l lg:pr-6 lg:pb-8 lg:pl-6 lg:first:border-l-0 lg:first:pl-0 ${navColumn[index]} ${navState}`}

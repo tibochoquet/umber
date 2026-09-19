@@ -14,7 +14,7 @@ export const services: Service[] = [
     titel: "AI Product Content",
     omschrijving:
       "Videos and images for webshops and brands: content made to sell, not just to look good.",
-    priceLabel: "From €600 per product set",
+    priceLabel: "From €150 per product set",
     priceNote:
       "10 images + one 10–15 second video, delivered in web and social formats. More products, formats or variations by arrangement.",
     terms: [
@@ -26,7 +26,7 @@ export const services: Service[] = [
     tier: "secondary",
     titel: "Websites & Landing Pages",
     omschrijving: "Fast, considered sites and landing pages that live up to the content they carry.",
-    priceLabel: "From €1,200 per landing page",
+    priceLabel: "From €1,000 per landing page",
     priceNote:
       "Single page, responsive, built and deployed, copy and imagery included. Multi-page sites by arrangement.",
     terms: [

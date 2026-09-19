@@ -46,6 +46,7 @@ const stepImages: (string | null)[] = [
 const stepIds = processSteps.map((step) => `process-step-${step.stap}`);
 
 const SECTION_ID = "how-it-works-stage";
+const RUNWAY_ID = "how-it-works-runway";
 
 // Grid placement for the desktop nav row, written out rather than
 // computed: Tailwind reads source text, so a `lg:col-start-${i}` built
@@ -178,7 +179,7 @@ export default function HowItWorks() {
   // tapped. Pointing at a step overrides that and holds it, and keeps
   // holding it — the stage staying where you left it is the point of it
   // being one image area — until scrolling moves on to another step.
-  const scrollIndex = useScrollStep(stepIds, SECTION_ID);
+  const scrollIndex = useScrollStep(stepIds, RUNWAY_ID);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const activeIndex = hoveredIndex ?? scrollIndex;
 
@@ -200,7 +201,21 @@ export default function HowItWorks() {
         </Container>
       </div>
 
-      <div id={SECTION_ID} className="relative" onMouseLeave={() => setHoveredIndex(null)}>
+      {/* A runway the section is pinned inside, from lg up. Without it
+          the four steps had to be spent over the section's own height,
+          which meant it was already sliding away by the time it reached
+          step 3 — and step 1 was gone before the section had even
+          finished arriving. Now the section comes to a stop, counts 1 to
+          4 while it is the only thing on screen, and the page carries on
+          afterwards. One viewport for the arrival plus one per step.
+          Below lg there is no runway: the steps are stacked and read as
+          a list, which already works. */}
+      <div id={RUNWAY_ID} className="lg:relative lg:h-[500vh]">
+        <div
+          id={SECTION_ID}
+          className="relative lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-center lg:overflow-hidden"
+          onMouseLeave={() => setHoveredIndex(null)}
+        >
         {/* Below lg the stage is a 16:9 band pinned under the header, not
             a full-height backdrop: a landscape frame stretched over a
             portrait viewport shows a narrow vertical slice of it and
@@ -359,8 +374,8 @@ export default function HowItWorks() {
             );
           })}
         </Container>
+        </div>
       </div>
-
     </>
   );
 }

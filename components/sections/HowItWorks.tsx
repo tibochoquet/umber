@@ -213,7 +213,7 @@ export default function HowItWorks() {
       <div id={RUNWAY_ID} className="lg:relative lg:h-[500vh]">
         <div
           id={SECTION_ID}
-          className="relative lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-center lg:overflow-hidden"
+          className="relative lg:sticky lg:top-[72px] lg:flex lg:h-[calc(100vh-72px)] lg:flex-col lg:justify-center lg:overflow-hidden"
           onMouseLeave={() => setHoveredIndex(null)}
         >
         {/* Below lg the stage is a 16:9 band pinned under the header, not

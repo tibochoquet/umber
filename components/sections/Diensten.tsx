@@ -68,18 +68,13 @@ function ImageStack({
   rowIndex,
   ownTier,
   activeTier,
-  variant,
+  imageWidth,
   scrim,
 }: {
   rowIndex: number;
   ownTier: Tier;
   activeTier: Tier | null;
-  /** "wide" is the 16:3 strip the desktop rows are cut for; "square" is
-   *  the square crop the mobile band needs. Feeding the strip to a square
-   *  box meant blowing 238px of source height up to fill 390 CSS px at
-   *  three times the device ratio — a five-fold upscale, which is what
-   *  made the mark look soft on a phone. */
-  variant: "wide" | "square";
+  imageWidth: 1920 | 1280;
   scrim: "horizontal" | "vertical";
 }) {
   const position = rowPosition[rowIndex];
@@ -92,7 +87,7 @@ function ImageStack({
         return (
           <Image
             key={tier}
-            src={`/art/${img.name}-${position}-${variant === "square" ? "sq" : "1920"}.webp`}
+            src={`/art/${img.name}-${position}-${imageWidth}.webp`}
             alt={tier === ownTier ? img.alt : ""}
             fill
             sizes="100vw"
@@ -159,7 +154,7 @@ function ServiceRow({
       <div
         className={`pointer-events-none relative left-1/2 hidden w-screen -translate-x-1/2 transition-opacity duration-[600ms] ease-editorial motion-reduce:transition-none lg:block lg:aspect-[16/3] lg:min-h-[248px] ${hoveredTier ? "opacity-100" : "opacity-0"}`}
       >
-        <ImageStack rowIndex={rowIndex} ownTier={service.tier} activeTier={hoveredTier} variant="wide" scrim="horizontal" />
+        <ImageStack rowIndex={rowIndex} ownTier={service.tier} activeTier={hoveredTier} imageWidth={1920} scrim="horizontal" />
       </div>
 
       {/* Below lg there's no hover to trigger this with, so whichever
@@ -181,7 +176,7 @@ function ServiceRow({
         aria-hidden="true"
         className="pointer-events-none relative left-1/2 aspect-square min-h-[340px] w-screen -translate-x-1/2 lg:hidden"
       >
-        <ImageStack rowIndex={rowIndex} ownTier={service.tier} activeTier={mobileActiveTier} variant="square" scrim="vertical" />
+        <ImageStack rowIndex={rowIndex} ownTier={service.tier} activeTier={mobileActiveTier} imageWidth={1280} scrim="vertical" />
       </div>
 
       {/* Divider between rows, drawn as its own layer (not a CSS border)

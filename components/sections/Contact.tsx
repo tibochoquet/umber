@@ -2,11 +2,6 @@ import Image from "next/image";
 import Container from "../ui/Container";
 import { site } from "../../lib/data/site";
 
-// Grouped for readability only — site.contact.phone stays the plain
-// digits the tel: link actually uses.
-const phoneDisplay = "06 14 02 67 69";
-const phoneHref = "+31614026769";
-
 export default function Contact() {
 
 
@@ -49,15 +44,6 @@ export default function Contact() {
           </div>
 
           <p className="max-w-[62ch] text-body text-ink-muted">{site.contact.whatIAsk}</p>
-
-          <div>
-            <a
-              href={`tel:${phoneHref}`}
-              className="text-lg text-ink-muted underline decoration-transparent underline-offset-4 transition-colors duration-200 hover:text-accent-strong hover:decoration-accent-strong"
-            >
-              {phoneDisplay}
-            </a>
-          </div>
         </div>
 
         <p className="mt-16 text-sm text-ink-faint">Replies within 24 hours.</p>

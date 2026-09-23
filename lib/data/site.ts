@@ -46,7 +46,6 @@ export const site = {
     titel: "Let's start a project.",
     tekst: "Tell me briefly what you need help with. I'll reply personally.",
     email: "tibo@umberstudio.nl",
-    phone: "0614026769",
     responseTime: "Within 24 hours",
     whatIAsk:
       "Send whatever you have: what the product or project is, a link to your shop or brand, when you need it, and a rough budget. Product photos help but aren't required to start. You'll hear back within one working day.",

@@ -4,6 +4,7 @@ import Hero from "../components/sections/Hero";
 import Proof from "../components/sections/Proof";
 import Diensten from "../components/sections/Diensten";
 import Work from "../components/sections/Work";
+import Studies from "../components/sections/Studies";
 import Over from "../components/sections/Over";
 import Contact from "../components/sections/Contact";
 import { site } from "../lib/data/site";
@@ -36,6 +37,7 @@ export default function Home() {
       <Proof />
       <Diensten />
       <Work />
+      <Studies />
       <Over />
       <Contact />
     </>

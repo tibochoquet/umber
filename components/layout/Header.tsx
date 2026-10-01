@@ -8,13 +8,17 @@ import { useActiveSection } from "../../lib/hooks/useActiveSection";
 
 // Work first — it's the thing that does the selling, not Services.
 const navItems = [
-  { label: "Work", href: "#work" },
-  { label: "Services", href: "#services" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Work", href: "/#work" },
+  { label: "Studies", href: "/#studies" },
+  { label: "Services", href: "/#services" },
+  { label: "About", href: "/#about" },
+  { label: "Contact", href: "/#contact" },
 ];
 
-const navSectionIds = navItems.map((item) => item.href.slice(1));
+// Root-relative rather than bare "#work": the nav is in the layout, so
+// on /studies and /work/... a bare fragment pointed at a section that
+// isn't on the page and did nothing at all.
+const navSectionIds = navItems.map((item) => item.href.replace("/#", ""));
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -31,7 +35,7 @@ export default function Header() {
 
         <nav className="hidden items-center gap-8 text-xs tracking-[0.1em] text-ink uppercase lg:flex">
           {navItems.map((item) => {
-            const isActive = active === item.href.slice(1);
+            const isActive = active === item.href.replace("/#", "");
             return (
               <a
                 key={item.href}

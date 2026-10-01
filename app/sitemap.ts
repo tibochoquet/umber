@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getPublishedCases } from "../lib/data/case-studies";
+import { studies } from "../lib/data/studies";
 import { SITE_URL } from "../lib/site-url";
 
 // Draft cases are excluded by getPublishedCases() itself, the same filter
@@ -12,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: SITE_URL, lastModified, changeFrequency: "monthly", priority: 1 },
+    { url: `${SITE_URL}/studies`, lastModified, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/privacy`, lastModified, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/voorwaarden`, lastModified, changeFrequency: "yearly", priority: 0.3 },
   ];
@@ -23,5 +25,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...caseRoutes];
+  const studyRoutes: MetadataRoute.Sitemap = studies.map((study) => ({
+    url: `${SITE_URL}/studies/${study.slug}`,
+    lastModified,
+    changeFrequency: "yearly",
+    priority: 0.5,
+  }));
+
+  return [...staticRoutes, ...caseRoutes, ...studyRoutes];
 }

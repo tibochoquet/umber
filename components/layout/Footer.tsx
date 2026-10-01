@@ -11,13 +11,18 @@ export default function Footer() {
 
       <div className="mt-16 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-4">
         <div className="flex flex-wrap gap-x-8 gap-y-2 text-xs tracking-[0.1em] text-ink uppercase">
-          <a href="#services" className="hover:text-ink">
+          {/* Root-relative: the footer is in the layout, so a bare
+              fragment did nothing at all on /studies and /work/... */}
+          <a href="/#services" className="hover:text-ink">
             Services
           </a>
-          <a href="#work" className="hover:text-ink">
+          <a href="/#work" className="hover:text-ink">
             Work
           </a>
-          <a href="#contact" className="hover:text-ink">
+          <Link href="/studies" className="hover:text-ink">
+            Studies
+          </Link>
+          <a href="/#contact" className="hover:text-ink">
             Contact
           </a>
         </div>

@@ -106,3 +106,77 @@ export interface Case {
   status: CaseStatus;
   body: CaseBody;
 }
+
+// ---------------------------------------------------------------------
+// Umber Studies — the 24 fictional brands in /studies. These are not
+// client cases and must never be presented as such: every one carries
+// StudiesSection.studyLabel and studyNote on the page. The model is
+// generated into lib/data/studies.ts by scripts/build-studies.mjs, which
+// is also what writes the width/height off the actual files.
+// ---------------------------------------------------------------------
+
+export interface StudyImage {
+  id: string;
+  src: string;
+  width: number;
+  height: number;
+  /** What the frame shows. Null for a hero that has no caption of its own. */
+  caption: string | null;
+}
+
+export interface StudyClip extends StudyImage {
+  /** A still pulled from one second in, so the clip can sit at its real
+   *  size and show its own frame before any video bytes are fetched. */
+  poster: string;
+}
+
+export interface StudyBrand {
+  positioning: string;
+  tone: string[];
+  visualLanguage: string;
+  /** Five hex values, shown as the study's swatch row. */
+  palette: string[];
+}
+
+/** Three studies carry an interaction that is the point of the study
+ *  rather than decoration: an empty room against a staged one, one
+ *  kitchen in three finishes, one garden across four seasons. Each one
+ *  refers to images by their id in the same study's gallery. */
+export type StudySpecial =
+  | { type: "beforeAfter"; label: string; pairs: { room: string; before: string; after: string }[] }
+  | { type: "styleSwitch"; options: { label: string; images: string[] }[] }
+  | { type: "seasons"; options: { label: string; image: string }[]; reelSequence: string[] };
+
+export interface Study {
+  slug: string;
+  order: number;
+  name: string;
+  sector: string;
+  subsector: string;
+  featured: boolean;
+  oneLiner: string;
+  brief: string;
+  brand: StudyBrand;
+  approach: string;
+  deliverables: string[];
+  hero: StudyImage;
+  heroVideo: StudyClip | null;
+  gallery: StudyImage[];
+  videos: StudyClip[];
+  special: StudySpecial | null;
+}
+
+export interface StudiesSection {
+  title: string;
+  homeHeading: string;
+  intro: string;
+  /** The label every study carries, so a visitor is never left guessing
+   *  whether these were paid jobs. */
+  studyLabel: string;
+  studyNote: string;
+  role: string;
+  tools: string;
+  year: number;
+  cta: { heading: string; body: string; button: string; href: string };
+  sectors: string[];
+}

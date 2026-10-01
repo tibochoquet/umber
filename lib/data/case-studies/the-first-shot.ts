@@ -58,10 +58,12 @@ export const theFirstShot: Case = {
   ],
   liveUrl: null,
   credits: [],
-  // Carousel line-up is now Daily Pet Goods / Between Real and Made /
-  // Magic Halloween Props specifically — see lib/data/case-studies/index.ts.
   tier: "supporting",
-  status: "complete",
+  // Taken off the site on request. Draft rather than deleted: the
+  // content, the gallery and the trailer are all intact, so putting it
+  // back is one word. status: "draft" keeps it out of Selected Work, out
+  // of the sitemap, and 404s /work/the-first-shot.
+  status: "draft",
   body: {
     context:
       "The first film project built entirely with AI-generated moving image. A one-minute cinematic piece about how fear and learned instincts for conflict create violence even without a real enemy. On an unfamiliar planet, humans fire first while the native creatures only react in self-defense. The piece asks whether conflict is something we find, or something we bring with us.",

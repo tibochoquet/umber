@@ -17,17 +17,23 @@ import { saveurSavoir } from "./saveur-savoir";
 //     explicitly moving away from. Not integrated without sign-off.
 //   - showreel: explicitly excluded by the content brief itself.
 // Carousel line-up (tier: "lead") is Daily Pet Goods, Between Real and
-// Made, Magic Halloween Props — getLeadCases() preserves this array's
-// order, so their position here is also their position in the carousel.
+// Made, Magic Halloween Props, Saveur & Savoir — getLeadCases() preserves
+// this array's order, so their position here is also their position in
+// the carousel.
+//
+// The First Shot and Music Prototype are status: "draft" on request, so
+// no supporting case is published any more and Selected Work is the
+// carousel alone. Work.tsx already guards on that, so the row under it
+// simply doesn't render.
 export const caseStudies: Case[] = [
   dailyPetGoods,
   betweenRealAndMade,
   magicHalloweenProps,
+  saveurSavoir,
   theFirstShot,
   musicPrototype,
   clothingBrandCommercial,
   musicVideoChihiro,
-  saveurSavoir,
 ];
 
 // A case with status: "draft" must never render, and a literal "TODO"

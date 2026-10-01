@@ -119,7 +119,10 @@ export const saveurSavoir: Case = {
   ],
   liveUrl: "https://saveursavoir.nl",
   credits: [],
-  tier: "supporting",
+  // Promoted into the carousel. With The First Shot and Music Prototype
+  // taken down this is the fourth case Selected Work leads on, rather
+  // than a smaller tile in the row under the main line-up.
+  tier: "lead",
   status: "complete",
   body: {
     context:

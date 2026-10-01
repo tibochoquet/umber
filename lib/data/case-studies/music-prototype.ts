@@ -29,10 +29,12 @@ export const musicPrototype: Case = {
   gallery: [],
   liveUrl: "https://betweenrealandmade.nl",
   credits: [],
-  // Carousel line-up is now Daily Pet Goods / Between Real and Made /
-  // Magic Halloween Props specifically — see lib/data/case-studies/index.ts.
   tier: "supporting",
-  status: "complete",
+  // Taken off the site on request. Draft rather than deleted: the
+  // content and the video are intact, so putting it back is one word.
+  // status: "draft" keeps it out of Selected Work, out of the sitemap,
+  // and 404s /work/music-prototype.
+  status: "draft",
   body: {
     context:
       "Part of a CMD graduation project researching how artificial intelligence might reshape the future of music and the role of the musician. This is the first audiovisual prototype from that research: a short scene of a musician practicing late at night, where the music keeps playing even after he stops.",

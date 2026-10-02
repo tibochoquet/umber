@@ -257,13 +257,16 @@ export default function StudySpecial({ study, images, clips }: Props) {
         </div>
       </div>
 
-      {/* The four transitions in order, which is the reel: the same
-          garden handed from one season to the next. */}
-      <div className="mt-16 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
-        {special.reelSequence.map((id) => (
-          <StudyClipPlayer key={id} clip={clips[id]} sizes="(min-width: 1024px) 23vw, 46vw" />
-        ))}
-      </div>
+      {/* Only when the transitions are still separate clips. Tuinwerk's
+          four are joined into the looping hero at the top of the page,
+          so repeating them here would be the same footage twice. */}
+      {special.reelSequence && special.reelSequence.length > 0 && (
+        <div className="mt-16 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
+          {special.reelSequence.map((id) => (
+            <StudyClipPlayer key={id} clip={clips[id]} sizes="(min-width: 1024px) 23vw, 46vw" />
+          ))}
+        </div>
+      )}
     </section>
   );
 }

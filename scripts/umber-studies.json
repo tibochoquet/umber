@@ -460,7 +460,7 @@
         {
           "id": "look-04-detail-handen",
           "caption": "The weave, up close",
-          "source": "06 Vlas & Veld (diep)/stills/06-vlas-en-veld_still_06_look-04-detail-handen.png"
+          "source": "06 Vlas & Veld (diep)/stills/06-vlas-en-veld_still_06_look-04-detail-handen-v2.png"
         },
         {
           "id": "look-05-rugzijde",
@@ -691,7 +691,7 @@
         {
           "id": "portret-vrouw-1",
           "caption": "The pool in the lenses",
-          "source": "09 Zonwaarts/stills/09-zonwaarts_still_02_portret-vrouw-1.png"
+          "source": "09 Zonwaarts/stills/09-zonwaarts_still_02_portret-vrouw-1-v2.png"
         },
         {
           "id": "strandlaken",
@@ -1094,8 +1094,14 @@
         "source": "13 Tuinwerk/stills/13-tuinwerk_still_01_zomer-hero.png"
       },
       "heroVideo": {
-        "id": "loop-2",
-        "source": "13 Tuinwerk/clips/13-tuinwerk_clip_02_loop-2.mp4"
+        "id": "seizoenen-loop",
+        "caption": "One year on a loop: winter, spring, summer, autumn",
+        "concat": [
+          "13 Tuinwerk/clips/13-tuinwerk_clip_05_winter-naar-lente.mp4",
+          "13 Tuinwerk/clips/13-tuinwerk_clip_06_lente-naar-zomer.mp4",
+          "13 Tuinwerk/clips/13-tuinwerk_clip_03_zomer-naar-herfst.mp4",
+          "13 Tuinwerk/clips/13-tuinwerk_clip_04_herfst-naar-winter.mp4"
+        ]
       },
       "gallery": [
         {
@@ -1119,28 +1125,7 @@
           "source": "13 Tuinwerk/stills/13-tuinwerk_still_04_lente.png"
         }
       ],
-      "videos": [
-        {
-          "id": "zomer-naar-herfst",
-          "caption": "Summer to autumn",
-          "source": "13 Tuinwerk/clips/13-tuinwerk_clip_03_zomer-naar-herfst.mp4"
-        },
-        {
-          "id": "herfst-naar-winter",
-          "caption": "Autumn to winter",
-          "source": "13 Tuinwerk/clips/13-tuinwerk_clip_04_herfst-naar-winter.mp4"
-        },
-        {
-          "id": "winter-naar-lente",
-          "caption": "Winter to spring",
-          "source": "13 Tuinwerk/clips/13-tuinwerk_clip_05_winter-naar-lente.mp4"
-        },
-        {
-          "id": "lente-naar-zomer",
-          "caption": "Spring to summer",
-          "source": "13 Tuinwerk/clips/13-tuinwerk_clip_06_lente-naar-zomer.mp4"
-        }
-      ],
+      "videos": [],
       "special": {
         "type": "seasons",
         "options": [
@@ -1160,12 +1145,6 @@
             "label": "Spring",
             "image": "lente"
           }
-        ],
-        "reelSequence": [
-          "zomer-naar-herfst",
-          "herfst-naar-winter",
-          "winter-naar-lente",
-          "lente-naar-zomer"
         ]
       }
     },
@@ -1373,7 +1352,7 @@
       },
       "heroVideo": {
         "id": "stretch-1",
-        "source": "16 Studio Rust/clips/16-studio-rust_clip_01_stretch-1.mp4"
+        "source": "16 Studio Rust/clips/16-studio-rust_clip_01_stretch-1-v2.mp4"
       },
       "gallery": [
         {

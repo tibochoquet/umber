@@ -81,7 +81,16 @@ async function still(slug, id, source) {
   return { src: rel, width: info.width, height: info.height };
 }
 
-async function clip(slug, id, source) {
+/**
+ * One clip from one source, or — when `sources` holds more than one — a
+ * single clip of them played back to back. Tuinwerk's year is four
+ * five-second transitions that each end where the next begins; joined in
+ * the right order and looped they are one continuous year, which four
+ * separate players could never be.
+ */
+async function clip(slug, id, sources) {
+  const inputs = Array.isArray(sources) ? sources : [sources];
+  const joined = inputs.length > 1;
   const rel = `/studies/${slug}/${id}.mp4`;
   const dest = path.join(OUT, slug, `${id}.mp4`);
   // A poster lets the clip sit on the page at the right size and show
@@ -97,26 +106,40 @@ async function clip(slug, id, source) {
   }
 
   fs.mkdirSync(path.dirname(dest), { recursive: true });
-  const input = resolveSource(source);
+  const resolved = inputs.map(resolveSource);
 
-  // -vf scale=-2 keeps the width even, which H.264 requires. +faststart
-  // moves the index to the front so playback can begin before the whole
-  // file has arrived.
+  // scale=-2 keeps the width even, which H.264 requires. +faststart moves
+  // the index to the front so playback can begin before the whole file
+  // has arrived. The concat filter (rather than the demuxer) because it
+  // re-encodes anyway and tolerates any drift between the parts.
+  const filter = joined
+    ? `${resolved.map((_, i) => `[${i}:v][${i}:a]`).join("")}concat=n=${resolved.length}:v=1:a=1[cv][ca];[cv]scale=-2:${CLIP_HEIGHT}[v]`
+    : `[0:v]scale=-2:${CLIP_HEIGHT}[v]`;
+
   await run(ffmpegPath, [
     "-y", "-loglevel", "error",
-    "-i", input,
-    "-vf", `scale=-2:${CLIP_HEIGHT}`,
+    ...resolved.flatMap((input) => ["-i", input]),
+    "-filter_complex", filter,
+    "-map", "[v]", "-map", joined ? "[ca]" : "0:a",
     "-c:v", "libx264", "-profile:v", "main", "-pix_fmt", "yuv420p",
     "-crf", String(CLIP_CRF), "-preset", "slow",
     "-c:a", "aac", "-b:a", "96k",
     "-movflags", "+faststart",
     dest,
-  ]);
+  ], { maxBuffer: 1 << 24 });
 
   // Second 1 rather than 0: these clips are mostly slow push-ins that
-  // start on the least interesting frame of the shot.
+  // start on the least interesting frame of the shot. A joined clip is
+  // the exception — it is a loop, so its poster has to be the frame the
+  // loop actually starts and ends on, or the still and the video show
+  // different seasons.
   const frame = path.join(OUT, slug, `${id}-poster.png`);
-  await run(ffmpegPath, ["-y", "-loglevel", "error", "-ss", "1", "-i", input, "-frames:v", "1", frame]);
+  await run(ffmpegPath, [
+    "-y", "-loglevel", "error",
+    "-ss", joined ? "0" : "1",
+    "-i", joined ? dest : resolved[0],
+    "-frames:v", "1", frame,
+  ]);
   const info = await sharp(frame)
     .resize({ width: STILL_WIDTH, withoutEnlargement: true })
     .webp({ quality: STILL_QUALITY })
@@ -152,10 +175,14 @@ for (const study of spec.studies) {
     }
   }
   if (study.heroVideo && !clips.has(study.heroVideo.id)) {
+    // `concat` instead of `source` when the hero is several clips played
+    // back to back. A caption here overrides the hero still's, because a
+    // hero that moves is captioned by what it shows, not by the frame
+    // standing in for it.
     clips.set(study.heroVideo.id, {
-      ...(await clip(slug, study.heroVideo.id, study.heroVideo.source)),
+      ...(await clip(slug, study.heroVideo.id, study.heroVideo.concat ?? study.heroVideo.source)),
       id: study.heroVideo.id,
-      caption: null,
+      caption: study.heroVideo.caption ?? null,
     });
   }
 

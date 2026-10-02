@@ -52,7 +52,7 @@ function claimedByInteraction(study: Study): { images: Set<string>; clips: Set<s
     special.options.forEach((option) => option.images.forEach((id) => images.add(id)));
   } else if (special?.type === "seasons") {
     special.options.forEach((option) => images.add(option.image));
-    special.reelSequence.forEach((id) => clips.add(id));
+    special.reelSequence?.forEach((id) => clips.add(id));
   }
 
   return { images, clips };
@@ -86,6 +86,11 @@ export default async function StudyPage({ params }: { params: Promise<{ slug: st
     study.videos.map((clip) => [clip.id, clip]),
   );
 
+  // A hero that moves is captioned by what the film shows, not by the
+  // still standing in for it: Tuinwerk's hero still is "Summer" while the
+  // loop it carries runs through the whole year.
+  const heroCaption = study.heroVideo?.caption ?? study.hero.caption;
+
   const position = studies.findIndex((s) => s.slug === study.slug);
   const previous = studies[position - 1] ?? null;
   const next = studies[position + 1] ?? null;
@@ -113,10 +118,8 @@ export default async function StudyPage({ params }: { params: Promise<{ slug: st
           case below the fold for no gain. */}
       <div className="mt-14 grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start">
         <figure>
-          <StudyHero still={study.hero} clip={study.heroVideo} alt={study.hero.caption ?? study.oneLiner} />
-          {study.hero.caption && (
-            <figcaption className="mt-3 text-small text-ink-faint">{study.hero.caption}</figcaption>
-          )}
+          <StudyHero still={study.hero} clip={study.heroVideo} alt={heroCaption ?? study.oneLiner} />
+          {heroCaption && <figcaption className="mt-3 text-small text-ink-faint">{heroCaption}</figcaption>}
         </figure>
 
         <div className="lg:pt-2">

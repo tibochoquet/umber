@@ -19,8 +19,12 @@ export default function StudyHero({ still, clip, alt }: Props) {
 
   return (
     <div className="relative aspect-[9/16] w-full overflow-hidden bg-bg-raised sm:aspect-[4/5] lg:aspect-[9/16]">
+      {/* The clip's own poster when there is a clip: it is the frame the
+          video actually opens on, so there is nothing to jump when it
+          fades in. Tuinwerk is where that stopped being theoretical — its
+          hero still is the summer garden but its loop starts in winter. */}
       <Image
-        src={still.src}
+        src={clip?.poster ?? still.src}
         alt={alt}
         fill
         quality={90}

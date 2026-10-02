@@ -145,7 +145,10 @@ export interface StudyBrand {
 export type StudySpecial =
   | { type: "beforeAfter"; label: string; pairs: { room: string; before: string; after: string }[] }
   | { type: "styleSwitch"; options: { label: string; images: string[] }[] }
-  | { type: "seasons"; options: { label: string; image: string }[]; reelSequence: string[] };
+  // reelSequence is optional: Tuinwerk's four transitions are now joined
+  // into the one looping hero video, so there is no row of clips left to
+  // render under the picker.
+  | { type: "seasons"; options: { label: string; image: string }[]; reelSequence?: string[] };
 
 export interface Study {
   slug: string;

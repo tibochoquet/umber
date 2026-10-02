@@ -1362,12 +1362,12 @@ export const studies: Study[] = [
       "caption": "Summer"
     },
     "heroVideo": {
-      "src": "/studies/tuinwerk/loop-2.mp4",
-      "poster": "/studies/tuinwerk/loop-2-poster.webp",
-      "width": 716,
-      "height": 1284,
-      "id": "loop-2",
-      "caption": null
+      "src": "/studies/tuinwerk/seizoenen-loop.mp4",
+      "poster": "/studies/tuinwerk/seizoenen-loop-poster.webp",
+      "width": 714,
+      "height": 1280,
+      "id": "seizoenen-loop",
+      "caption": "One year on a loop: winter, spring, summer, autumn"
     },
     "gallery": [
       {
@@ -1399,40 +1399,7 @@ export const studies: Study[] = [
         "caption": "Spring"
       }
     ],
-    "videos": [
-      {
-        "src": "/studies/tuinwerk/zomer-naar-herfst.mp4",
-        "poster": "/studies/tuinwerk/zomer-naar-herfst-poster.webp",
-        "width": 716,
-        "height": 1284,
-        "id": "zomer-naar-herfst",
-        "caption": "Summer to autumn"
-      },
-      {
-        "src": "/studies/tuinwerk/herfst-naar-winter.mp4",
-        "poster": "/studies/tuinwerk/herfst-naar-winter-poster.webp",
-        "width": 716,
-        "height": 1284,
-        "id": "herfst-naar-winter",
-        "caption": "Autumn to winter"
-      },
-      {
-        "src": "/studies/tuinwerk/winter-naar-lente.mp4",
-        "poster": "/studies/tuinwerk/winter-naar-lente-poster.webp",
-        "width": 716,
-        "height": 1284,
-        "id": "winter-naar-lente",
-        "caption": "Winter to spring"
-      },
-      {
-        "src": "/studies/tuinwerk/lente-naar-zomer.mp4",
-        "poster": "/studies/tuinwerk/lente-naar-zomer-poster.webp",
-        "width": 716,
-        "height": 1284,
-        "id": "lente-naar-zomer",
-        "caption": "Spring to summer"
-      }
-    ],
+    "videos": [],
     "special": {
       "type": "seasons",
       "options": [
@@ -1452,12 +1419,6 @@ export const studies: Study[] = [
           "label": "Spring",
           "image": "lente"
         }
-      ],
-      "reelSequence": [
-        "zomer-naar-herfst",
-        "herfst-naar-winter",
-        "winter-naar-lente",
-        "lente-naar-zomer"
       ]
     }
   },

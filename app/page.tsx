@@ -5,6 +5,7 @@ import Proof from "../components/sections/Proof";
 import Diensten from "../components/sections/Diensten";
 import Work from "../components/sections/Work";
 import Studies from "../components/sections/Studies";
+import HowItWorks from "../components/sections/HowItWorks";
 import Over from "../components/sections/Over";
 import Contact from "../components/sections/Contact";
 import { site } from "../lib/data/site";
@@ -36,8 +37,13 @@ export default function Home() {
       <Hero />
       <Proof />
       <Diensten />
-      <Work />
       <Studies />
+      <Work />
+      {/* The four steps sit here rather than at the foot of Services:
+          they are the answer to "how does this actually go", which only
+          lands once the work has been seen. They now run straight into
+          About, which is the claim the whole process is in service of. */}
+      <HowItWorks />
       <Over />
       <Contact />
     </>

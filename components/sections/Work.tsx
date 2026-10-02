@@ -11,7 +11,11 @@ export default function Work() {
   const supportingCases = getSupportingCases();
 
   return (
-    <section id="work" className="px-6 py-section-sm sm:px-8 sm:py-section lg:px-12">
+    // Explicitly on the base ground, against the raised ground Studies
+    // sits on directly above it. Both are grids of portrait cards, so
+    // without the change of colour the two read as one long wall rather
+    // than two separate bodies of work.
+    <section id="work" className="bg-bg px-6 py-section-sm sm:px-8 sm:py-section lg:px-12">
       <h2 className="pb-12 text-h1 lg:pb-20">Selected work</h2>
 
       <CaseCarousel cases={leadCases} />

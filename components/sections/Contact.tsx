@@ -3,18 +3,39 @@ import Container from "../ui/Container";
 import { site } from "../../lib/data/site";
 
 export default function Contact() {
-
-
   return (
-    <section id="contact" className="pb-section sm:pb-section-xl">
-      {/* 05-texture sits behind this one typographic moment only (not the
-          whole section) — mirrored so its brighter left edge shifts away
-          from the left-aligned heading, plus a bg/80 overlay. Contrast
-          measured by hiding the text, screenshotting the pure background,
-          and sampling actual rendered pixels behind each text box (not an
-          estimate): heading (ink) 13.1:1 worst-case / 14.8:1 average
-          against the sampled background; intro paragraph (ink-muted)
-          7.4:1 worst-case / 8.2:1 average. Both clear AA with room. */}
+    // Less bottom room than before: the section used to end on a line of
+    // text, which wanted air before the footer. It ends on a full-bleed
+    // textured band now, and that much empty ground after it read as a
+    // gap rather than as breathing space.
+    <section id="contact" className="pb-section-sm sm:pb-section">
+      {/* The invitation, on the section's own ground and run to the
+          right-hand edge. The texture that used to sit behind it has
+          moved to the block below — see the note there. */}
+      <div className="py-16">
+        <Container wide>
+          <div className="ml-auto max-w-2xl text-right">
+            <h2 className="text-h1">{site.contact.titel}</h2>
+            <p className="mt-5 ml-auto max-w-[56ch] text-lead text-ink-muted">{site.contact.tekst}</p>
+          </div>
+        </Container>
+      </div>
+
+      {/* 05-texture now sits behind the practical half — the address,
+          what to send, the turnaround — rather than behind the heading.
+          It is a photograph of a lit wall beside a dark doorway, and it
+          used to be mirrored so that bright panel moved away from copy
+          set on the left. The copy is on the right now, so the mirror
+          was aiming the brightest part of the frame straight at it; it
+          runs unflipped here and the bright edge sits in the empty left
+          half again — which took the what-to-send paragraph from 7.0:1
+          to 7.8:1. Contrast measured for the text actually on it, by
+          hiding the text, screenshotting the pure background and
+          sampling rendered pixels inside each run's true painted
+          extents rather than estimating: email (ink) 15.1:1 worst case,
+          the what-to-send paragraph (ink-muted) 7.8:1, and "Replies
+          within 24 hours" (ink-faint) 5.5:1 — the tightest of the
+          three, and still clear of the 4.5:1 AA floor at that size. */}
       <div className="relative overflow-hidden py-16">
         <Image
           src="/art/05-texture-1920.webp"
@@ -22,32 +43,29 @@ export default function Contact() {
           aria-hidden="true"
           fill
           sizes="100vw"
-          className="scale-x-[-1] object-cover"
+          className="object-cover"
         />
         <div className="absolute inset-0 bg-bg/80" />
 
-        <Container className="relative max-w-2xl text-center">
-          <h2 className="text-h1">{site.contact.titel}</h2>
-          <p className="mx-auto mt-5 max-w-[56ch] text-lead text-ink-muted">{site.contact.tekst}</p>
+        <Container wide className="relative">
+          <div className="ml-auto max-w-2xl text-right">
+            <div className="space-y-4">
+              <div>
+                <a
+                  href={`mailto:${site.contact.email}`}
+                  className="text-2xl text-ink underline decoration-transparent underline-offset-4 transition-colors duration-200 hover:text-accent-strong hover:decoration-accent-strong sm:text-3xl"
+                >
+                  {site.contact.email}
+                </a>
+              </div>
+
+              <p className="ml-auto max-w-[62ch] text-body text-ink-muted">{site.contact.whatIAsk}</p>
+            </div>
+
+            <p className="mt-16 text-sm text-ink-faint">Replies within 24 hours.</p>
+          </div>
         </Container>
       </div>
-
-      <Container className="max-w-2xl">
-        <div className="mt-12 space-y-4">
-          <div>
-            <a
-              href={`mailto:${site.contact.email}`}
-              className="text-2xl text-ink underline decoration-transparent underline-offset-4 transition-colors duration-200 hover:text-accent-strong hover:decoration-accent-strong sm:text-3xl"
-            >
-              {site.contact.email}
-            </a>
-          </div>
-
-          <p className="max-w-[62ch] text-body text-ink-muted">{site.contact.whatIAsk}</p>
-        </div>
-
-        <p className="mt-16 text-sm text-ink-faint">Replies within 24 hours.</p>
-      </Container>
     </section>
   );
 }

@@ -6,11 +6,13 @@ import Container from "../ui/Container";
 import LogoLockupHorizontal from "../ui/LogoLockupHorizontal";
 import { useActiveSection } from "../../lib/hooks/useActiveSection";
 
-// Work first — it's the thing that does the selling, not Services.
+// In the order the sections actually appear on the page. A nav that
+// lists them in a different order than the page does makes the
+// highlight jump backwards as you scroll, which reads as a bug.
 const navItems = [
-  { label: "Work", href: "/#work" },
-  { label: "Studies", href: "/#studies" },
   { label: "Services", href: "/#services" },
+  { label: "Studies", href: "/#studies" },
+  { label: "Work", href: "/#work" },
   { label: "About", href: "/#about" },
   { label: "Contact", href: "/#contact" },
 ];

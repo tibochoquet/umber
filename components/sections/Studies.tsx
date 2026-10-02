@@ -8,7 +8,11 @@ import { featuredStudies, studies, studiesSection } from "../../lib/data/studies
 // client work, they don't replace it.
 export default function Studies() {
   return (
-    <section id="studies" className="px-6 py-section-sm sm:px-8 sm:py-section lg:px-12">
+    // bg-raised against Selected Work's base ground directly below it:
+    // the two are both grids of portrait cards, so without a change of
+    // colour they read as one long wall rather than two bodies of work,
+    // one for clients and one not.
+    <section id="studies" className="bg-bg-raised px-6 py-section-sm sm:px-8 sm:py-section lg:px-12">
       <h2 className="text-h1">{studiesSection.title}</h2>
 
       <div className="mt-8 grid gap-x-12 gap-y-6 lg:mt-12 lg:grid-cols-2">
@@ -26,11 +30,23 @@ export default function Studies() {
         ))}
       </div>
 
+      {/* A full-width rule with the heading set at section scale, not a
+          small underlined line of text at the bottom of the grid. Four
+          cards are a sample; this has to read as the way through to the
+          other twenty. */}
       <Link
         href="/studies"
-        className="mt-12 inline-block border-b border-border-strong pb-1 text-small text-ink transition-colors hover:border-accent-strong hover:text-accent-strong lg:mt-16"
+        className="group mt-14 flex items-center justify-between gap-6 border-t border-border-strong pt-8 transition-colors hover:border-accent-strong lg:mt-20"
       >
-        All {studies.length} studies
+        <span className="font-display text-h2 text-ink transition-colors group-hover:text-accent-strong">
+          See all {studies.length} studies
+        </span>
+        <span
+          aria-hidden="true"
+          className="shrink-0 font-display text-h2 text-ink-faint transition-all duration-200 group-hover:translate-x-1 group-hover:text-accent-strong"
+        >
+          →
+        </span>
       </Link>
     </section>
   );

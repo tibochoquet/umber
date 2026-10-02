@@ -190,16 +190,11 @@ export default function HowItWorks() {
 
   return (
     <>
-      {/* Sits between the three service rows and the four steps, where
-          it reads as the aside to the services rather than a footnote
-          trailing off the end of the process. */}
-      <div className="bg-bg">
-        <Container wide className="py-section-sm">
-          <p className="max-w-md text-sm text-ink-muted">
-            Need something that doesn&apos;t fit neatly into a process? Tell us what you&apos;re working on.
-          </p>
-        </Container>
-      </div>
+      {/* The "Need something that doesn't fit neatly into a process?"
+          aside used to open this component. It stayed behind in
+          Diensten when the four steps moved down the page: it is the
+          aside to the three services, so it belongs against them rather
+          than against whatever now happens to precede the process. */}
 
       {/* A runway the section is pinned inside, from lg up. Without it
           the four steps had to be spent over the section's own height,

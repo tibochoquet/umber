@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Image from "next/image";
 import Container from "../ui/Container";
-import HowItWorks from "./HowItWorks";
 import { services } from "../../lib/data/services";
 import { useActiveSection } from "../../lib/hooks/useActiveSection";
 
@@ -256,9 +255,17 @@ export default function Diensten() {
         </div>
       </Container>
 
-      {/* Outside the Container on purpose — it runs its own full-bleed
-          image stage and applies the same gutters to its own copy. */}
-      <HowItWorks />
+      {/* The aside to the three services above it, on the base ground so
+          it reads as a note against them rather than a fourth row. The
+          four process steps it used to introduce now sit much further
+          down the page, immediately before the About section. */}
+      <div className="bg-bg">
+        <Container wide className="py-section-sm">
+          <p className="max-w-md text-sm text-ink-muted">
+            Need something that doesn&apos;t fit neatly into a process? Tell us what you&apos;re working on.
+          </p>
+        </Container>
+      </div>
     </section>
   );
 }

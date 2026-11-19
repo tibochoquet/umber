@@ -115,34 +115,72 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     <div className="text-shop-ink">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* 1 — Hero. De foto is geen plaatje naast het boek maar de kamer
-          waar het in ligt: het boek staat erin, met een lange schaduw naar
-          rechtsonder die het licht uit het raam links volgt. Dat is wat het
-          los van de achtergrond tilt. De tekst staat ernaast op de crème
-          band, niet op de foto — op een foto is leesbaarheid altijd een
-          belofte, op een egale kleur een zekerheid, en deze lezer is 60-plus. */}
-      <section className="bg-shop-bg">
-        <div className="mx-auto w-full max-w-5xl px-5 pt-10 pb-14 sm:px-8 sm:pt-14 sm:pb-20">
+      {/* 1 — Hero. De foto is de sectie, niet een plaatje erin: hij loopt
+          van rand tot rand en het boek staat erin, met een lange schaduw
+          naar rechtsonder die het licht uit het raam links volgt.
+
+          Twee sluiers eroverheen, want tekst op een foto is nooit vanzelf
+          leesbaar en deze lezer is 60-plus. Op een breed scherm loopt de
+          sluier van links naar rechts: links, waar de tekst staat, is het
+          vrijwel dicht, rechts blijft de kamer open en staat het boek. Op
+          een telefoon kan dat niet naast elkaar, dus daar loopt dezelfde
+          sluier van boven naar beneden: bovenin blijft de kamer te zien
+          met het boek erin, onderin is het dicht en staat de tekst.
+          Gemeten op de echte pixels achter elke regel, zie README. */}
+      {/* De terugkoppeling staat op de egale band boven de foto en niet
+          erop. Op een telefoon kwam hij precies op een donkergroen blad
+          terecht: shop-muted op dat blad is 1.0:1, oftewel niet te zien.
+          Een sluier die dát afdekt, dekt ook de kamer af. */}
+      <div className="bg-shop-bg">
+        <div className="mx-auto w-full max-w-5xl px-5 pt-8 sm:px-8 sm:pt-10">
           <Link
             href="/shop"
             className="inline-flex min-h-11 items-center text-shop-small text-shop-muted underline underline-offset-4 hover:text-shop-heading"
           >
             ← Terug naar de shop
           </Link>
+        </div>
+      </div>
 
-          <h1 className="mt-6 max-w-3xl font-display text-[2.25rem] leading-[1.1] text-shop-heading sm:text-[3rem]">
-            {product.title}
-          </h1>
-          <p className="mt-3 max-w-2xl text-shop-lead text-shop-ink">{product.subtitle}</p>
+      <section className="shop-band-photo relative isolate overflow-hidden bg-shop-bg">
+        <Image
+          src="/shop/woonkamer.webp"
+          alt=""
+          aria-hidden="true"
+          fill
+          priority
+          quality={90}
+          sizes="100vw"
+          // Een smal scherm snijdt een liggende foto tot een strook, en in
+          // het midden van deze foto zit niets dan muur: dan is het geen
+          // kamer meer maar een beige vlak. Op een telefoon staat de
+          // uitsnede daarom rechts, waar de kast, de lamp en de plant
+          // staan — dat is wat de foto herkenbaar maakt. Vanaf lg is de
+          // hele breedte in beeld en mag hij weer in het midden staan.
+          className="object-cover object-[76%_58%] lg:object-[50%_72%]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-shop-bg/0 via-shop-bg/55 via-[30%] to-shop-bg to-[47%] lg:hidden"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 hidden bg-gradient-to-r from-shop-bg from-[50%] via-shop-bg/55 via-[68%] to-shop-bg/0 to-[82%] lg:block"
+        />
 
-          <div className="mt-9 grid gap-9 lg:mt-11 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:items-center lg:gap-14">
-            {/* Op een telefoon staat de foto boven de prijs (order-1), op
+        <div className="relative mx-auto w-full max-w-5xl px-5 pt-8 pb-14 sm:px-8 sm:pt-10 sm:pb-20 lg:min-h-[36rem]">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] lg:items-center lg:gap-10">
+            {/* Op een telefoon staat het boek boven de tekst (order-1), op
                 een breed scherm ernaast. Alleen de volgorde in beeld
-                wisselt; in de DOM blijft het koopblok eerst, dus de
+                wisselt; in de DOM blijft de tekst eerst, dus de
                 tabvolgorde en wat een schermlezer voorleest veranderen
                 niet. */}
-            <div className="order-2 lg:order-1">
-              <p className="max-w-xl text-shop-body text-shop-muted">{product.promise}</p>
+            <div className="order-2 lg:order-1 lg:py-10">
+              <h1 className="font-display text-[2.25rem] leading-[1.1] text-shop-heading sm:text-[3rem]">
+                {product.title}
+              </h1>
+              <p className="mt-3 text-shop-lead text-shop-ink">{product.subtitle}</p>
+              <p className="mt-5 max-w-xl text-shop-body text-shop-muted">{product.promise}</p>
 
               <div id="koop-hero" className="mt-7">
                 <Price price={price} />
@@ -161,28 +199,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               </div>
             </div>
 
-            <div className="order-1 lg:order-2">
-              <div className="relative aspect-[4/3] overflow-hidden border border-shop-border">
-                <Image
-                  src="/shop/woonkamer.webp"
-                  alt=""
-                  aria-hidden="true"
-                  fill
-                  priority
-                  quality={90}
-                  sizes="(min-width: 1024px) 30rem, 92vw"
-                  className="object-cover object-[58%_62%]"
-                />
-                <div className="absolute inset-0 flex items-end justify-center">
-                  <BookMockup
-                    product={product}
-                    priority
-                    elevated
-                    className="mb-[9%] w-[40%] max-w-[13.5rem]"
-                    sizes="(min-width: 1024px) 13rem, 35vw"
-                  />
-                </div>
-              </div>
+            <div className="order-1 flex justify-center lg:order-2 lg:justify-end">
+              <BookMockup
+                product={product}
+                priority
+                elevated
+                className="w-[56%] max-w-[13rem] sm:max-w-[15rem] lg:w-full lg:max-w-[17rem]"
+                sizes="(min-width: 1024px) 17rem, 13rem"
+              />
             </div>
           </div>
         </div>

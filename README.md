@@ -250,18 +250,29 @@ echte download.
 
 ### 5. De sfeerfoto vervangen
 
-De foto in de hero is `public/shop/woonkamer.webp` (1344 × 752). Het boek
-staat er niet in gefotografeerd maar wordt er in de browser overheen
-gezet: `BookMockup.tsx` is de echte omslag met twee echte binnenpagina's
-erachter, in CSS. Vervang je de foto, let dan op twee dingen:
+De foto achter de hero is `public/shop/woonkamer.webp` (1344 × 752). Hij
+is de achtergrond van de hele sectie, van rand tot rand. Het boek staat
+er niet in gefotografeerd maar wordt er in de browser overheen gezet:
+`BookMockup.tsx` is de echte omslag met twee echte binnenpagina's
+erachter, in CSS.
 
-- er moet een rustig, leeg vlak in zitten waar het boek kan staan — bij
-  deze foto is dat de muur in het midden. De uitsnede wordt gestuurd
-  door `object-[58%_62%]` in `app/shop/[slug]/page.tsx`;
-- de schaduw van het boek valt naar rechtsonder, omdat het licht in deze
-  foto links door het raam komt. Komt het licht in een nieuwe foto van
-  rechts, draai dan de schaduw in `BookMockup.tsx` om, anders klopt het
+Vervang je de foto, let dan op drie dingen:
+
+- **Er moet een rustig vlak in zitten waar het boek kan staan.** De
+  uitsnede verschilt per scherm, want een smal scherm snijdt een
+  liggende foto tot een strook: op een telefoon staat hij rechts
+  (`object-[76%_58%]`, waar de kast en de plant staan), vanaf lg in het
+  midden (`lg:object-[50%_72%]`). Midden in déze foto zit alleen muur,
+  en op een telefoon werd dat een beige vlak in plaats van een kamer.
+- **De schaduw van het boek valt naar rechtsonder**, omdat het licht
+  hier links door het raam komt. Komt het licht in een nieuwe foto van
+  rechts, draai de schaduw in `BookMockup.tsx` dan om — anders klopt het
   niet en zie je precies niet waarom.
+- **Meet de tekst na.** Er liggen twee sluiers over de foto: op een
+  breed scherm van links naar rechts (links dicht waar de tekst staat,
+  rechts open waar de kamer is), op een telefoon van boven naar beneden
+  (boven open met het boek erin, onder dicht met de tekst). Een andere
+  foto verschuift die balans. Hoe je het nameet staat hieronder.
 
 ## Wat er echt doorlopen is
 
@@ -322,6 +333,23 @@ te doen:
   nergens onder `/public` en `/api/download/<onzin>` geeft 403;
 - `robots.txt` staat op `Allow: /`. De shop mag dus gevonden worden — dat
   was al zo sinds commit `3873763` en is niet door mij aangeraakt.
+
+### De tekst op de foto, op de echte pixels gemeten
+
+Niet geschat en niet op de kleurcodes afgegaan: de pagina wordt geladen,
+de hele inhoud van de hero wordt onzichtbaar gezet zonder hem te
+verplaatsen, en van wat overblijft — precies de achtergrond die onder de
+tekst door loopt — wordt een schermafdruk gemaakt. Daarna wordt voor elke
+regel tekst elke pixel binnen zijn eigen rechthoek nagelopen en de
+slechtste gebruikt.
+
+Zo kwam eruit dat "← Terug naar de shop" op een telefoon precies op een
+donkergroen blad viel: 1.0:1, oftewel onzichtbaar. Die staat nu op de
+egale band boven de foto. Na het bijstellen van de sluiers haalt alles
+7.6:1 of meer, behalve de titel op een telefoon: 7.0:1. Dat is
+grote tekst (36px), waarvoor de AAA-grens 4.5:1 is, dus ook die zit er
+ruim boven.
+
 
 ## Bekend probleem buiten de shop
 

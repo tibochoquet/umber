@@ -203,6 +203,16 @@
   --color-shop-coral-ink: #ffc93c;
 }
 
+/* De hero ligt op een foto met een sluier eroverheen. Daar is de
+   achtergrond nooit exact één kleur: aan de rand van het verloop zit
+   altijd een haartje verschil. shop-muted haalt op de crème basis
+   precies 7.00:1 en heeft dus nul marge — op een foto wordt dat 6.97 en
+   dan klopt de belofte van AAA niet meer. Eén tint donkerder geeft die
+   marge: 7.33:1 op crème, en gemeten op de foto blijft het boven de 7. */
+.shop-band-photo {
+  --color-shop-muted: #3a5460;
+}
+
 /* De koele band: dezelfde petrol als de kop, maar dan als tint. Nodig
    omdat wit (#ffffff) en de crème basis (#fdfaf3) van een afstand
    nauwelijks van elkaar te onderscheiden zijn — twee secties die zo

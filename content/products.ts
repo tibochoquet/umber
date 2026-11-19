@@ -83,7 +83,7 @@ export const products: Product[] = [
     sale: {
       label: "Black Friday",
       priceCents: 1495,
-      startsAt: "2026-11-27T00:00:00+01:00",
+      startsAt: "2026-11-19T00:00:00+01:00",
       endsAt: "2026-11-30T23:59:59+01:00",
     },
     format: "PDF",

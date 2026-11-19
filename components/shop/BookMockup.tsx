@@ -10,11 +10,42 @@ import type { Product } from "../../content/products";
  * what you get. The tablet frame is a rounded div with a bezel, which
  * is all a tablet is at this size.
  */
-export default function BookMockup({ product, priority = false }: { product: Product; priority?: boolean }) {
+export default function BookMockup({
+  product,
+  priority = false,
+  /** Width and placement of the whole stack. Overridden where the book
+   *  stands in the room photo, which needs it smaller and off-centre. */
+  className = "mx-auto w-full max-w-[22rem] sm:max-w-[25rem]",
+  /** On a photographed background the book has to look like an object
+   *  in that room rather than a sticker on top of it. That is almost
+   *  entirely the shadow: longer, darker and thrown down and to the
+   *  right, following the window light in the photo. On flat colour the
+   *  quieter default is right — there is no light source to agree with. */
+  elevated = false,
+  sizes = "(min-width: 640px) 25rem, 22rem",
+}: {
+  product: Product;
+  priority?: boolean;
+  className?: string;
+  elevated?: boolean;
+  sizes?: string;
+}) {
   const [, behindA, behindB] = product.preview;
 
+  const backShadow = elevated
+    ? "shadow-[8px_14px_28px_-8px_rgba(10,30,42,0.5)]"
+    : "shadow-[0_18px_40px_-18px_rgba(19,48,61,0.45)]";
+  // Drie schaduwen over elkaar, allemaal naar rechtsonder: een harde
+  // vlak onder de kaft (het contact met de vloer), een middelste die de
+  // vorm nog vasthoudt, en een brede zachte die ver uitloopt. Eén
+  // schaduw geeft of een uitgeknipte rand of een wolk; drie geeft een
+  // voorwerp. De richting volgt het raam links in de foto.
+  const coverShadow = elevated
+    ? "shadow-[5px_7px_12px_rgba(10,30,42,0.30),16px_26px_38px_-8px_rgba(10,30,42,0.42),34px_56px_86px_-28px_rgba(10,30,42,0.62)]"
+    : "shadow-[0_28px_60px_-24px_rgba(19,48,61,0.55)]";
+
   return (
-    <div className="relative mx-auto w-full max-w-[22rem] sm:max-w-[25rem]">
+    <div className={`relative ${className}`}>
       {/* Two interior pages, offset behind the cover. aria-hidden: they
           are texture, and the cover below carries the real alt text. */}
       <div aria-hidden="true" className="absolute inset-0 translate-x-[7%] translate-y-[3%] rotate-[4deg]">
@@ -23,8 +54,8 @@ export default function BookMockup({ product, priority = false }: { product: Pro
           alt=""
           width={behindB.width}
           height={behindB.height}
-          sizes="(min-width: 640px) 25rem, 22rem"
-          className="h-auto w-full rounded-[2px] shadow-[0_18px_40px_-18px_rgba(19,48,61,0.45)]"
+          sizes={sizes}
+          className={`h-auto w-full rounded-[2px] ${backShadow}`}
         />
       </div>
       <div aria-hidden="true" className="absolute inset-0 translate-x-[3.5%] translate-y-[1.5%] rotate-[2deg]">
@@ -33,8 +64,8 @@ export default function BookMockup({ product, priority = false }: { product: Pro
           alt=""
           width={behindA.width}
           height={behindA.height}
-          sizes="(min-width: 640px) 25rem, 22rem"
-          className="h-auto w-full rounded-[2px] shadow-[0_18px_40px_-18px_rgba(19,48,61,0.45)]"
+          sizes={sizes}
+          className={`h-auto w-full rounded-[2px] ${backShadow}`}
         />
       </div>
 
@@ -47,8 +78,8 @@ export default function BookMockup({ product, priority = false }: { product: Pro
           width={1100}
           height={1557}
           priority={priority}
-          sizes="(min-width: 640px) 25rem, 22rem"
-          className="h-auto w-full rounded-[2px] shadow-[0_28px_60px_-24px_rgba(19,48,61,0.55)]"
+          sizes={sizes}
+          className={`h-auto w-full rounded-[2px] ${coverShadow}`}
         />
         <span
           aria-hidden="true"

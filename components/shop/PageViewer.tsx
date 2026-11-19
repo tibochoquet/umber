@@ -41,7 +41,11 @@ export default function PageViewer({ product }: { product: Product }) {
             draggable={false}
             className="h-auto w-full select-none"
           />
-          <span className="pointer-events-none absolute top-3 right-3 bg-shop-ink/80 px-2 py-1 text-xs font-semibold tracking-wide text-white uppercase">
+          {/* Vast donker, niet bg-shop-ink: dit label ligt op de witte
+              boekpagina en niet op de band eromheen, dus het moet juist
+              niet meekleuren als de sectie donkerblauw is — dan zou het
+              crème op wit worden. */}
+          <span className="pointer-events-none absolute top-3 right-3 bg-[#13303d]/80 px-2 py-1 text-xs font-semibold tracking-wide text-white uppercase">
             Voorbeeld
           </span>
         </div>
@@ -50,7 +54,7 @@ export default function PageViewer({ product }: { product: Product }) {
           <button
             type="button"
             onClick={() => go(index - 1)}
-            className="flex min-h-12 min-w-12 items-center justify-center border border-shop-border bg-white px-4 text-shop-small font-medium text-shop-heading transition-colors hover:bg-shop-bg focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-shop-coral-ink"
+            className="flex min-h-12 min-w-12 items-center justify-center border border-shop-border bg-shop-surface px-4 text-shop-small font-medium text-shop-ink transition-colors hover:bg-shop-bg focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-shop-coral-ink"
           >
             <span aria-hidden="true">←</span>
             <span className="sr-only">Vorige pagina</span>
@@ -67,7 +71,7 @@ export default function PageViewer({ product }: { product: Product }) {
           <button
             type="button"
             onClick={() => go(index + 1)}
-            className="flex min-h-12 min-w-12 items-center justify-center border border-shop-border bg-white px-4 text-shop-small font-medium text-shop-heading transition-colors hover:bg-shop-bg focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-shop-coral-ink"
+            className="flex min-h-12 min-w-12 items-center justify-center border border-shop-border bg-shop-surface px-4 text-shop-small font-medium text-shop-ink transition-colors hover:bg-shop-bg focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-shop-coral-ink"
           >
             <span aria-hidden="true">→</span>
             <span className="sr-only">Volgende pagina</span>

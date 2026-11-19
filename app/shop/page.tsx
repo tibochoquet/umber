@@ -20,53 +20,65 @@ export default function ShopPage() {
           Boeken die je meteen kunt gebruiken. Je koopt ze hier, je krijgt ze direct per mail.
         </p>
 
-        <ul className="mt-12 grid gap-8 sm:grid-cols-2">
+        {/* Een kaart is zo hoog als hij moet zijn en niet hoger: het
+            omslag staat in een vak van vaste hoogte met de hele kaft
+            erin (object-contain, geen bijsnijden), zodat drie boeken
+            naast elkaar in één oogopslag te zien zijn in plaats van één
+            boek dat niet eens in beeld past. De belofte van het boek
+            staat op de boekpagina zelf — hier alleen wat je nodig hebt
+            om te kiezen. */}
+        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((product) => {
             const price = activePrice(product);
             return (
               <li key={product.slug} className="border border-shop-border bg-shop-surface">
-                <Link href={`/shop/${product.slug}`} className="group block focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-shop-coral-ink">
-                  <div className="overflow-hidden border-b border-shop-border bg-white">
+                <Link
+                  href={`/shop/${product.slug}`}
+                  className="group flex h-full flex-col focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-shop-coral-ink"
+                >
+                  <div className="flex h-48 items-center justify-center border-b border-shop-border bg-shop-bg p-5 sm:h-56">
                     <Image
                       src={product.coverImage}
                       alt={`Omslag van ${product.title}`}
                       width={1100}
                       height={1557}
                       priority
-                      sizes="(min-width: 640px) 24rem, 92vw"
-                      className="h-auto w-full transition-transform duration-500 ease-editorial group-hover:scale-[1.02]"
+                      sizes="160px"
+                      className="h-full w-auto rounded-[2px] shadow-[0_12px_26px_-14px_rgba(19,48,61,0.6)] transition-transform duration-500 ease-editorial group-hover:-translate-y-1"
                     />
                   </div>
-                  <div className="p-6">
-                    <h2 className="font-display text-[1.5rem] leading-tight text-shop-heading group-hover:text-shop-coral-ink">
+                  <div className="flex flex-1 flex-col p-5">
+                    <h2 className="font-display text-[1.375rem] leading-tight text-shop-heading group-hover:text-shop-coral-ink">
                       {product.title}
                     </h2>
-                    <p className="mt-1 text-shop-body text-shop-ink">{product.subtitle}</p>
-                    <p className="mt-3 text-shop-body text-shop-muted">{product.promise}</p>
+                    <p className="mt-1 text-shop-body text-shop-muted">{product.subtitle}</p>
 
-                    <p className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <p className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                       {price.onSale && (
                         <span className="text-shop-small text-shop-muted line-through">
                           {formatPrice(price.listCents)}
                         </span>
                       )}
-                      <span className="text-[1.5rem] font-semibold text-shop-heading">{formatPrice(price.cents)}</span>
-                      <span className="text-shop-small text-shop-muted">incl. btw</span>
+                      <span className="text-[1.375rem] font-semibold text-shop-heading">{formatPrice(price.cents)}</span>
+                      <span className="text-sm text-shop-muted">incl. btw</span>
                     </p>
 
                     {price.onSale && price.sale && (
-                      <span className="mt-3 inline-block bg-shop-yellow px-3 py-1.5 text-shop-small font-semibold text-shop-ink">
+                      <span className="mt-3 inline-block self-start bg-shop-yellow px-3 py-1.5 text-sm font-semibold text-shop-ink">
                         {price.sale.label} — tot en met {formatSaleDate(price.sale.endsAt)}
                       </span>
                     )}
                     {price.upcoming && (
-                      <span className="mt-3 block text-shop-small text-shop-muted">
+                      <span className="mt-3 block text-sm text-shop-muted">
                         {price.upcoming.label}-actie vanaf {formatSaleDate(price.upcoming.startsAt, true)}:{" "}
                         {formatPrice(price.upcoming.priceCents)}
                       </span>
                     )}
 
-                    <span className="mt-5 inline-flex min-h-11 items-center text-shop-body font-semibold text-shop-heading underline underline-offset-4">
+                    {/* mt-auto: de knop zakt naar de onderkant van de
+                        kaart, zodat hij bij elk boek op dezelfde hoogte
+                        staat ook als de ene titel twee regels pakt. */}
+                    <span className="mt-auto inline-flex min-h-11 items-center pt-4 text-shop-body font-semibold text-shop-heading underline underline-offset-4">
                       Bekijk het boek
                     </span>
                   </div>

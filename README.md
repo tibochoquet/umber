@@ -248,12 +248,20 @@ betekent dat de hele 8 MB door de functie gaat in plaats van te streamen.
 Zet het pas aan als de rest van de keten loopt, en controleer daarna één
 echte download.
 
-### 5. Eventuele sfeerfoto
+### 5. De sfeerfoto vervangen
 
-In `BookMockup.tsx` staat de omslag met twee echte binnenpagina's
-erachter, helemaal in CSS — geen gegenereerd beeld. Wil je er een foto
-bij van iemand die het boek leest, dan is de plek ernaast in de hero
-(`app/shop/[slug]/page.tsx`, de rechterkolom) daarvoor bedoeld.
+De foto in de hero is `public/shop/woonkamer.webp` (1344 × 752). Het boek
+staat er niet in gefotografeerd maar wordt er in de browser overheen
+gezet: `BookMockup.tsx` is de echte omslag met twee echte binnenpagina's
+erachter, in CSS. Vervang je de foto, let dan op twee dingen:
+
+- er moet een rustig, leeg vlak in zitten waar het boek kan staan — bij
+  deze foto is dat de muur in het midden. De uitsnede wordt gestuurd
+  door `object-[58%_62%]` in `app/shop/[slug]/page.tsx`;
+- de schaduw van het boek valt naar rechtsonder, omdat het licht in deze
+  foto links door het raam komt. Komt het licht in een nieuwe foto van
+  rechts, draai dan de schaduw in `BookMockup.tsx` om, anders klopt het
+  niet en zie je precies niet waarom.
 
 ## Wat er echt doorlopen is
 

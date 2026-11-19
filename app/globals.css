@@ -174,3 +174,56 @@
     color: var(--color-accent-ink);
   }
 }
+
+/* ---- Shop: de banden waarin een sectie staat ----
+   Een lange verkooppagina die van boven tot onder één crèmekleur is,
+   leest als één muur tekst: je ziet niet waar het ene onderwerp ophoudt
+   en het volgende begint. Deze twee klassen zetten de shop-tokens voor
+   de sectie waar ze op staan opnieuw, zodat elke bestaande
+   `text-shop-muted` of `border-shop-border` binnen die band vanzelf
+   meekleurt. Daarom staat er nergens een los kleurtje in de markup, en
+   kan een sectie van band wisselen door één klasse te veranderen.
+
+   Alle waarden hieronder zijn gemeten tegen de achtergrond van hun
+   eigen band, net als de basiskleuren in @theme hierboven. */
+
+/* De donkerblauwe band. Dieper dan --color-shop-heading (#0b4f6c), want
+   die is gekozen om op crème te staan, niet om er tekst op te dragen.
+   Gemeten op #0b3d54: wit 11.6:1, shop-ink (crème) 11.1:1, shop-muted
+   8.7:1 — alle drie ruim AAA. Geel is hier de accentkleur in plaats van
+   koraal: koraal (#c23d2c) haalt op dit blauw niet eens AA, geel 7.6:1.
+   Op het lichtere vlak binnen de band (#0f4a65) is het 9.6 / 9.2 / 7.2. */
+.shop-band-deep {
+  --color-shop-bg: #0b3d54;
+  --color-shop-surface: #0f4a65;
+  --color-shop-ink: #fdfaf3;
+  --color-shop-heading: #ffffff;
+  --color-shop-muted: #cfe2ea;
+  --color-shop-border: rgba(255, 255, 255, 0.22);
+  --color-shop-coral-ink: #ffc93c;
+}
+
+/* De koele band: dezelfde petrol als de kop, maar dan als tint. Nodig
+   omdat wit (#ffffff) en de crème basis (#fdfaf3) van een afstand
+   nauwelijks van elkaar te onderscheiden zijn — twee secties die zo
+   afwisselen zien er uit als één. Deze is wel te zien zonder luid te
+   worden. Op #e9f0f3 wordt shop-muted 6.4:1, onder de 7:1 die de shop
+   aanhoudt, dus die kleur staat hier een tint donkerder: 7.4:1. Ink
+   12.0:1 en heading 7.8:1 lopen mee. Een wit vlak (shop-surface) blijft
+   wit en komt er juist mooi op uit. */
+.shop-band-cool {
+  --color-shop-bg: #e9f0f3;
+  --color-shop-muted: #35505c;
+  --color-shop-border: #cfdfe6;
+}
+
+/* De warme band: dezelfde crème, een slag geler, voor de twee plekken
+   waar iets te halen valt (het gratis voorbeeld en de koopknop). Op
+   #fdf4e0 wordt shop-muted 6.6:1 en dat is onder de 7:1 die de rest van
+   de shop aanhoudt, dus die kleur is hier een tint donkerder gezet:
+   zo blijft het 7.3:1. Ink 12.6:1 en heading 8.2:1 lopen gewoon mee. */
+.shop-band-warm {
+  --color-shop-bg: #fdf4e0;
+  --color-shop-muted: #3a5460;
+  --color-shop-border: #ecdcbc;
+}

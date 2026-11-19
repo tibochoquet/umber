@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getPublishedCases } from "../lib/data/case-studies";
 import { studies } from "../lib/data/studies";
+import { products } from "../content/products";
 import { SITE_URL } from "../lib/site-url";
 
 // Draft cases are excluded by getPublishedCases() itself, the same filter
@@ -14,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: SITE_URL, lastModified, changeFrequency: "monthly", priority: 1 },
     { url: `${SITE_URL}/studies`, lastModified, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE_URL}/shop`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/privacy`, lastModified, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/voorwaarden`, lastModified, changeFrequency: "yearly", priority: 0.3 },
   ];
@@ -32,5 +34,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
-  return [...staticRoutes, ...caseRoutes, ...studyRoutes];
+  const shopRoutes: MetadataRoute.Sitemap = products.map((product) => ({
+    url: `${SITE_URL}/shop/${product.slug}`,
+    lastModified,
+    changeFrequency: "weekly",
+    priority: 0.9,
+  }));
+
+  return [...staticRoutes, ...caseRoutes, ...studyRoutes, ...shopRoutes];
 }

@@ -13,18 +13,21 @@ export default function Footer() {
         <div className="flex flex-wrap gap-x-8 gap-y-2 text-xs tracking-[0.1em] text-ink uppercase">
           {/* Root-relative: the footer is in the layout, so a bare
               fragment did nothing at all on /studies and /work/... */}
-          <a href="/#services" className="hover:text-ink">
+          <Link href="/#services" className="hover:text-ink">
             Services
-          </a>
-          <a href="/#work" className="hover:text-ink">
+          </Link>
+          <Link href="/#work" className="hover:text-ink">
             Work
-          </a>
+          </Link>
           <Link href="/studies" className="hover:text-ink">
             Studies
           </Link>
-          <a href="/#contact" className="hover:text-ink">
+          <Link href="/shop" className="hover:text-ink">
+            Shop
+          </Link>
+          <Link href="/#contact" className="hover:text-ink">
             Contact
-          </a>
+          </Link>
         </div>
 
         <div className="flex gap-x-6 text-xs tracking-[0.1em] text-ink uppercase">

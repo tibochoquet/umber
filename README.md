@@ -75,3 +75,163 @@ npm run lint     # ESLint
   effect dat `MarginIndex.tsx` bewust gebruikt voor de sectienummering.
   Niet aangepast tijdens de content-integratie (zou de kleurtoken
   site-breed veranderen) — designbeslissing, geen bug.
+
+---
+
+# De shop
+
+Eén digitaal product: het boek *Gewoon beginnen met AI*. De opzet is
+uitbreidbaar — een tweede boek is een extra object in
+`content/products.ts` en verder niets.
+
+## Hoe het in elkaar zit
+
+| Onderdeel | Waar |
+| --- | --- |
+| Product, prijs, actie, teksten | `content/products.ts` |
+| Prijslogica (één bron, server-side) | `lib/shop/pricing.ts` |
+| Checkout, webhook, download, nieuwe link | `app/api/…` |
+| Privé-opslag en bestel-logboek | `lib/shop/storage.ts` |
+| Pagina's | `app/shop/…` |
+| Blok op de homepage | `components/sections/BookFeature.tsx` |
+
+**De prijs wordt altijd op de server bepaald.** De browser stuurt alleen
+een slug; `/api/checkout` zoekt het bedrag op het moment van afrekenen
+op. Een prijs die uit de browser komt wordt nooit gelezen. De
+Black Friday-actie loopt van vrijdag 27 t/m maandag 30 november
+(Europe/Amsterdam) en springt daarna vanzelf terug naar € 19,95 — zonder
+deploy.
+
+**Het boek staat nooit in de repo en nooit in `/public`.** Het ligt in
+een privé Vercel Blob-store en wordt door `/api/download/[token]` naar de
+koper gestreamd. Er bestaat geen publieke URL van het bestand. Alleen de
+acht gerenderde voorbeeldpagina's en de gratis 17-pagina's-PDF staan in
+`/public`.
+
+**Leveren gebeurt alleen via de webhook,** na controle van de
+handtekening, en precies één keer per bestelling: het logboekregel in
+Blob wordt geschreven vóór de mail en gecontroleerd vóór het versturen,
+zodat Stripe's herhaalpogingen niemand twee keer een boek sturen.
+
+## Scripts
+
+```bash
+# Tekst uit de PDF halen (alle feiten op de pagina's komen hiervandaan)
+node scripts/book/extract-text.mjs private/book/gewoon-beginnen-met-ai.pdf uit.txt
+
+# De 8 voorbeeldpagina's opnieuw renderen
+node scripts/book/render-pages.mjs private/book/gewoon-beginnen-met-ai.pdf public/shop/boek
+
+# De gratis voorbeeld-PDF (pagina 1 t/m 17) opnieuw maken
+node scripts/book/make-sample.mjs private/book/gewoon-beginnen-met-ai.pdf \
+  public/shop/gewoon-beginnen-met-ai-voorbeeld.pdf
+
+# Het boek naar de privé-opslag uploaden (eenmalig, en bij elke nieuwe versie)
+node --env-file=.env.local scripts/shop/upload-book.mjs \
+  private/book/gewoon-beginnen-met-ai.pdf boeken/gewoon-beginnen-met-ai.pdf
+
+# Controles (server moet net opnieuw gestart zijn: de rate limiter onthoudt)
+node --env-file=.env.local scripts/shop/check.mjs
+node scripts/shop/a11y.mjs
+node scripts/shop/lighthouse.mjs http://localhost:3001/shop/gewoon-beginnen-met-ai
+```
+
+## Wat je zelf moet doen
+
+### 1. Environment variables (Vercel → Settings → Environment Variables)
+
+| Naam | Waar haal je hem | Opmerking |
+| --- | --- | --- |
+| `STRIPE_SECRET_KEY` | Stripe → Developers → API keys | Begin met de **test**-sleutel (`sk_test_…`) |
+| `STRIPE_WEBHOOK_SECRET` | Stripe → Developers → Webhooks | De `whsec_…` van het endpoint hieronder |
+| `DOWNLOAD_SECRET` | zelf maken: `openssl rand -base64 48` | Wijzig je hem, dan verlopen alle bestaande downloadlinks |
+| `BLOB_READ_WRITE_TOKEN` | Vercel → Storage → Blob → maak een store | Zet dezelfde waarde lokaal in `.env.local` om te kunnen uploaden |
+| `RESEND_API_KEY` | Resend → API Keys | |
+| `SHOP_MAIL_FROM` | bijv. `Umber <boeken@umberstudio.nl>` | Moet op een in Resend geverifieerd domein staan |
+| `SHOP_OWNER_EMAIL` | `tibo@umberstudio.nl` | Hier komt de verkoopmelding binnen |
+| `SHOP_STAMP_PDF` | `1` of leeg laten | Zie punt 6 |
+
+### 2. Stripe-webhook aanmaken
+
+Stripe → Developers → Webhooks → **Add endpoint**:
+
+- **URL:** `https://umberstudio.nl/api/stripe/webhook`
+- **Events:** alleen `checkout.session.completed`
+- Kopieer daarna de signing secret (`whsec_…`) naar `STRIPE_WEBHOOK_SECRET`.
+
+Lokaal testen kan met de Stripe CLI:
+`stripe listen --forward-to localhost:3000/api/stripe/webhook`
+
+### 3. DNS bij TransIP (voor Resend)
+
+Resend geeft je de exacte waarden; dit zijn de records die je nodig hebt.
+Zet ze bij TransIP onder **Domeinen → umberstudio.nl → DNS**:
+
+| Type | Naam | Waarde |
+| --- | --- | --- |
+| TXT | `resend._domainkey` | de DKIM-sleutel die Resend toont (één lange `p=…`-regel) |
+| TXT | `send` | `v=spf1 include:amazonses.com ~all` |
+| MX | `send` | `feedback-smtp.eu-west-1.amazonses.com` (prioriteit 10) |
+| TXT | `_dmarc` | `v=DMARC1; p=none; rua=mailto:tibo@umberstudio.nl` |
+
+Kies in Resend de **EU-regio**, dan blijft de mailafhandeling binnen de
+EU. Wacht tot Resend alle records op "verified" zet voordat je live gaat.
+
+### 4. Het boek uploaden
+
+De PDF staat lokaal in `private/` (gitignored). Zet
+`BLOB_READ_WRITE_TOKEN` in `.env.local` en draai het upload-script uit de
+lijst hierboven. Zonder die stap geeft de downloadlink netjes "Het
+bestand staat er nog niet".
+
+### 5. Teksten om na te lopen
+
+- **"Wie dit boek maakte"** (`app/shop/[slug]/page.tsx`, sectie 10) —
+  geschreven op alleen de feiten die je gaf: Tibo, Umber Studio, werkt
+  dagelijks met AI voor video, websites en foto's, maakte de gids omdat
+  uitleg voor beginners onnodig ingewikkeld is. Er is geen ervaring,
+  geen aantal jaren en geen cijfer bij verzonnen. **Lees hem na.**
+- **Artikel 18 van de voorwaarden** en de shop-sectie in de
+  privacyverklaring zijn een eerste opzet. Laat ze nakijken door iemand
+  die consumentenrecht doet voordat je live gaat.
+- **Reviews:** `reviews: []` in `content/products.ts`. De sectie
+  verschijnt pas als er een echte in staat. Er is niets verzonnen.
+
+### 6. Pas als de rest werkt: e-mailadres in de voettekst
+
+`SHOP_STAMP_PDF=1` zet het e-mailadres van de koper klein onderaan elke
+pagina van het geleverde bestand. Het staat standaard uit, omdat het
+betekent dat de hele 8 MB door de functie gaat in plaats van te streamen.
+Zet het pas aan als de rest van de keten loopt, en controleer daarna één
+echte download.
+
+### 7. Eventuele sfeerfoto
+
+In `BookMockup.tsx` staat de omslag met twee echte binnenpagina's
+erachter, helemaal in CSS — geen gegenereerd beeld. Wil je er een foto
+bij van iemand die het boek leest, dan is de plek ernaast in de hero
+(`app/shop/[slug]/page.tsx`, de rechterkolom) daarvoor bedoeld.
+
+## Wat ik niet heb kunnen testen
+
+Zonder jouw Stripe- en Resend-sleutels kon de echte keten niet lopen.
+Wat wél is gecontroleerd staat in `scripts/shop/check.mjs` (17 van de 17
+groen), inclusief: een vervalste webhook-handtekening wordt geweigerd,
+een geldig ondertekende wordt geaccepteerd, een verzonnen of verlopen
+downloadtoken wordt geweigerd, een geldig ondertekend token levert nog
+steeds niets uit zonder betaalde Stripe-sessie, het hele boek is nergens
+onder `/public` te vinden, en "Link kwijt?" antwoordt voor elk adres
+hetzelfde.
+
+**Zelf nog doorlopen in testmodus** (Stripe-testkaart `4242 4242 4242
+4242`, of iDEAL in testmodus): afrekenen → webhook → mail → download →
+"Link kwijt?" → het gratis voorbeeld.
+
+## Bekend probleem buiten de shop
+
+`axe` vindt 15 contrastfouten op de **homepage bij 390px**, allemaal in
+de vier processtappen (`#process-step-2/3/4`): niet-actieve stappen staan
+op `max-lg:opacity-40`, waardoor `text-ink-muted` onder 4.5:1 zakt. Dat
+is bestaand gedrag van `HowItWorks.tsx`, niet van de shop — alle
+shop-pagina's zijn schoon — en het is hier bewust niet aangepast, omdat
+het de interactie van die sectie verandert. Los het in een eigen wijziging op.

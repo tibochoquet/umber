@@ -1,0 +1,58 @@
+[
+  {
+    "page": 1,
+    "slug": "omslag",
+    "src": "/shop/boek/p01-omslag.webp",
+    "width": 1100,
+    "height": 1557
+  },
+  {
+    "page": 8,
+    "slug": "hoofdstuk-1",
+    "src": "/shop/boek/p08-hoofdstuk-1.webp",
+    "width": 1100,
+    "height": 1557
+  },
+  {
+    "page": 10,
+    "slug": "vraagrecept",
+    "src": "/shop/boek/p10-vraagrecept.webp",
+    "width": 1100,
+    "height": 1557
+  },
+  {
+    "page": 13,
+    "slug": "doorvragen",
+    "src": "/shop/boek/p13-doorvragen.webp",
+    "width": 1100,
+    "height": 1557
+  },
+  {
+    "page": 31,
+    "slug": "foto-herstellen",
+    "src": "/shop/boek/p31-foto-herstellen.webp",
+    "width": 1100,
+    "height": 1557
+  },
+  {
+    "page": 33,
+    "slug": "opdracht-herstellen",
+    "src": "/shop/boek/p33-opdracht-herstellen.webp",
+    "width": 1100,
+    "height": 1557
+  },
+  {
+    "page": 45,
+    "slug": "uitnodiging",
+    "src": "/shop/boek/p45-uitnodiging.webp",
+    "width": 1100,
+    "height": 1557
+  },
+  {
+    "page": 67,
+    "slug": "promptkaart",
+    "src": "/shop/boek/p67-promptkaart.webp",
+    "width": 1100,
+    "height": 1557
+  }
+]

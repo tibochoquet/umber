@@ -87,6 +87,42 @@
   --spacing-section-lg: 11rem;
   --spacing-section-xl: 14rem;
 
+
+  /* ---- The shop surface ----
+     /shop is the one place on the site that is light, warm and set
+     larger than everything else, because its reader is 60+. It borrows
+     the book's own colours (petrol, yellow, coral) rather than the
+     site's terracotta, so the page and the product look like the same
+     thing.
+
+     Contrast measured against --color-shop-bg (#fdfaf3):
+     shop-ink 13.3:1, shop-heading 8.6:1, shop-muted 7.0:1 — all three
+     clear WCAG AAA for body text (7:1), not just AA. shop-coral is
+     3.6:1 and is therefore never used for body copy: shop-coral-ink
+     (5.0:1) is the text-safe version. White on shop-heading is 8.9:1
+     for buttons; shop-ink on shop-yellow is 9.0:1 for the sale badge. */
+  --color-shop-bg: #fdfaf3;
+  --color-shop-surface: #ffffff;
+  --color-shop-ink: #13303d;
+  --color-shop-heading: #0b4f6c;
+  --color-shop-muted: #3f5a66;
+  --color-shop-border: #e2d9c9;
+  --color-shop-yellow: #ffc93c;
+  --color-shop-coral: #e8513f;
+  --color-shop-coral-ink: #c23d2c;
+
+  /* Body copy in the shop never drops below 18px, and reaches 19.5px on
+     a wide screen. Line height is 1.6, which is what makes a long page
+     readable rather than merely legible. */
+  --text-shop-body: clamp(1.125rem, 0.4vw + 1.03rem, 1.21875rem);
+  --text-shop-body--line-height: 1.6;
+
+  --text-shop-lead: clamp(1.25rem, 0.8vw + 1.07rem, 1.5rem);
+  --text-shop-lead--line-height: 1.5;
+
+  --text-shop-small: 1rem;
+  --text-shop-small--line-height: 1.55;
+
   /* ---- Motion ---- */
   --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
 }

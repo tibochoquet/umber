@@ -13,8 +13,8 @@ export default function PrivacyPage() {
     <LegalPage
       title="Privacyverklaring"
       languageNote="This privacy statement is written in Dutch. The Dutch text is leading."
-      metaLine="Laatst gewijzigd: 16 september 2026"
-      lastUpdated="2026-09-16"
+      metaLine="Laatst gewijzigd: 19 november 2026"
+      lastUpdated="2026-11-19"
     >
       <section>
         <h2 className="text-xl sm:text-2xl">Wie ik ben</h2>
@@ -96,6 +96,49 @@ export default function PrivacyPage() {
         </div>
       </section>
 
+
+      <section>
+        <h2 className="text-xl sm:text-2xl">Als je een boek koopt in de shop</h2>
+        <div className="mt-4 space-y-4">
+          <p>
+            Koop je een digitaal product via umberstudio.nl/shop, dan worden er drie partijen ingeschakeld. Welke
+            gegevens daarbij horen en waarom, staat hieronder.
+          </p>
+          <ul className="list-disc space-y-2 pl-5 marker:text-ink-faint">
+            <li>
+              <strong className="text-ink">Stripe</strong> handelt de betaling af. Je vult je e-mailadres en je
+              betaalgegevens in bij Stripe, niet bij mij. Ik zie je naam, je e-mailadres, het bedrag en of de
+              betaling is gelukt. Je rekeningnummer, pincode en kaartnummer krijg ik niet te zien. Stripe is
+              zelfstandig verwerkingsverantwoordelijke voor de betaling; hun verklaring staat op stripe.com/privacy.
+              Grondslag: uitvoering van de koopovereenkomst.
+            </li>
+            <li>
+              <strong className="text-ink">Resend</strong> verstuurt de mail met je downloadlink en, als je dat
+              invult, een tweede mail naar het adres van degene die het boek cadeau krijgt. Daarvoor is alleen
+              het e-mailadres nodig. Grondslag: uitvoering van de koopovereenkomst.
+            </li>
+            <li>
+              <strong className="text-ink">Vercel Blob</strong> bewaart het bestand zelf en een kleine notitie per
+              bestelling: het Stripe-sessienummer, het e-mailadres, het bedrag en de datum. Die notitie is nodig
+              om te voorkomen dat je hetzelfde boek twee keer toegestuurd krijgt, en om je later een nieuwe link te
+              kunnen sturen.
+            </li>
+          </ul>
+          <p>
+            Het e-mailadres van de koper kan klein in de voettekst van het geleverde PDF-bestand staan. Dat is
+            bedoeld om doorverspreiden te ontmoedigen en staat alleen in jouw eigen exemplaar.
+          </p>
+          <p>
+            Vul je bij het afrekenen een tweede e-mailadres in om het boek cadeau te doen, vraag die persoon daar
+            dan even toestemming voor. Ik gebruik dat adres alleen om het boek te sturen, en voor niets anders.
+          </p>
+          <p>
+            Ik gebruik je e-mailadres na de aankoop niet om je nieuwsbrieven of reclame te sturen. Je krijgt alleen
+            mail over je eigen bestelling.
+          </p>
+        </div>
+      </section>
+
       <section>
         <h2 className="text-xl sm:text-2xl">Hoe lang ik gegevens bewaar</h2>
         <div className="mt-4 space-y-4">
@@ -110,7 +153,12 @@ export default function PrivacyPage() {
             </li>
             <li>
               <strong className="text-ink">Facturen en administratie:</strong> zeven jaar, omdat de
-              Belastingdienst dat voorschrijft.
+              Belastingdienst dat voorschrijft. Dit geldt ook voor de verkoop van een boek.
+            </li>
+            <li>
+              <strong className="text-ink">De notitie per bestelling in de shop:</strong> zolang je downloadlink
+              geldig is en daarna nog tot een jaar na je aankoop, zodat ik je kan helpen als je het bestand
+              kwijt bent.
             </li>
           </ul>
         </div>
@@ -121,7 +169,8 @@ export default function PrivacyPage() {
         <div className="mt-4 space-y-4">
           <p>
             Ik verkoop of verhuur je gegevens niet. Ik deel ze alleen met partijen die nodig zijn om mijn werk te
-            doen: de hostingpartij van deze site, mijn e-mailprovider, en mijn boekhouding. Zij verwerken die
+            doen: de hostingpartij van deze site, mijn e-mailprovider, mijn boekhouding, en bij een aankoop in de
+            shop ook Stripe, Resend en Vercel Blob zoals hierboven beschreven. Zij verwerken die
             gegevens in mijn opdracht en mogen ze niet voor eigen doeleinden gebruiken.
           </p>
         </div>

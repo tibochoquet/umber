@@ -13,8 +13,8 @@ export default function VoorwaardenPage() {
     <LegalPage
       title="Algemene voorwaarden"
       languageNote="These terms are written in Dutch. The Dutch text is leading."
-      metaLine="Versie 1.0, geldig vanaf 16 september 2026"
-      lastUpdated="2026-09-16"
+      metaLine="Versie 1.1, geldig vanaf 19 november 2026"
+      lastUpdated="2026-11-19"
     >
       <section>
         <h2 className="text-xl sm:text-2xl">1. Wie ik ben en waar dit over gaat</h2>
@@ -26,7 +26,8 @@ export default function VoorwaardenPage() {
           </p>
           <p>
             Deze voorwaarden gelden voor elke offerte, opdracht en overeenkomst, tenzij we schriftelijk iets
-            anders afspreken. Afwijkingen gelden alleen als ik ze per mail heb bevestigd. Eigen
+            anders afspreken. Koop je een digitaal product in de shop, dan gelden de artikelen 1 en 14 tot en
+            met 18, waarbij artikel 18 voorgaat als het iets anders regelt. Afwijkingen gelden alleen als ik ze per mail heb bevestigd. Eigen
             inkoopvoorwaarden van de klant wijs ik hierbij van de hand.
           </p>
           <p>Deze voorwaarden zijn geschreven voor zakelijke opdrachtgevers.</p>
@@ -240,6 +241,57 @@ export default function VoorwaardenPage() {
           <p>
             Komen we er samen niet uit, dan leggen we het geschil voor aan de bevoegde rechter in het
             arrondissement Oost-Brabant.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-xl sm:text-2xl">18. Digitale producten in de shop</h2>
+        <div className="mt-4 space-y-4">
+          <p>
+            Dit artikel gaat over de boeken en andere digitale bestanden die je koopt via umberstudio.nl/shop.
+            Koop je als consument, dan heb je de rechten die hieronder staan; die rechten kunnen niet door de
+            andere artikelen worden beperkt.
+          </p>
+          <p>
+            <strong>Prijs en betaling.</strong> De prijs die bij het product staat is de totaalprijs in euro&apos;s,
+            inclusief btw. Er komen geen verzend- of andere kosten bij. Je betaalt via Stripe, met iDEAL of je
+            kaart. Ik ontvang je rekeningnummer en kaartgegevens niet.
+          </p>
+          <p>
+            <strong>Levering.</strong> Je krijgt direct na je betaling een e-mail met een downloadlink. Die link
+            blijft zestig dagen werken. Ben je hem kwijt, dan vraag je via de pagina &quot;Link kwijt?&quot; een
+            nieuwe aan met het e-mailadres waarmee je hebt besteld. Komt de mail niet aan, mail me dan; ik stuur
+            het bestand met de hand.
+          </p>
+          <p>
+            <strong>Herroepingsrecht en het afstand doen daarvan.</strong> Bij een digitaal product dat je meteen
+            krijgt geldt een uitzondering op het wettelijke herroepingsrecht van veertien dagen. Daarom vink je
+            bij het afrekenen aan dat je het product direct wilt ontvangen en dat je daarmee je herroepingsrecht
+            verliest. Zonder dat vinkje kun je niet afrekenen. Vink je het aan en is het bestand geleverd, dan
+            kun je de koop niet meer herroepen.
+          </p>
+          <p>
+            <strong>Niet tevreden? Toch je geld terug.</strong> Los van het bovenstaande geef ik je vrijwillig
+            veertien dagen de tijd: mail me binnen veertien dagen na je aankoop en je krijgt je geld terug. Je
+            hoeft niet uit te leggen waarom. Dit is een eigen toezegging, geen wettelijke verplichting, en ik
+            kan hem voor toekomstige verkopen intrekken.
+          </p>
+          <p>
+            <strong>Wat je met het bestand mag doen.</strong> Je koopt één exemplaar voor jezelf, of om cadeau te
+            geven aan één persoon. Je mag het uitprinten en op je eigen apparaten zetten zo vaak je wilt. Je mag
+            het niet doorverkopen, openbaar maken of verspreiden, en niet uploaden naar een plek waar anderen
+            het kunnen downloaden.
+          </p>
+          <p>
+            <strong>Geen advies op maat.</strong> De boeken leggen uit en geven voorbeelden. Ze zijn geen
+            financieel, juridisch of medisch advies. Apps van derden, zoals Gemini of ChatGPT, veranderen
+            bovendien snel; ik kan niet garanderen dat elke knop er morgen nog hetzelfde uitziet.
+          </p>
+          <p>
+            <strong>Klacht of probleem.</strong> Werkt iets niet, mail dan naar tibo@umberstudio.nl. Ik reageer
+            binnen twee werkdagen. Komen we er samen niet uit, dan kun je als consument ook terecht bij de
+            Europese geschillencommissie via ec.europa.eu/consumers/odr.
           </p>
         </div>
       </section>

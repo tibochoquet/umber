@@ -48,3 +48,10 @@ next-env.d.ts
 # scripts/build-studies.mjs processes the referenced subset into
 # /public/studies/, which is what actually ships.
 /public/umberbank/
+
+# The book itself is never in the repo and never under /public: it is
+# uploaded to a private Vercel Blob store (scripts/shop/upload-book.mjs)
+# and streamed by /api/download. Only the rendered sample pages and the
+# free 17-page excerpt ship.
+/private/
+.env.local

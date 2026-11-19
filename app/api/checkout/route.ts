@@ -35,6 +35,26 @@ export async function POST(request: Request) {
       mode: "payment",
       allowed_payment_method_types: ["ideal", "card"],
       locale: "nl",
+      // The Stripe account is shared with another shop, so by default
+      // its name and logo would sit above an Umber book. These settings
+      // dress this one session instead, leaving the other shop's own
+      // checkout untouched. The colours and face are the shop pages'
+      // own (--color-shop-bg, --color-shop-heading, Inter).
+      //
+      // The logo is a Stripe File, uploaded by scripts/shop/upload-logo.mjs,
+      // and file ids do not cross between test and live mode: without
+      // the variable the account's own logo is shown, which is wrong
+      // but not broken, so this never fails a sale over a missing id.
+      branding_settings: {
+        display_name: "Umber Studio",
+        background_color: "#fdfaf3",
+        button_color: "#0b4f6c",
+        font_family: "inter",
+        border_style: "rectangular",
+        ...(process.env.STRIPE_BRAND_LOGO_FILE
+          ? { logo: { type: "file" as const, file: process.env.STRIPE_BRAND_LOGO_FILE } }
+          : {}),
+      },
       // The buyer's address is how the download link reaches them, so it
       // is collected by Stripe rather than asked for twice.
       customer_creation: "always",

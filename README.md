@@ -128,6 +128,9 @@ node --env-file=.env.local scripts/shop/upload-book.mjs \
 # Een hele testaankoop: betalen, webhook, download
 node --env-file=.env.local scripts/shop/testkoop.mjs
 
+# Het Umber-logo naar Stripe (één keer per modus: test en live)
+node --env-file=.env.local scripts/shop/upload-logo.mjs
+
 # Stripe afmaken: webhook aanmaken en de signing secret tonen
 node --env-file=.env.local scripts/shop/setup-stripe.mjs
 
@@ -156,6 +159,7 @@ Dit is op 19 november 2026 vanaf de CLI gedaan; je hoeft er niets meer aan te do
 | `STRIPE_WEBHOOK_SECRET` | Production, Preview, Development | gezet als *sensitive* |
 | `RESEND_API_KEY` | Production, Preview, Development | gezet als *sensitive* |
 | Stripe-webhook | `we_1UdVJs82FwgME8uz3Hg7dTh6` | testmodus, `https://umberstudio.nl/api/stripe/webhook`, alleen `checkout.session.completed` |
+| `STRIPE_BRAND_LOGO_FILE` | Production, Preview, Development | `file_1UdZLW82FwgME8uz77SHXfei` — het Umber-logo op de afrekenpagina (testmodus) |
 
 ## Wat er nog van jou nodig is
 
@@ -179,14 +183,31 @@ Twee manieren:
 De records (DKIM, SPF, MX, DMARC) zet je bij **TransIP → Domeinen →
 umberstudio.nl → DNS**. Dat deel kan ik niet voor je doen.
 
-### 2. Welk Stripe-account?
+### 2. Het Stripe-account blijft gedeeld
 
-De sleutel die nu in gebruik is hoort bij het account **Daily Pet
-Goods** (`acct_1U91Yr82FwgME8uz`). De afrekenpagina toont dus dat logo en
-die naam boven een Umber-boek, en de omzet loopt via die administratie.
-Werkt voor de test; voor de verkoop wil je waarschijnlijk óf een eigen
-Stripe-account voor Umber, óf in Stripe → Settings → Branding een
-losse weergave. Zeg wat je wilt, dan pas ik het aan.
+De sleutel hoort bij het account **Daily Pet Goods**
+(`acct_1U91Yr82FwgME8uz`), en dat blijft zo. De afrekenpagina van *deze*
+shop is per bestelling aangekleed als Umber — eigen logo, de cremekleur
+en de donkerblauwe knop van de shop-pagina's, en Inter als letter. De
+afrekenpagina van Daily Pet Goods verandert daar niets van: dit staat op
+de sessie, niet op het account.
+
+Wat er níét mee verandert: de bon van Stripe, de tenaamstelling op het
+bankafschrift en de administratie blijven Daily Pet Goods. Dat kan
+alleen met een eigen Stripe-account.
+
+Het logo is geen los bestand maar wordt gelezen uit
+`components/ui/LogoLockupHorizontal.tsx`, zodat het niet kan afwijken
+van de site. Bij livegang moet het één keer opnieuw worden geüpload,
+omdat bestands-id's niet tussen test- en live-modus werken:
+
+```bash
+node --env-file=.env.local scripts/shop/upload-logo.mjs
+```
+
+Zet de `file_…` die eruit komt als `STRIPE_BRAND_LOGO_FILE` in Vercel.
+Staat die variabele er niet, dan toont Stripe gewoon het logo van het
+account — lelijk, maar het blokkeert geen verkoop.
 
 ### 3. Live gaan (jij, niet ik)
 

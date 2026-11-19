@@ -51,6 +51,15 @@ export async function sendBuyerEmail(opts: {
   title: string;
   downloadUrl: string;
   subjectPrefix?: string;
+  /**
+   * Same key, same mail, once. Resend keeps a sent message under this
+   * key and replays it instead of sending again, which is the only
+   * guarantee that survives a webhook retry arriving before the ledger
+   * can be read back. The caller passes something per order; "Link
+   * kwijt?" passes nothing, because asking twice there means wanting a
+   * second mail.
+   */
+  idempotencyKey?: string;
 }): Promise<void> {
   const supportEmail = env.ownerEmail();
   const { error } = await resend().emails.send({
@@ -60,7 +69,7 @@ export async function sendBuyerEmail(opts: {
     subject: `${opts.subjectPrefix ?? ""}${opts.title} — je download staat klaar`,
     html: buyerHtml({ title: opts.title, downloadUrl: opts.downloadUrl, supportEmail }),
     text: buyerText({ title: opts.title, downloadUrl: opts.downloadUrl, supportEmail }),
-  });
+  }, opts.idempotencyKey ? { idempotencyKey: opts.idempotencyKey } : undefined);
 
   // The Resend SDK reports a refusal in its return value instead of
   // throwing, so without this a rejected mail — an unverified domain, a
@@ -91,7 +100,7 @@ export async function sendOwnerNotification(opts: {
     to: [env.ownerEmail()],
     subject: `Verkocht: ${opts.title} (${opts.amountLabel})`,
     text: lines.join("\n"),
-  });
+  }, { idempotencyKey: `verkoop-${opts.sessionId}` });
 
   if (error) throw new Error(`Resend weigerde de verkoopmelding: ${error.name} — ${error.message}`);
 }

@@ -160,30 +160,11 @@ Dit is op 19 november 2026 vanaf de CLI gedaan; je hoeft er niets meer aan te do
 | `RESEND_API_KEY` | Production, Preview, Development | gezet als *sensitive* |
 | Stripe-webhook | `we_1UdVJs82FwgME8uz3Hg7dTh6` | testmodus, `https://umberstudio.nl/api/stripe/webhook`, alleen `checkout.session.completed` |
 | `STRIPE_BRAND_LOGO_FILE` | Production, Preview, Development | `file_1UdZLW82FwgME8uz77SHXfei` — het Umber-logo op de afrekenpagina (testmodus) |
+| Maildomein | Resend, `umberstudio.nl` | geverifieerd (DKIM-TXT + twee CNAME's), verzenden staat aan |
 
 ## Wat er nog van jou nodig is
 
-### 1. Het maildomein verifiëren (dit blokkeert de levering)
-
-`umberstudio.nl` staat nog niet in Resend, dus Resend weigert elke mail
-van `boeken@umberstudio.nl`. De webhook meldt dat eerlijk met een 500 en
-Stripe blijft het proberen, dus zodra dit klaar is wordt een bestelling
-die al betaald was alsnog geleverd.
-
-De meegeleverde API-sleutel heeft alleen *sending access*, en dat is
-precies goed voor de site, maar daarmee kun je geen domein toevoegen.
-Twee manieren:
-
-- **Zelf:** resend.com/domains → **Add Domain** → `umberstudio.nl` →
-  regio **EU (Ireland)**. Resend toont dan de DNS-records.
-- **Of:** maak in Resend een tweede sleutel met **Full access**, geef die
-  aan mij, dan draai ik `scripts/shop/setup-resend.mjs` en krijg je de
-  records in één tabel. Daarna mag die sleutel weer weg.
-
-De records (DKIM, SPF, MX, DMARC) zet je bij **TransIP → Domeinen →
-umberstudio.nl → DNS**. Dat deel kan ik niet voor je doen.
-
-### 2. Het Stripe-account blijft gedeeld
+### 1. Het Stripe-account blijft gedeeld
 
 De sleutel hoort bij het account **Daily Pet Goods**
 (`acct_1U91Yr82FwgME8uz`), en dat blijft zo. De afrekenpagina van *deze*
@@ -209,7 +190,7 @@ Zet de `file_…` die eruit komt als `STRIPE_BRAND_LOGO_FILE` in Vercel.
 Staat die variabele er niet, dan toont Stripe gewoon het logo van het
 account — lelijk, maar het blokkeert geen verkoop.
 
-### 3. Live gaan (jij, niet ik)
+### 2. Live gaan (jij, niet ik)
 
 De live-sleutels zet je zelf. Let op: een webhook-endpoint uit testmodus
 werkt niet in live-modus. Zet in Stripe de schakelaar op **live**, maak
@@ -228,7 +209,7 @@ done
 Het `< /dev/null` moet erbij: zonder dat blijft `vercel env add` op
 invoer wachten en loopt het commando vast.
 
-### 4. Teksten om na te lopen
+### 3. Teksten om na te lopen
 
 - **"Wie dit boek maakte"** (`app/shop/[slug]/page.tsx`, sectie 10) —
   geschreven op alleen de feiten die je gaf: Tibo, Umber Studio, werkt
@@ -241,7 +222,7 @@ invoer wachten en loopt het commando vast.
 - **Reviews:** `reviews: []` in `content/products.ts`. De sectie
   verschijnt pas als er een echte in staat. Er is niets verzonnen.
 
-### 5. Pas als de rest werkt: e-mailadres in de voettekst
+### 4. Pas als de rest werkt: e-mailadres in de voettekst
 
 `SHOP_STAMP_PDF=1` zet het e-mailadres van de koper klein onderaan elke
 pagina van het geleverde bestand. Het staat standaard uit, omdat het
@@ -249,7 +230,7 @@ betekent dat de hele 8 MB door de functie gaat in plaats van te streamen.
 Zet het pas aan als de rest van de keten loopt, en controleer daarna één
 echte download.
 
-### 6. Eventuele sfeerfoto
+### 5. Eventuele sfeerfoto
 
 In `BookMockup.tsx` staat de omslag met twee echte binnenpagina's
 erachter, helemaal in CSS — geen gegenereerd beeld. Wil je er een foto
@@ -281,10 +262,20 @@ daarna het boek op.
 Daarnaast draaien de 17 controles in `scripts/shop/check.mjs` groen, nu
 tegen het echte Stripe-account.
 
-**Wat nog niet kán:** de mail. Resend weigert te verzenden tot
-`umberstudio.nl` geverifieerd is; dat is punt 1 hierboven. Draai daarna
-`testkoop.mjs` nog een keer — stap 3 hoort dan 200 te geven in plaats
-van 500, en er hoort een mail in je bus te liggen.
+Ook de mail is echt verstuurd, nadat het domein geverifieerd werd: de
+webhook antwoordt 200 met `delivered`, en een tweede keer hetzelfde
+event met `duplicate`.
+
+Eén ding is onderweg stukgegaan en weer gerepareerd. Het logboek bleek
+vlak na het schrijven niet altijd meteen terug te lezen: een herhaling
+die een seconde later binnenkwam zag de bestelling nog als
+"niet-gemaild" en stuurde een tweede mail. Daarom draagt de mail aan de
+koper nu een idempotentiesleutel (`boek-<sessie>`), en is de
+downloadlink per bestelling vast — geteld vanaf het moment van
+bestellen, niet vanaf de poging — zodat elke herhaling exact dezelfde
+mail is. Resend stuurt die dan één keer en geeft daarna hetzelfde
+bericht-id terug. Nagemeten: twee verzendingen met dezelfde sleutel
+leveren hetzelfde id op, dus één mail.
 
 ## Bekend probleem buiten de shop
 

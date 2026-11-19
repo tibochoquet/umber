@@ -52,6 +52,7 @@ await form.fill("#payment-cvcInput", "123");
 await form.fill("#payment-nameInput", "Test Koper");
 const consent = form.locator("#paymentForm-termsOfServiceConsentInput");
 await consent.click({ force: true });
+await page.waitForTimeout(1000);
 console.log(`   voorwaarden aangevinkt: ${await consent.isChecked()}`);
 await form.getByRole("button", { name: /Betalen/i }).first().click();
 await page.waitForTimeout(15000);
@@ -59,6 +60,7 @@ await browser.close();
 
 const session = await stripe.checkout.sessions.retrieve(sessionId);
 console.log(`2. betaald: ${session.payment_status} | ${(session.amount_total / 100).toFixed(2)} ${session.currency.toUpperCase()} | ${session.customer_details?.email}`);
+console.log(`   afstand herroepingsrecht vastgelegd: ${session.consent?.terms_of_service ?? "niet"}`);
 if (session.payment_status !== "paid") process.exit(1);
 
 // 3 — Stripe's own event, signed here because Stripe can only post to

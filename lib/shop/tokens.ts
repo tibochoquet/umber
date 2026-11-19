@@ -27,11 +27,24 @@ function sign(payload: string): string {
   return b64url(createHmac("sha256", env.downloadSecret()).update(payload).digest());
 }
 
-export function createDownloadToken(sessionId: string, productSlug: string, ttlDays = TTL_DAYS): string {
+/**
+ * `issuedAt` (epoch seconds) is what the sixty days are counted from.
+ * The webhook passes the Checkout session's own creation time, which
+ * makes the token byte-for-byte identical on every retry — that is what
+ * lets the buyer's mail carry an idempotency key, so a second attempt
+ * cannot become a second mail. Left out, it counts from now, which is
+ * what "Link kwijt?" wants: a fresh sixty days each time it is asked.
+ */
+export function createDownloadToken(
+  sessionId: string,
+  productSlug: string,
+  ttlDays = TTL_DAYS,
+  issuedAt = Math.floor(Date.now() / 1000),
+): string {
   const claim: DownloadClaim = {
     s: sessionId,
     p: productSlug,
-    e: Math.floor(Date.now() / 1000) + ttlDays * 24 * 60 * 60,
+    e: issuedAt + ttlDays * 24 * 60 * 60,
   };
   const payload = b64url(Buffer.from(JSON.stringify(claim)));
   return `${payload}.${sign(payload)}`;

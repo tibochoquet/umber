@@ -6,7 +6,7 @@ import { sendBuyerEmail, sendOwnerNotification } from "../../../../lib/shop/mail
 import { formatPrice } from "../../../../lib/shop/pricing";
 import { markMailed, readOrder, recordOrder } from "../../../../lib/shop/storage";
 import { stripe } from "../../../../lib/shop/stripe";
-import { createDownloadToken } from "../../../../lib/shop/tokens";
+import { createDownloadToken, DOWNLOAD_TTL_DAYS } from "../../../../lib/shop/tokens";
 import { SITE_URL } from "../../../../lib/site-url";
 
 export const runtime = "nodejs";
@@ -104,12 +104,20 @@ export async function POST(request: Request) {
     }
 
     const origin = process.env.NEXT_PUBLIC_SITE_URL ?? SITE_URL;
-    const downloadUrl = `${origin}/api/download/${createDownloadToken(session.id, product.slug)}`;
+    // Counted from the order, not from this attempt, so every retry
+    // builds the same link — see the note on the idempotency key below.
+    const token = createDownloadToken(session.id, product.slug, DOWNLOAD_TTL_DAYS, session.created);
 
+    // The ledger above is the first guard against a double delivery, but
+    // it can only be as good as the moment it is read: a retry landing a
+    // second after the stamp was written has been seen to read the entry
+    // as it was before. The idempotency key closes that door at Resend's
+    // end — same order, same mail, sent once, however often this runs.
     await sendBuyerEmail({
       to: giftEmail ? [email, giftEmail] : [email],
       title: product.title,
-      downloadUrl,
+      downloadUrl: `${origin}/api/download/${token}`,
+      idempotencyKey: `boek-${session.id}`,
     });
 
     // Only now is the order done. If this stamp itself fails, a retry

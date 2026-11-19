@@ -272,12 +272,6 @@ export default function VoorwaardenPage() {
             kun je de koop niet meer herroepen.
           </p>
           <p>
-            <strong>Niet tevreden? Toch je geld terug.</strong> Los van het bovenstaande geef ik je vrijwillig
-            veertien dagen de tijd: mail me binnen veertien dagen na je aankoop en je krijgt je geld terug. Je
-            hoeft niet uit te leggen waarom. Dit is een eigen toezegging, geen wettelijke verplichting, en ik
-            kan hem voor toekomstige verkopen intrekken.
-          </p>
-          <p>
             <strong>Wat je met het bestand mag doen.</strong> Je koopt één exemplaar voor jezelf, of om cadeau te
             geven aan één persoon. Je mag het uitprinten en op je eigen apparaten zetten zo vaak je wilt. Je mag
             het niet doorverkopen, openbaar maken of verspreiden, en niet uploaden naar een plek waar anderen

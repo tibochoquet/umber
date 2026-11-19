@@ -203,7 +203,7 @@ export const products: Product[] = [
       {
         question: "Wat als het me niet lukt?",
         answer:
-          "Mail me. Achterin het boek staat ook een hoofdstuk 'Als het niet lukt' met de meest voorkomende problemen. En lukt het echt niet? Dan krijg je binnen 14 dagen je geld terug.",
+          "Mail me, dan kijken we er samen naar. Achterin het boek staat ook een hoofdstuk 'Als het niet lukt' met de meest voorkomende problemen en hoe je ze oplost.",
       },
       {
         question: "Kan ik het cadeau geven?",

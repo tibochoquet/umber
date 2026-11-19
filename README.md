@@ -54,11 +54,6 @@ npm run lint     # ESLint
   Vul hier nooit een placeholder-asset met zichtbare tekst in — dat leest
   als een bug.
 - **Social-links** — `lib/data/site.ts` → `socials` wijst nog naar `#`.
-- **Contactformulier** — `components/sections/Contact.tsx` doet bewust
-  niets met de ingevulde gegevens (`event.preventDefault()` + een
-  `// TODO:`-comment). Koppel dit aan een echte verzendservice (bv. Resend,
-  Web3Forms, of een eigen API-route) voordat het formulier live gebruikt
-  wordt.
 
 ## Toegankelijkheid
 
@@ -130,59 +125,101 @@ node scripts/book/make-sample.mjs private/book/gewoon-beginnen-met-ai.pdf \
 node --env-file=.env.local scripts/shop/upload-book.mjs \
   private/book/gewoon-beginnen-met-ai.pdf boeken/gewoon-beginnen-met-ai.pdf
 
+# Stripe afmaken: webhook aanmaken en de signing secret tonen
+node --env-file=.env.local scripts/shop/setup-stripe.mjs
+
+# Resend afmaken: domein registreren en de DNS-records tonen
+node --env-file=.env.local scripts/shop/setup-resend.mjs
+
 # Controles (server moet net opnieuw gestart zijn: de rate limiter onthoudt)
 node --env-file=.env.local scripts/shop/check.mjs
 node scripts/shop/a11y.mjs
 node scripts/shop/lighthouse.mjs http://localhost:3001/shop/gewoon-beginnen-met-ai
 ```
 
-## Wat je zelf moet doen
+## Wat al is ingesteld
 
-### 1. Environment variables (Vercel → Settings → Environment Variables)
+Dit is op 19 november 2026 vanaf de CLI gedaan; je hoeft er niets meer aan te doen.
 
-| Naam | Waar haal je hem | Opmerking |
+| Wat | Waar | Stand |
 | --- | --- | --- |
-| `STRIPE_SECRET_KEY` | Stripe → Developers → API keys | Begin met de **test**-sleutel (`sk_test_…`) |
-| `STRIPE_WEBHOOK_SECRET` | Stripe → Developers → Webhooks | De `whsec_…` van het endpoint hieronder |
-| `DOWNLOAD_SECRET` | zelf maken: `openssl rand -base64 48` | Wijzig je hem, dan verlopen alle bestaande downloadlinks |
-| `BLOB_READ_WRITE_TOKEN` | Vercel → Storage → Blob → maak een store | Zet dezelfde waarde lokaal in `.env.local` om te kunnen uploaden |
-| `RESEND_API_KEY` | Resend → API Keys | |
-| `SHOP_MAIL_FROM` | bijv. `Umber <boeken@umberstudio.nl>` | Moet op een in Resend geverifieerd domein staan |
-| `SHOP_OWNER_EMAIL` | `tibo@umberstudio.nl` | Hier komt de verkoopmelding binnen |
-| `SHOP_STAMP_PDF` | `1` of leeg laten | Zie punt 6 |
+| Blob-store `umber-shop` (private, regio iad1) | Vercel → Storage | gemaakt en aan het project `umber` gekoppeld |
+| `BLOB_READ_WRITE_TOKEN` | Production, Preview, Development | gezet |
+| `DOWNLOAD_SECRET` | Production, Preview, Development | gezet als *sensitive*, 48 willekeurige bytes |
+| `SHOP_MAIL_FROM` | Production, Preview, Development | `Umber <boeken@umberstudio.nl>` |
+| `SHOP_OWNER_EMAIL` | Production, Preview, Development | `tibo@umberstudio.nl` |
+| Het boek | blob-key `boeken/gewoon-beginnen-met-ai.pdf` | geüpload, 8.656.813 bytes, privé — de blob-URL zelf geeft 403 |
 
-### 2. Stripe-webhook aanmaken
+## Wat er nog van jou nodig is
 
-Stripe → Developers → Webhooks → **Add endpoint**:
+Twee sleutels. Zet ze in `.env.local` en de twee setup-scripts doen de rest.
 
-- **URL:** `https://umberstudio.nl/api/stripe/webhook`
-- **Events:** alleen `checkout.session.completed`
-- Kopieer daarna de signing secret (`whsec_…`) naar `STRIPE_WEBHOOK_SECRET`.
+### 1. Stripe-testsleutel
 
-Lokaal testen kan met de Stripe CLI:
-`stripe listen --forward-to localhost:3000/api/stripe/webhook`
+Stripe Dashboard → zet de schakelaar linksboven op **Test mode** →
+Developers → API keys → kopieer de **Secret key** (`sk_test_…`). In
+`.env.local`:
 
-### 3. DNS bij TransIP (voor Resend)
+```
+STRIPE_SECRET_KEY=sk_test_…
+```
 
-Resend geeft je de exacte waarden; dit zijn de records die je nodig hebt.
-Zet ze bij TransIP onder **Domeinen → umberstudio.nl → DNS**:
+Dan:
 
-| Type | Naam | Waarde |
-| --- | --- | --- |
-| TXT | `resend._domainkey` | de DKIM-sleutel die Resend toont (één lange `p=…`-regel) |
-| TXT | `send` | `v=spf1 include:amazonses.com ~all` |
-| MX | `send` | `feedback-smtp.eu-west-1.amazonses.com` (prioriteit 10) |
-| TXT | `_dmarc` | `v=DMARC1; p=none; rua=mailto:tibo@umberstudio.nl` |
+```bash
+node --env-file=.env.local scripts/shop/setup-stripe.mjs
+```
 
-Kies in Resend de **EU-regio**, dan blijft de mailafhandeling binnen de
-EU. Wacht tot Resend alle records op "verified" zet voordat je live gaat.
+Dat script weigert een live-sleutel, zegt of iDEAL en kaart aanstaan,
+maakt het webhook-endpoint voor alleen `checkout.session.completed` aan
+en print de `whsec_…` die je als `STRIPE_WEBHOOK_SECRET` nodig hebt.
 
-### 4. Het boek uploaden
+### 2. Resend-API-sleutel
 
-De PDF staat lokaal in `private/` (gitignored). Zet
-`BLOB_READ_WRITE_TOKEN` in `.env.local` en draai het upload-script uit de
-lijst hierboven. Zonder die stap geeft de downloadlink netjes "Het
-bestand staat er nog niet".
+Resend → API Keys → **Create API key** (rechten: *Sending access*) →
+kopieer `re_…`. In `.env.local`:
+
+```
+RESEND_API_KEY=re_…
+```
+
+Dan:
+
+```bash
+node --env-file=.env.local scripts/shop/setup-resend.mjs
+```
+
+Dat registreert `umberstudio.nl` in de EU-regio en print de DNS-records
+die bij TransIP moeten (Domeinen → umberstudio.nl → DNS). Draai het
+script nog een keer nadat je ze hebt toegevoegd; dan controleert het of
+alles op *verified* staat.
+
+### 3. De twee sleutels ook naar Vercel
+
+Als de scripts klaar zijn staan `STRIPE_SECRET_KEY`,
+`STRIPE_WEBHOOK_SECRET` en `RESEND_API_KEY` alleen nog lokaal. Naar
+Vercel, voor alle drie de omgevingen:
+
+```bash
+V=~/vercel-cli/node_modules/.bin/vercel
+for e in production preview development; do
+  $V env add STRIPE_SECRET_KEY     $e --value "sk_test_…" --sensitive --force --non-interactive < /dev/null
+  $V env add STRIPE_WEBHOOK_SECRET $e --value "whsec_…"   --sensitive --force --non-interactive < /dev/null
+  $V env add RESEND_API_KEY        $e --value "re_…"      --sensitive --force --non-interactive < /dev/null
+done
+```
+
+Het `< /dev/null` moet erbij: zonder dat blijft `vercel env add` op
+invoer wachten en loopt het commando vast.
+
+### 4. Live gaan (jij, niet ik)
+
+De live-sleutels zet je zelf. Let op: een webhook-endpoint uit testmodus
+werkt niet in live-modus. Zet in Stripe de schakelaar op **live**, maak
+daar hetzelfde endpoint nog een keer aan
+(`https://umberstudio.nl/api/stripe/webhook`, alleen
+`checkout.session.completed`) en vervang de drie sleutels hierboven door
+hun live-versies.
 
 ### 5. Teksten om na te lopen
 

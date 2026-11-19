@@ -275,24 +275,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
 
-        {/* 9 — Garantie */}
-        <section className={SECTION} aria-labelledby="garantie">
-          <div className="border-l-4 border-shop-yellow bg-shop-surface p-6 sm:p-8">
-            <h2 id="garantie" className={H2}>
-              Niet tevreden? Geld terug
-            </h2>
-            <p className="mt-3 max-w-xl text-shop-body text-shop-muted">
-              Mail me binnen 14 dagen en je krijgt je geld terug. Je hoeft niet uit te leggen waarom. Dit doe ik
-              vrijwillig, naast de wettelijke regels die in de{" "}
-              <Link href="/voorwaarden" className="text-shop-heading underline underline-offset-4">
-                algemene voorwaarden
-              </Link>{" "}
-              staan.
-            </p>
-          </div>
-        </section>
-
-        {/* 10 — Over de maker. Elke zin hier is door Tibo na te kijken,
+        {/* 9 — Over de maker. Elke zin hier is door Tibo na te kijken,
             zie README ("Teksten om na te lopen"). */}
         <section className={SECTION} aria-labelledby="over-de-maker">
           <h2 id="over-de-maker" className={H2}>
@@ -310,10 +293,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
 
-        {/* 11 — Reviews. Verschijnt pas als er echte reviews zijn. */}
+        {/* 10 — Reviews. Verschijnt pas als er echte reviews zijn. */}
         <Reviews reviews={product.reviews} />
 
-        {/* 12 — Tweede koopknop */}
+        {/* 11 — Tweede koopknop */}
         <section className={SECTION} aria-labelledby="koop">
           <h2 id="koop" className={H2}>
             Gewoon beginnen

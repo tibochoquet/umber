@@ -23,7 +23,7 @@ function buyerHtml(opts: { title: string; downloadUrl: string; supportEmail: str
     <p style="margin:0 0 20px;font-size:18px;line-height:1.6">Deze link blijft ${DOWNLOAD_TTL_DAYS} dagen werken, dus je kunt het boek later nog een keer ophalen. Bewaar deze mail.</p>
     <p style="margin:0 0 20px;font-size:18px;line-height:1.6">Lukt het downloaden niet, of werkt de knop niet? Kopieer dan deze link in je browser:</p>
     <p style="margin:0 0 28px;font-size:15px;line-height:1.5;word-break:break-all;color:#3f5a66">${opts.downloadUrl}</p>
-    <p style="margin:0;font-size:18px;line-height:1.6">Een vraag, of lukt iets niet? Mail me gewoon terug op <a href="mailto:${opts.supportEmail}" style="color:#0b4f6c">${opts.supportEmail}</a>. Niet tevreden? Mail me binnen 14 dagen en je krijgt je geld terug.</p>
+    <p style="margin:0;font-size:18px;line-height:1.6">Een vraag, of lukt iets niet? Mail me gewoon terug op <a href="mailto:${opts.supportEmail}" style="color:#0b4f6c">${opts.supportEmail}</a>.</p>
   </div>
   <p style="max-width:560px;margin:16px auto 0;font-size:13px;line-height:1.5;color:#3f5a66">Umber Studio · Zwembadweg 29, 5491 TE Sint-Oedenrode · KVK 99864819 · BTW NL004426224B17</p>
 </body></html>`;
@@ -41,7 +41,6 @@ function buyerText(opts: { title: string; downloadUrl: string; supportEmail: str
     `Deze link blijft ${DOWNLOAD_TTL_DAYS} dagen werken. Bewaar deze mail.`,
     "",
     `Een vraag, of lukt iets niet? Mail me op ${opts.supportEmail}.`,
-    "Niet tevreden? Mail me binnen 14 dagen en je krijgt je geld terug.",
     "",
     "Umber Studio · Zwembadweg 29, 5491 TE Sint-Oedenrode · KVK 99864819 · BTW NL004426224B17",
   ].join("\n");

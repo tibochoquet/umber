@@ -125,6 +125,9 @@ node scripts/book/make-sample.mjs private/book/gewoon-beginnen-met-ai.pdf \
 node --env-file=.env.local scripts/shop/upload-book.mjs \
   private/book/gewoon-beginnen-met-ai.pdf boeken/gewoon-beginnen-met-ai.pdf
 
+# Een hele testaankoop: betalen, webhook, download
+node --env-file=.env.local scripts/shop/testkoop.mjs
+
 # Stripe afmaken: webhook aanmaken en de signing secret tonen
 node --env-file=.env.local scripts/shop/setup-stripe.mjs
 
@@ -149,79 +152,62 @@ Dit is op 19 november 2026 vanaf de CLI gedaan; je hoeft er niets meer aan te do
 | `SHOP_MAIL_FROM` | Production, Preview, Development | `Umber <boeken@umberstudio.nl>` |
 | `SHOP_OWNER_EMAIL` | Production, Preview, Development | `tibo@umberstudio.nl` |
 | Het boek | blob-key `boeken/gewoon-beginnen-met-ai.pdf` | geüpload, 8.656.813 bytes, privé — de blob-URL zelf geeft 403 |
+| `STRIPE_SECRET_KEY` (test) | Production, Preview, Development | gezet als *sensitive* |
+| `STRIPE_WEBHOOK_SECRET` | Production, Preview, Development | gezet als *sensitive* |
+| `RESEND_API_KEY` | Production, Preview, Development | gezet als *sensitive* |
+| Stripe-webhook | `we_1UdVJs82FwgME8uz3Hg7dTh6` | testmodus, `https://umberstudio.nl/api/stripe/webhook`, alleen `checkout.session.completed` |
 
 ## Wat er nog van jou nodig is
 
-Twee sleutels. Zet ze in `.env.local` en de twee setup-scripts doen de rest.
+### 1. Het maildomein verifiëren (dit blokkeert de levering)
 
-### 1. Stripe-testsleutel
+`umberstudio.nl` staat nog niet in Resend, dus Resend weigert elke mail
+van `boeken@umberstudio.nl`. De webhook meldt dat eerlijk met een 500 en
+Stripe blijft het proberen, dus zodra dit klaar is wordt een bestelling
+die al betaald was alsnog geleverd.
 
-Stripe Dashboard → zet de schakelaar linksboven op **Test mode** →
-Developers → API keys → kopieer de **Secret key** (`sk_test_…`). In
-`.env.local`:
+De meegeleverde API-sleutel heeft alleen *sending access*, en dat is
+precies goed voor de site, maar daarmee kun je geen domein toevoegen.
+Twee manieren:
 
-```
-STRIPE_SECRET_KEY=sk_test_…
-```
+- **Zelf:** resend.com/domains → **Add Domain** → `umberstudio.nl` →
+  regio **EU (Ireland)**. Resend toont dan de DNS-records.
+- **Of:** maak in Resend een tweede sleutel met **Full access**, geef die
+  aan mij, dan draai ik `scripts/shop/setup-resend.mjs` en krijg je de
+  records in één tabel. Daarna mag die sleutel weer weg.
 
-Dan:
+De records (DKIM, SPF, MX, DMARC) zet je bij **TransIP → Domeinen →
+umberstudio.nl → DNS**. Dat deel kan ik niet voor je doen.
 
-```bash
-node --env-file=.env.local scripts/shop/setup-stripe.mjs
-```
+### 2. Welk Stripe-account?
 
-Dat script weigert een live-sleutel, zegt of iDEAL en kaart aanstaan,
-maakt het webhook-endpoint voor alleen `checkout.session.completed` aan
-en print de `whsec_…` die je als `STRIPE_WEBHOOK_SECRET` nodig hebt.
+De sleutel die nu in gebruik is hoort bij het account **Daily Pet
+Goods** (`acct_1U91Yr82FwgME8uz`). De afrekenpagina toont dus dat logo en
+die naam boven een Umber-boek, en de omzet loopt via die administratie.
+Werkt voor de test; voor de verkoop wil je waarschijnlijk óf een eigen
+Stripe-account voor Umber, óf in Stripe → Settings → Branding een
+losse weergave. Zeg wat je wilt, dan pas ik het aan.
 
-### 2. Resend-API-sleutel
+### 3. Live gaan (jij, niet ik)
 
-Resend → API Keys → **Create API key** (rechten: *Sending access*) →
-kopieer `re_…`. In `.env.local`:
-
-```
-RESEND_API_KEY=re_…
-```
-
-Dan:
-
-```bash
-node --env-file=.env.local scripts/shop/setup-resend.mjs
-```
-
-Dat registreert `umberstudio.nl` in de EU-regio en print de DNS-records
-die bij TransIP moeten (Domeinen → umberstudio.nl → DNS). Draai het
-script nog een keer nadat je ze hebt toegevoegd; dan controleert het of
-alles op *verified* staat.
-
-### 3. De twee sleutels ook naar Vercel
-
-Als de scripts klaar zijn staan `STRIPE_SECRET_KEY`,
-`STRIPE_WEBHOOK_SECRET` en `RESEND_API_KEY` alleen nog lokaal. Naar
-Vercel, voor alle drie de omgevingen:
+De live-sleutels zet je zelf. Let op: een webhook-endpoint uit testmodus
+werkt niet in live-modus. Zet in Stripe de schakelaar op **live**, maak
+daar hetzelfde endpoint nog een keer aan
+(`https://umberstudio.nl/api/stripe/webhook`, alleen
+`checkout.session.completed`) en vervang `STRIPE_SECRET_KEY` en
+`STRIPE_WEBHOOK_SECRET` in Vercel door hun live-versies:
 
 ```bash
 V=~/vercel-cli/node_modules/.bin/vercel
 for e in production preview development; do
-  $V env add STRIPE_SECRET_KEY     $e --value "sk_test_…" --sensitive --force --non-interactive < /dev/null
-  $V env add STRIPE_WEBHOOK_SECRET $e --value "whsec_…"   --sensitive --force --non-interactive < /dev/null
-  $V env add RESEND_API_KEY        $e --value "re_…"      --sensitive --force --non-interactive < /dev/null
+  $V env add STRIPE_SECRET_KEY $e --value "sk_live_…" --sensitive --force --non-interactive < /dev/null
 done
 ```
 
 Het `< /dev/null` moet erbij: zonder dat blijft `vercel env add` op
 invoer wachten en loopt het commando vast.
 
-### 4. Live gaan (jij, niet ik)
-
-De live-sleutels zet je zelf. Let op: een webhook-endpoint uit testmodus
-werkt niet in live-modus. Zet in Stripe de schakelaar op **live**, maak
-daar hetzelfde endpoint nog een keer aan
-(`https://umberstudio.nl/api/stripe/webhook`, alleen
-`checkout.session.completed`) en vervang de drie sleutels hierboven door
-hun live-versies.
-
-### 5. Teksten om na te lopen
+### 4. Teksten om na te lopen
 
 - **"Wie dit boek maakte"** (`app/shop/[slug]/page.tsx`, sectie 10) —
   geschreven op alleen de feiten die je gaf: Tibo, Umber Studio, werkt
@@ -234,7 +220,7 @@ hun live-versies.
 - **Reviews:** `reviews: []` in `content/products.ts`. De sectie
   verschijnt pas als er een echte in staat. Er is niets verzonnen.
 
-### 6. Pas als de rest werkt: e-mailadres in de voettekst
+### 5. Pas als de rest werkt: e-mailadres in de voettekst
 
 `SHOP_STAMP_PDF=1` zet het e-mailadres van de koper klein onderaan elke
 pagina van het geleverde bestand. Het staat standaard uit, omdat het
@@ -242,27 +228,42 @@ betekent dat de hele 8 MB door de functie gaat in plaats van te streamen.
 Zet het pas aan als de rest van de keten loopt, en controleer daarna één
 echte download.
 
-### 7. Eventuele sfeerfoto
+### 6. Eventuele sfeerfoto
 
 In `BookMockup.tsx` staat de omslag met twee echte binnenpagina's
 erachter, helemaal in CSS — geen gegenereerd beeld. Wil je er een foto
 bij van iemand die het boek leest, dan is de plek ernaast in de hero
 (`app/shop/[slug]/page.tsx`, de rechterkolom) daarvoor bedoeld.
 
-## Wat ik niet heb kunnen testen
+## Wat er echt doorlopen is
 
-Zonder jouw Stripe- en Resend-sleutels kon de echte keten niet lopen.
-Wat wél is gecontroleerd staat in `scripts/shop/check.mjs` (17 van de 17
-groen), inclusief: een vervalste webhook-handtekening wordt geweigerd,
-een geldig ondertekende wordt geaccepteerd, een verzonnen of verlopen
-downloadtoken wordt geweigerd, een geldig ondertekend token levert nog
-steeds niets uit zonder betaalde Stripe-sessie, het hele boek is nergens
-onder `/public` te vinden, en "Link kwijt?" antwoordt voor elk adres
-hetzelfde.
+Met de testsleutels is op 19 november 2026 een hele aankoop gedaan, geen
+simulatie: `scripts/shop/testkoop.mjs` maakt een sessie, betaalt hem met
+kaart 4242 in een echte browser op Stripe's eigen pagina, stuurt Stripe's
+eigen `checkout.session.completed` ondertekend naar de webhook en haalt
+daarna het boek op.
 
-**Zelf nog doorlopen in testmodus** (Stripe-testkaart `4242 4242 4242
-4242`, of iDEAL in testmodus): afrekenen → webhook → mail → download →
-"Link kwijt?" → het gratis voorbeeld.
+- de afrekenpagina toont € 19,95, iDEAL en kaart, en het verplichte
+  vinkje over het herroepingsrecht;
+- een prijs uit de browser (`priceCents: 1`) wordt genegeerd — Stripe
+  rekent 1995 cent af;
+- de sessie komt terug als `paid`, met klant en e-mailadres;
+- de webhook levert één keer, en een tweede keer hetzelfde event is een
+  herhaling, geen tweede levering;
+- `/api/download/<token>` geeft voor die betaalde sessie 8.656.813 bytes
+  `application/pdf` terug, en de blob-URL zelf blijft 403;
+- de bedankpagina controleert de sessie bij Stripe en toont pas daarna
+  een downloadknop;
+- "Link kwijt?" antwoordt voor elk adres hetzelfde, en logt een
+  mislukte verzending alleen server-side.
+
+Daarnaast draaien de 17 controles in `scripts/shop/check.mjs` groen, nu
+tegen het echte Stripe-account.
+
+**Wat nog niet kán:** de mail. Resend weigert te verzenden tot
+`umberstudio.nl` geverifieerd is; dat is punt 1 hierboven. Draai daarna
+`testkoop.mjs` nog een keer — stap 3 hoort dan 200 te geven in plaats
+van 500, en er hoort een mail in je bus te liggen.
 
 ## Bekend probleem buiten de shop
 

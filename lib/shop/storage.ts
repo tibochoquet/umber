@@ -1,4 +1,4 @@
-import { get, head, put } from "@vercel/blob";
+import { get, put } from "@vercel/blob";
 import { env } from "./env";
 
 /**
@@ -41,18 +41,28 @@ export interface OrderRecord {
   amountCents: number;
   currency: string;
   createdAt: string;
+  /**
+   * When the buyer's mail actually went out, or null while it hasn't.
+   * This is the difference between "we know about this order" and "the
+   * buyer has their book", and the webhook needs both: the first makes
+   * retries safe, the second decides whether a retry should try the
+   * mail again. Written as null first, filled in after Resend accepts.
+   */
+  mailedAt: string | null;
 }
 
 const orderKey = (sessionId: string) => `orders/${sessionId}.json`;
 
-/** True if this session has already been delivered. */
-export async function alreadyDelivered(sessionId: string): Promise<boolean> {
+/** The ledger entry for a session, or null if there is none. */
+export async function readOrder(sessionId: string): Promise<OrderRecord | null> {
   try {
-    await head(orderKey(sessionId), { token: env.blobToken() });
-    return true;
+    const result = await get(orderKey(sessionId), { access: "private", token: env.blobToken() });
+    if (!result || result.statusCode !== 200) return null;
+    return JSON.parse(await new Response(result.stream).text()) as OrderRecord;
   } catch {
-    // head() throws BlobNotFoundError when there is no such object.
-    return false;
+    // Throws BlobNotFoundError when there is no such object, which is
+    // the ordinary case for a first delivery.
+    return null;
   }
 }
 
@@ -67,4 +77,15 @@ export async function recordOrder(order: OrderRecord): Promise<void> {
     addRandomSuffix: false,
     allowOverwrite: true,
   });
+}
+
+/**
+ * Stamps the moment the buyer's mail was accepted by Resend. Called
+ * after the send, never before: an order whose mail hasn't gone out
+ * must stay re-sendable on Stripe's next retry.
+ */
+export async function markMailed(sessionId: string): Promise<void> {
+  const order = await readOrder(sessionId);
+  if (!order) return;
+  await recordOrder({ ...order, mailedAt: new Date().toISOString() });
 }

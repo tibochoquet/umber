@@ -53,7 +53,7 @@ export async function sendBuyerEmail(opts: {
   subjectPrefix?: string;
 }): Promise<void> {
   const supportEmail = env.ownerEmail();
-  await resend().emails.send({
+  const { error } = await resend().emails.send({
     from: env.mailFrom(),
     to: opts.to,
     replyTo: supportEmail,
@@ -61,6 +61,14 @@ export async function sendBuyerEmail(opts: {
     html: buyerHtml({ title: opts.title, downloadUrl: opts.downloadUrl, supportEmail }),
     text: buyerText({ title: opts.title, downloadUrl: opts.downloadUrl, supportEmail }),
   });
+
+  // The Resend SDK reports a refusal in its return value instead of
+  // throwing, so without this a rejected mail — an unverified domain, a
+  // bad key, a rate limit — would look exactly like a delivered one and
+  // the webhook would mark the order done with nothing sent. Throwing
+  // puts it back in the caller's hands: the webhook answers 500, Stripe
+  // retries, and the retry sends the mail that never went out.
+  if (error) throw new Error(`Resend weigerde de mail aan de koper: ${error.name} — ${error.message}`);
 }
 
 export async function sendOwnerNotification(opts: {
@@ -78,10 +86,12 @@ export async function sendOwnerNotification(opts: {
     `Stripe-sessie: ${opts.sessionId}`,
   ].filter(Boolean) as string[];
 
-  await resend().emails.send({
+  const { error } = await resend().emails.send({
     from: env.mailFrom(),
     to: [env.ownerEmail()],
     subject: `Verkocht: ${opts.title} (${opts.amountLabel})`,
     text: lines.join("\n"),
   });
+
+  if (error) throw new Error(`Resend weigerde de verkoopmelding: ${error.name} — ${error.message}`);
 }

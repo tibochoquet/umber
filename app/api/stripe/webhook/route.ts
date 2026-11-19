@@ -4,7 +4,7 @@ import { getProduct } from "../../../../content/products";
 import { env } from "../../../../lib/shop/env";
 import { sendBuyerEmail, sendOwnerNotification } from "../../../../lib/shop/mail";
 import { formatPrice } from "../../../../lib/shop/pricing";
-import { alreadyDelivered, recordOrder } from "../../../../lib/shop/storage";
+import { markMailed, readOrder, recordOrder } from "../../../../lib/shop/storage";
 import { stripe } from "../../../../lib/shop/stripe";
 import { createDownloadToken } from "../../../../lib/shop/tokens";
 import { SITE_URL } from "../../../../lib/site-url";
@@ -19,10 +19,17 @@ export const dynamic = "force-dynamic";
  *
  * A successful redirect back to /shop/bedankt proves nothing — a visitor
  * can type that URL. Delivery hangs entirely off this webhook, after the
- * signature has been checked, and happens exactly once per session: the
- * ledger entry is written first and checked before any mail goes out, so
- * Stripe's retries (which are guaranteed, and normal) cannot send a
- * buyer the same book twice.
+ * signature has been checked.
+ *
+ * Stripe retries a webhook until it gets a 2xx, so this has to be safe
+ * to run twice, and the ledger is what makes it so. What it records is
+ * not "this session was seen" but "this session's mail went out"
+ * (`mailedAt`): the entry is written before the send and stamped after
+ * it. A retry of an order that was already mailed does nothing; a retry
+ * of an order whose mail failed tries the mail again. Keying off the
+ * entry's mere existence would be worse than useless — one Resend
+ * outage would leave a paying buyer with no mail at all and every retry
+ * answering "already delivered".
  */
 export async function POST(request: Request) {
   const signature = request.headers.get("stripe-signature");
@@ -67,7 +74,8 @@ export async function POST(request: Request) {
   }
 
   try {
-    if (await alreadyDelivered(session.id)) {
+    const existing = await readOrder(session.id);
+    if (existing?.mailedAt) {
       console.info("[webhook] already delivered, skipping", session.id);
       return NextResponse.json({ received: true, duplicate: true });
     }
@@ -78,18 +86,22 @@ export async function POST(request: Request) {
 
     const amountCents = session.amount_total ?? product.priceCents;
 
-    // Written before the mail is sent. If the mail then fails, the order
-    // is still on record and the buyer can use "Link kwijt?" — far
-    // better than a crash here causing a retry that delivers twice.
-    await recordOrder({
-      sessionId: session.id,
-      productSlug: product.slug,
-      email,
-      giftEmail,
-      amountCents,
-      currency: session.currency ?? product.currency,
-      createdAt: new Date().toISOString(),
-    });
+    // Written before the mail goes out, so a paid order is on record
+    // even if everything after this fails — which is what "Link kwijt?"
+    // reads. On a retry the first entry is kept: its createdAt is when
+    // the order actually came in.
+    if (!existing) {
+      await recordOrder({
+        sessionId: session.id,
+        productSlug: product.slug,
+        email,
+        giftEmail,
+        amountCents,
+        currency: session.currency ?? product.currency,
+        createdAt: new Date().toISOString(),
+        mailedAt: null,
+      });
+    }
 
     const origin = process.env.NEXT_PUBLIC_SITE_URL ?? SITE_URL;
     const downloadUrl = `${origin}/api/download/${createDownloadToken(session.id, product.slug)}`;
@@ -100,13 +112,24 @@ export async function POST(request: Request) {
       downloadUrl,
     });
 
-    await sendOwnerNotification({
-      title: product.title,
-      email,
-      giftEmail,
-      amountLabel: formatPrice(amountCents, (session.currency ?? "eur").toUpperCase()),
-      sessionId: session.id,
-    });
+    // Only now is the order done. If this stamp itself fails, a retry
+    // sends the mail a second time — a duplicate mail is a far smaller
+    // problem than a buyer who never got one.
+    await markMailed(session.id);
+
+    // The buyer has their book; a failed notification to me must not
+    // turn that into a 500 and another delivery attempt.
+    try {
+      await sendOwnerNotification({
+        title: product.title,
+        email,
+        giftEmail,
+        amountLabel: formatPrice(amountCents, (session.currency ?? "eur").toUpperCase()),
+        sessionId: session.id,
+      });
+    } catch (error) {
+      console.error("[webhook] owner notification failed", session.id, error);
+    }
 
     return NextResponse.json({ received: true, delivered: true });
   } catch (error) {

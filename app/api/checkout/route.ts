@@ -38,22 +38,23 @@ export async function POST(request: Request) {
       // The Stripe account is shared with another shop, so by default
       // its name and logo would sit above an Umber book. These settings
       // dress this one session instead, leaving the other shop's own
-      // checkout untouched. The colours and face are the shop pages'
-      // own (--color-shop-bg, --color-shop-heading, Inter).
+      // checkout exactly as it was. The colours and face are the shop
+      // pages' own (--color-shop-bg, --color-shop-heading, Inter).
       //
-      // The logo is a Stripe File, uploaded by scripts/shop/upload-logo.mjs,
-      // and file ids do not cross between test and live mode: without
-      // the variable the account's own logo is shown, which is wrong
-      // but not broken, so this never fails a sale over a missing id.
+      // The logo is given as a URL, not as an uploaded Stripe File:
+      // file ids do not cross between test and live mode, so the file
+      // version had to be re-uploaded on every switch and a stale id
+      // would have failed the session — and a sale must never hang on
+      // a logo. SITE_URL rather than `origin`, because a preview
+      // deployment's own URL sits behind Vercel's login and Stripe
+      // could not fetch it. scripts/shop/make-logo.mjs renders it.
       branding_settings: {
         display_name: "Umber Studio",
         background_color: "#fdfaf3",
         button_color: "#0b4f6c",
         font_family: "inter",
         border_style: "rectangular",
-        ...(process.env.STRIPE_BRAND_LOGO_FILE
-          ? { logo: { type: "file" as const, file: process.env.STRIPE_BRAND_LOGO_FILE } }
-          : {}),
+        logo: { type: "url", url: `${SITE_URL}/shop/umber-lockup.png` },
       },
       // The buyer's address is how the download link reaches them, so it
       // is collected by Stripe rather than asked for twice.

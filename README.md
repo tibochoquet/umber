@@ -128,8 +128,8 @@ node --env-file=.env.local scripts/shop/upload-book.mjs \
 # Een hele testaankoop: betalen, webhook, download
 node --env-file=.env.local scripts/shop/testkoop.mjs
 
-# Het Umber-logo naar Stripe (één keer per modus: test en live)
-node --env-file=.env.local scripts/shop/upload-logo.mjs
+# Het Umber-logo voor de afrekenpagina opnieuw renderen
+node scripts/shop/make-logo.mjs
 
 # Stripe afmaken: webhook aanmaken en de signing secret tonen
 node --env-file=.env.local scripts/shop/setup-stripe.mjs
@@ -159,7 +159,7 @@ Dit is op 19 november 2026 vanaf de CLI gedaan; je hoeft er niets meer aan te do
 | `STRIPE_WEBHOOK_SECRET` | Production, Preview, Development | gezet als *sensitive* |
 | `RESEND_API_KEY` | Production, Preview, Development | gezet als *sensitive* |
 | Stripe-webhook | `we_1UdVJs82FwgME8uz3Hg7dTh6` | testmodus, `https://umberstudio.nl/api/stripe/webhook`, alleen `checkout.session.completed` |
-| `STRIPE_BRAND_LOGO_FILE` | Production, Preview, Development | `file_1UdZLW82FwgME8uz77SHXfei` — het Umber-logo op de afrekenpagina (testmodus) |
+| Umber-logo op de afrekenpagina | `public/shop/umber-lockup.png` | wordt per sessie meegegeven als URL, gelijk in test- en live-modus |
 | Maildomein | Resend, `umberstudio.nl` | geverifieerd (DKIM-TXT + twee CNAME's), verzenden staat aan |
 
 ## Wat er nog van jou nodig is
@@ -177,18 +177,19 @@ Wat er níét mee verandert: de bon van Stripe, de tenaamstelling op het
 bankafschrift en de administratie blijven Daily Pet Goods. Dat kan
 alleen met een eigen Stripe-account.
 
-Het logo is geen los bestand maar wordt gelezen uit
+Het logo is geen los ontwerp maar wordt gelezen uit
 `components/ui/LogoLockupHorizontal.tsx`, zodat het niet kan afwijken
-van de site. Bij livegang moet het één keer opnieuw worden geüpload,
-omdat bestands-id's niet tussen test- en live-modus werken:
+van de site. Verandert het logo, draai dan:
 
 ```bash
-node --env-file=.env.local scripts/shop/upload-logo.mjs
+node scripts/shop/make-logo.mjs
 ```
 
-Zet de `file_…` die eruit komt als `STRIPE_BRAND_LOGO_FILE` in Vercel.
-Staat die variabele er niet, dan toont Stripe gewoon het logo van het
-account — lelijk, maar het blokkeert geen verkoop.
+Dat schrijft `public/shop/umber-lockup.png`, en die URL geeft de
+afrekensessie aan Stripe mee. Bewust een URL en geen geüpload bestand:
+bestands-id's werken niet in beide Stripe-modussen, dus dat had bij
+elke overstap opnieuw gemoeten — en erger, een verouderd id laat het
+afrekenen vastlopen. Een verkoop mag nooit op een logo stuklopen.
 
 ### 2. Live gaan (jij, niet ik)
 

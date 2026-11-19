@@ -19,15 +19,23 @@
 //      never re-read: in that case it prints how to roll it instead.
 import Stripe from "stripe";
 
-const url = process.argv[2] ?? "https://umberstudio.nl/api/stripe/webhook";
+// Live mode has to be asked for, never inferred from the key: the whole
+// point of the guard below is that a live key cannot be used by accident.
+const args = process.argv.slice(2);
+const live = args.includes("--live");
+const url = args.find((a) => a.startsWith("http")) ?? "https://umberstudio.nl/api/stripe/webhook";
 const key = process.env.STRIPE_SECRET_KEY;
 
 if (!key || key.includes("placeholder") || key === "sk_test_placeholder") {
   console.error("STRIPE_SECRET_KEY is not set to a real key. Put the test key in .env.local first.");
   process.exit(1);
 }
-if (key.startsWith("sk_live")) {
-  console.error("That is a live key. This script is for test mode only — use the key that starts with sk_test_.");
+if (key.startsWith("sk_live") && !live) {
+  console.error("That is a live key. Pass --live if you mean it; otherwise use the key that starts with sk_test_.");
+  process.exit(1);
+}
+if (!key.startsWith("sk_live") && live) {
+  console.error("--live was passed but this is a test key.");
   process.exit(1);
 }
 
@@ -35,7 +43,7 @@ const stripe = new Stripe(key);
 
 const account = await stripe.accounts.retrieve();
 console.log(`account   ${account.settings?.dashboard?.display_name ?? account.id} (${account.id})`);
-console.log(`mode      test`);
+console.log(`mode      ${live ? "LIVE — echt geld" : "test"}`);
 console.log(`country   ${account.country}   default currency ${account.default_currency}`);
 
 // Which payment methods the account can actually present. Checkout silently

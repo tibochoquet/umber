@@ -156,12 +156,12 @@ Dit is op 19 november 2026 vanaf de CLI gedaan; je hoeft er niets meer aan te do
 | `SHOP_OWNER_EMAIL` | Production, Preview, Development | `tibo@umberstudio.nl` |
 | Het boek | blob-key `boeken/gewoon-beginnen-met-ai.pdf` | geüpload, 8.656.813 bytes, privé — de blob-URL zelf geeft 403 |
 | `STRIPE_SECRET_KEY` | Preview, Development | testsleutel, *sensitive* — bewust niet live, zodat proberen nooit geld kost |
-| `STRIPE_SECRET_KEY` | Production | **staat nog op de testsleutel** — zie hieronder, dit is het enige dat nog mist |
+| `STRIPE_SECRET_KEY` | Production | **live**sleutel, *sensitive* — een afrekensessie komt terug als `cs_live_…` |
 | `STRIPE_WEBHOOK_SECRET` | Production | de live-sleutel van het live endpoint, *sensitive* |
 | `STRIPE_WEBHOOK_SECRET` | Preview, Development | testsleutel, *sensitive* |
 | `RESEND_API_KEY` | Production, Preview, Development | gezet als *sensitive* |
 | Stripe-webhook (test) | `we_1UdVJs82FwgME8uz3Hg7dTh6` | testmodus, `https://umberstudio.nl/api/stripe/webhook`, alleen `checkout.session.completed` |
-| Stripe-webhook (live) | in het Stripe-dashboard aangemaakt | live-modus, zelfde URL en zelfde ene event; productie accepteert die handtekening en weigert elke andere |
+| Stripe-webhook (live) | `we_1UdbQG82FwgME8uzdAzxkQnm` | live-modus, zelfde URL, alleen `checkout.session.completed`; productie accepteert die handtekening en weigert elke andere |
 | Umber-logo op de afrekenpagina | `public/shop/umber-lockup.png` | wordt per sessie meegegeven als URL, gelijk in test- en live-modus |
 | Maildomein | Resend, `umberstudio.nl` | geverifieerd (DKIM-TXT + twee CNAME's), verzenden staat aan |
 
@@ -194,39 +194,38 @@ bestands-id's werken niet in beide Stripe-modussen, dus dat had bij
 elke overstap opnieuw gemoeten — en erger, een verouderd id laat het
 afrekenen vastlopen. Een verkoop mag nooit op een logo stuklopen.
 
-### 2. De live-sleutel in Vercel zetten
+### 2. Wat beide winkels op dit account van elkaar merken
 
-Dit is het enige dat de shop nog van echt geld scheidt. De live-webhook
-staat en is nagemeten; wat ontbreekt is de live **geheime sleutel**.
-Productie draait nog op de testsleutel, en dat is te zien: een
-afrekensessie komt terug als `cs_test_…`, met de oranje testbalk van
-Stripe erboven. Er kan dus wel op "Kopen" worden geklikt, maar niemand
-kan echt betalen en er komt ook geen boek.
+Stripe stuurt een webhook-endpoint **alle** gebeurtenissen van het
+account, niet alleen die van de site waar het endpoint bij hoort. Op
+`acct_1U91Yr82FwgME8uz` staan er twee:
 
-Zet hem zo, en alleen voor Production:
+| Endpoint | Van |
+| --- | --- |
+| `we_1UdbQG82FwgME8uzdAzxkQnm` → `umberstudio.nl/api/stripe/webhook` | deze shop |
+| `we_1UAoCw82FwgME8uzBt57Qu6g` → `dailypetgoods.nl/api/webhooks/stripe` | Daily Pet Goods, sinds 1 september 2026 |
 
-```bash
-cd ~/umber
-V=~/vercel-cli/node_modules/.bin/vercel
-$V env add STRIPE_SECRET_KEY production --value "sk_live_…" --sensitive --force --non-interactive < /dev/null
-$V --prod --yes
-```
+Allebei zijn ze geabonneerd op `checkout.session.completed`. Elke
+boekverkoop komt dus óók binnen bij Daily Pet Goods, en elke
+pakketbestelling óók hier. Beide kanten moeten daarom herkennen wat niet
+van hen is:
 
-Het `< /dev/null` moet erbij: zonder dat blijft `vercel env add` op
-invoer wachten en loopt het commando vast. En de deploy erna moet ook:
-Vercel bevriest de omgevingsvariabelen per deploy, dus een nieuwe waarde
-doet pas iets zodra er opnieuw is uitgerold.
+- **Hier** gebeurde dat al: de webhook levert alleen op `productSlug` uit
+  de metadata, en die zet alleen `app/api/checkout/route.ts` van deze
+  shop. Een sessie van Daily Pet Goods heeft hem niet en wordt
+  overgeslagen. Die wordt nu als gewone informatie gelogd in plaats van
+  als fout — het is geen fout, het is de andere winkel.
+- **Daar** gebeurde dat niet. De webhook van Daily Pet Goods handelde
+  elke betaalde sessie op het account af. Een boekkoper zou daar een
+  bestelbevestiging van Daily Pet Goods bij krijgen, met verzendtekst en
+  14 dagen bedenktijd, en er zou een order zonder adres in de
+  verzendlijst zijn gekomen. Dat is gerepareerd in
+  `app/api/webhooks/stripe/route.ts` van dát project: geen `orderRef` op
+  de sessie betekent "niet van ons".
 
-Preview en Development blijven met opzet op de testsleutels staan. Zet de
-live-sleutel daar niet bij: dan rekent elke proef echt geld af.
-
-Of het gelukt is, is in één regel te zien — hier moet `cs_live_` staan:
-
-```bash
-curl -s -X POST https://umberstudio.nl/api/checkout \
-  -H 'content-type: application/json' \
-  -d '{"slug":"gewoon-beginnen-met-ai"}'
-```
+Wat er met één account níét te scheiden is: de bon van Stripe, de
+tenaamstelling op het bankafschrift en de administratie blijven Daily
+Pet Goods. Alleen een eigen Stripe-account verandert dat.
 
 ### 3. Teksten om na te lopen
 
@@ -304,8 +303,8 @@ te doen:
 - `/`, `/shop`, `/shop/gewoon-beginnen-met-ai`, `/shop/bedankt`,
   `/voorwaarden` en `/privacy` geven alle 200;
 - de prijs die de server noemt is € 19,95, zonder actie;
-- een afrekensessie komt terug als `cs_test_…` — productie draait dus nog
-  op de testsleutel, en dat is het ene punt dat nog open staat;
+- een afrekensessie komt terug als `cs_live_…`: productie draait op de
+  live-sleutel en kan echt geld aannemen;
 - een prijs uit de browser wordt ook daar genegeerd;
 - de webhook: geen handtekening → 400, verkeerde sleutel → 400, een
   handtekening van een uur oud → 400, de live-handtekening → 200. De

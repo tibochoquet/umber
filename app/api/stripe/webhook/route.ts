@@ -63,7 +63,14 @@ export async function POST(request: Request) {
   const slug = session.metadata?.productSlug;
   const product = slug ? getProduct(slug) : undefined;
   if (!product) {
-    console.error("[webhook] unknown product on session", session.id, slug);
+    // Het Stripe-account is gedeeld met dailypetgoods.nl, en Stripe
+    // stuurt elk endpoint alle events van het account. Een sessie
+    // zonder productSlug komt dus van die andere winkel: er is niets
+    // mis, het is alleen niet van ons. Een sessie die wel een slug
+    // draagt die hier niet bestaat is wel een echte fout, en blijft
+    // daarom als fout gelogd.
+    if (slug) console.error("[webhook] unknown product on session", session.id, slug);
+    else console.info("[webhook] session belongs to the other shop on this account", session.id);
     return NextResponse.json({ received: true });
   }
 

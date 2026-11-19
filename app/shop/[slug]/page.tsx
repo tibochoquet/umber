@@ -127,21 +127,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           sluier van boven naar beneden: bovenin blijft de kamer te zien
           met het boek erin, onderin is het dicht en staat de tekst.
           Gemeten op de echte pixels achter elke regel, zie README. */}
-      {/* De terugkoppeling staat op de egale band boven de foto en niet
-          erop. Op een telefoon kwam hij precies op een donkergroen blad
-          terecht: shop-muted op dat blad is 1.0:1, oftewel niet te zien.
-          Een sluier die dát afdekt, dekt ook de kamer af. */}
-      <div className="bg-shop-bg">
-        <div className="mx-auto w-full max-w-5xl px-5 pt-8 sm:px-8 sm:pt-10">
-          <Link
-            href="/shop"
-            className="inline-flex min-h-11 items-center text-shop-small text-shop-muted underline underline-offset-4 hover:text-shop-heading"
-          >
-            ← Terug naar de shop
-          </Link>
-        </div>
-      </div>
-
       <section className="shop-band-photo relative isolate overflow-hidden bg-shop-bg">
         <Image
           src="/shop/woonkamer.webp"
@@ -161,7 +146,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-shop-bg/0 via-shop-bg/55 via-[30%] to-shop-bg to-[47%] lg:hidden"
+          className="absolute inset-0 bg-gradient-to-b from-shop-bg/0 via-shop-bg/45 via-[20%] to-shop-bg to-[31%] lg:hidden"
         />
         <div
           aria-hidden="true"
@@ -176,7 +161,21 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 tabvolgorde en wat een schermlezer voorleest veranderen
                 niet. */}
             <div className="order-2 lg:order-1 lg:py-10">
-              <h1 className="font-display text-[2.25rem] leading-[1.1] text-shop-heading sm:text-[3rem]">
+              {/* De terugkoppeling hoort bij de tekst en niet bovenaan de
+                  foto. Op een breed scherm staat hij daardoor gewoon
+                  linksboven, op de dichte kant van de sluier. Op een
+                  telefoon zou bovenaan betekenen: boven op de open kamer,
+                  en daar viel hij precies op een donkergroen blad —
+                  1.0:1, oftewel niet te zien. Hier staat hij op de dichte
+                  onderhelft, bij de tekst waar hij bij hoort. */}
+              <Link
+                href="/shop"
+                className="inline-flex min-h-11 items-center text-shop-small text-shop-muted underline underline-offset-4 hover:text-shop-heading"
+              >
+                ← Terug naar de shop
+              </Link>
+
+              <h1 className="mt-2 font-display text-[2.25rem] leading-[1.1] text-shop-heading sm:text-[3rem]">
                 {product.title}
               </h1>
               <p className="mt-3 text-shop-lead text-shop-ink">{product.subtitle}</p>

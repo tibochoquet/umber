@@ -344,11 +344,17 @@ regel tekst elke pixel binnen zijn eigen rechthoek nagelopen en de
 slechtste gebruikt.
 
 Zo kwam eruit dat "← Terug naar de shop" op een telefoon precies op een
-donkergroen blad viel: 1.0:1, oftewel onzichtbaar. Die staat nu op de
-egale band boven de foto. Na het bijstellen van de sluiers haalt alles
-7.6:1 of meer, behalve de titel op een telefoon: 7.0:1. Dat is
-grote tekst (36px), waarvoor de AAA-grens 4.5:1 is, dus ook die zit er
-ruim boven.
+donkergroen blad viel: 1.0:1, oftewel onzichtbaar. Die hoort nu bij de
+tekst in plaats van bovenaan de foto: op een breed scherm staat hij
+daardoor gewoon linksboven op de dichte kant van de sluier, en op een
+telefoon onder het boek in plaats van erboven. Een strook egale kleur
+bovenaan werkte ook, maar dat is een witte balk over de foto heen en
+dat is precies wat de foto als achtergrond kapotmaakt.
+
+De sluier op een telefoon sluit nu op 31% van de hoogte, en het boek
+eindigt op 29,6% — vlak boven de eerste regel tekst, zodat de kamer zo
+lang mogelijk open blijft. Alles haalt 7.6:1 of meer, op beide
+breedtes.
 
 
 ## Bekend probleem buiten de shop

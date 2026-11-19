@@ -155,10 +155,13 @@ Dit is op 19 november 2026 vanaf de CLI gedaan; je hoeft er niets meer aan te do
 | `SHOP_MAIL_FROM` | Production, Preview, Development | `Umber <boeken@umberstudio.nl>` |
 | `SHOP_OWNER_EMAIL` | Production, Preview, Development | `tibo@umberstudio.nl` |
 | Het boek | blob-key `boeken/gewoon-beginnen-met-ai.pdf` | geüpload, 8.656.813 bytes, privé — de blob-URL zelf geeft 403 |
-| `STRIPE_SECRET_KEY` (test) | Production, Preview, Development | gezet als *sensitive* |
-| `STRIPE_WEBHOOK_SECRET` | Production, Preview, Development | gezet als *sensitive* |
+| `STRIPE_SECRET_KEY` | Preview, Development | testsleutel, *sensitive* — bewust niet live, zodat proberen nooit geld kost |
+| `STRIPE_SECRET_KEY` | Production | **staat nog op de testsleutel** — zie hieronder, dit is het enige dat nog mist |
+| `STRIPE_WEBHOOK_SECRET` | Production | de live-sleutel van het live endpoint, *sensitive* |
+| `STRIPE_WEBHOOK_SECRET` | Preview, Development | testsleutel, *sensitive* |
 | `RESEND_API_KEY` | Production, Preview, Development | gezet als *sensitive* |
-| Stripe-webhook | `we_1UdVJs82FwgME8uz3Hg7dTh6` | testmodus, `https://umberstudio.nl/api/stripe/webhook`, alleen `checkout.session.completed` |
+| Stripe-webhook (test) | `we_1UdVJs82FwgME8uz3Hg7dTh6` | testmodus, `https://umberstudio.nl/api/stripe/webhook`, alleen `checkout.session.completed` |
+| Stripe-webhook (live) | in het Stripe-dashboard aangemaakt | live-modus, zelfde URL en zelfde ene event; productie accepteert die handtekening en weigert elke andere |
 | Umber-logo op de afrekenpagina | `public/shop/umber-lockup.png` | wordt per sessie meegegeven als URL, gelijk in test- en live-modus |
 | Maildomein | Resend, `umberstudio.nl` | geverifieerd (DKIM-TXT + twee CNAME's), verzenden staat aan |
 
@@ -191,24 +194,39 @@ bestands-id's werken niet in beide Stripe-modussen, dus dat had bij
 elke overstap opnieuw gemoeten — en erger, een verouderd id laat het
 afrekenen vastlopen. Een verkoop mag nooit op een logo stuklopen.
 
-### 2. Live gaan (jij, niet ik)
+### 2. De live-sleutel in Vercel zetten
 
-De live-sleutels zet je zelf. Let op: een webhook-endpoint uit testmodus
-werkt niet in live-modus. Zet in Stripe de schakelaar op **live**, maak
-daar hetzelfde endpoint nog een keer aan
-(`https://umberstudio.nl/api/stripe/webhook`, alleen
-`checkout.session.completed`) en vervang `STRIPE_SECRET_KEY` en
-`STRIPE_WEBHOOK_SECRET` in Vercel door hun live-versies:
+Dit is het enige dat de shop nog van echt geld scheidt. De live-webhook
+staat en is nagemeten; wat ontbreekt is de live **geheime sleutel**.
+Productie draait nog op de testsleutel, en dat is te zien: een
+afrekensessie komt terug als `cs_test_…`, met de oranje testbalk van
+Stripe erboven. Er kan dus wel op "Kopen" worden geklikt, maar niemand
+kan echt betalen en er komt ook geen boek.
+
+Zet hem zo, en alleen voor Production:
 
 ```bash
+cd ~/umber
 V=~/vercel-cli/node_modules/.bin/vercel
-for e in production preview development; do
-  $V env add STRIPE_SECRET_KEY $e --value "sk_live_…" --sensitive --force --non-interactive < /dev/null
-done
+$V env add STRIPE_SECRET_KEY production --value "sk_live_…" --sensitive --force --non-interactive < /dev/null
+$V --prod --yes
 ```
 
 Het `< /dev/null` moet erbij: zonder dat blijft `vercel env add` op
-invoer wachten en loopt het commando vast.
+invoer wachten en loopt het commando vast. En de deploy erna moet ook:
+Vercel bevriest de omgevingsvariabelen per deploy, dus een nieuwe waarde
+doet pas iets zodra er opnieuw is uitgerold.
+
+Preview en Development blijven met opzet op de testsleutels staan. Zet de
+live-sleutel daar niet bij: dan rekent elke proef echt geld af.
+
+Of het gelukt is, is in één regel te zien — hier moet `cs_live_` staan:
+
+```bash
+curl -s -X POST https://umberstudio.nl/api/checkout \
+  -H 'content-type: application/json' \
+  -d '{"slug":"gewoon-beginnen-met-ai"}'
+```
 
 ### 3. Teksten om na te lopen
 
@@ -277,6 +295,26 @@ bestellen, niet vanaf de poging — zodat elke herhaling exact dezelfde
 mail is. Resend stuurt die dan één keer en geeft daarna hetzelfde
 bericht-id terug. Nagemeten: twee verzendingen met dezelfde sleutel
 leveren hetzelfde id op, dus één mail.
+
+### En op productie zelf
+
+Na het uitrollen van 19 november 2026, zonder ook maar één echte betaling
+te doen:
+
+- `/`, `/shop`, `/shop/gewoon-beginnen-met-ai`, `/shop/bedankt`,
+  `/voorwaarden` en `/privacy` geven alle 200;
+- de prijs die de server noemt is € 19,95, zonder actie;
+- een afrekensessie komt terug als `cs_test_…` — productie draait dus nog
+  op de testsleutel, en dat is het ene punt dat nog open staat;
+- een prijs uit de browser wordt ook daar genegeerd;
+- de webhook: geen handtekening → 400, verkeerde sleutel → 400, een
+  handtekening van een uur oud → 400, de live-handtekening → 200. De
+  proef gebruikte met opzet een ander event dan
+  `checkout.session.completed`, zodat er niets geleverd kon worden;
+- het gratis voorbeeld is 1,2 MB `application/pdf`; het hele boek staat
+  nergens onder `/public` en `/api/download/<onzin>` geeft 403;
+- `robots.txt` staat op `Allow: /`. De shop mag dus gevonden worden — dat
+  was al zo sinds commit `3873763` en is niet door mij aangeraakt.
 
 ## Bekend probleem buiten de shop
 

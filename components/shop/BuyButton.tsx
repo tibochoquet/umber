@@ -54,7 +54,7 @@ export default function BuyButton({
         type="button"
         onClick={buy}
         disabled={busy}
-        className="flex min-h-[3.5rem] w-full items-center justify-center bg-shop-heading px-7 text-center text-[1.125rem] font-semibold text-white transition-colors hover:bg-shop-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-shop-coral-ink disabled:opacity-70 sm:w-auto"
+        className="flex min-h-[3.5rem] w-full items-center justify-center bg-shop-heading px-7 text-center text-[1.125rem] font-semibold text-shop-contrast transition-colors hover:bg-shop-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-shop-coral-ink disabled:opacity-70 sm:w-auto"
       >
         {busy ? copy.busy : `${label ?? copy.label} — ${formatPrice(cents, "EUR", lang)}`}
       </button>

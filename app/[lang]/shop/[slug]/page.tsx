@@ -56,15 +56,15 @@ export async function generateMetadata({
 // Reused by every section heading on the page.
 const H2 = "font-display text-[1.75rem] leading-tight text-shop-heading sm:text-[2.125rem]";
 
-type Tone = "bg" | "cool" | "deep" | "warm";
+type Tone = "bg" | "raised" | "deeper" | "light";
 
 const TONES: Record<Tone, string> = {
   bg: "bg-shop-bg",
-  cool: "shop-band-cool bg-shop-bg",
   // Deze drie klassen staan in globals.css en zetten de shop-tokens
   // voor alles binnen de band opnieuw — zie de toelichting daar.
-  deep: "shop-band-deep bg-shop-bg",
-  warm: "shop-band-warm bg-shop-bg",
+  raised: "shop-band-raised bg-shop-bg",
+  deeper: "shop-band-deeper bg-shop-bg",
+  light: "shop-band-light bg-shop-bg",
 };
 
 /**
@@ -239,7 +239,7 @@ export default async function ProductPage({
       </section>
 
       {/* 2 — Is dit iets voor jou? */}
-      <Band tone="cool" labelledBy="voor-wie">
+      <Band tone="raised" labelledBy="voor-wie">
         <h2 id="voor-wie" className={H2}>
           {copy.forWho}
         </h2>
@@ -282,7 +282,7 @@ export default async function ProductPage({
             <li key={chapter.number} className="flex gap-5 py-5">
               <span
                 aria-hidden="true"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-shop-yellow text-[1.0625rem] font-bold text-shop-ink"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-shop-yellow text-shop-badge-ink text-[1.0625rem] font-bold text-shop-ink"
               >
                 {chapter.number}
               </span>
@@ -297,7 +297,7 @@ export default async function ProductPage({
       </Band>
 
       {/* 4 — Kijk in het boek */}
-      <Band tone="deep" labelledBy="kijk-in-het-boek">
+      <Band tone="light" labelledBy="kijk-in-het-boek">
         <h2 id="kijk-in-het-boek" className={H2}>
           {copy.lookInside}
         </h2>
@@ -310,7 +310,7 @@ export default async function ProductPage({
       </Band>
 
       {/* 5 — Gratis voorbeeld */}
-      <Band tone="warm" id="voorbeeld" labelledBy="voorbeeld-titel">
+      <Band tone="deeper" id="voorbeeld" labelledBy="voorbeeld-titel">
         <h2 id="voorbeeld-titel" className={H2}>
           {copy.sampleHeading}
         </h2>
@@ -320,14 +320,14 @@ export default async function ProductPage({
         <a
           href={product.samplePath}
           download
-          className="mt-6 inline-flex min-h-[3.5rem] items-center justify-center border-2 border-shop-heading px-7 text-[1.125rem] font-semibold text-shop-heading transition-colors hover:bg-shop-heading hover:text-white focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-shop-coral-ink"
+          className="mt-6 inline-flex min-h-[3.5rem] items-center justify-center border-2 border-shop-heading px-7 text-[1.125rem] font-semibold text-shop-heading transition-colors hover:bg-shop-heading hover:text-shop-contrast focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-shop-coral-ink"
         >
           {copy.sampleButton}
         </a>
       </Band>
 
       {/* 6 — Wat zit erin */}
-      <Band tone="cool" labelledBy="wat-zit-erin">
+      <Band tone="raised" labelledBy="wat-zit-erin">
         <h2 id="wat-zit-erin" className={H2}>
           {copy.whatsInside}
         </h2>
@@ -390,7 +390,7 @@ export default async function ProductPage({
       </Band>
 
       {/* 8 — Veelgestelde vragen */}
-      <Band tone="cool" labelledBy="vragen">
+      <Band tone="raised" labelledBy="vragen">
         <h2 id="vragen" className={H2}>
           {copy.faqHeading}
         </h2>
@@ -401,7 +401,7 @@ export default async function ProductPage({
 
       {/* 9 — Over de maker. Elke zin hier is door Tibo na te kijken,
           zie README ("Teksten om na te lopen"). */}
-      <Band tone="deep" labelledBy="over-de-maker">
+      <Band tone="light" labelledBy="over-de-maker">
         <h2 id="over-de-maker" className={H2}>
           {copy.aboutHeading}
         </h2>
@@ -416,7 +416,7 @@ export default async function ProductPage({
       <Reviews reviews={product.reviews} />
 
       {/* 11 — Tweede koopknop */}
-      <Band tone="warm" labelledBy="koop">
+      <Band tone="deeper" labelledBy="koop">
         <h2 id="koop" className={H2}>
           {copy.buyHeading}
         </h2>

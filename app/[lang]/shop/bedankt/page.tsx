@@ -79,7 +79,7 @@ export default async function BedanktPage({
             </p>
             <a
               href={downloadUrl}
-              className="mt-8 inline-flex min-h-[3.5rem] items-center justify-center bg-shop-heading px-7 text-[1.125rem] font-semibold text-white transition-colors hover:bg-shop-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-shop-coral-ink"
+              className="mt-8 inline-flex min-h-[3.5rem] items-center justify-center bg-shop-heading px-7 text-[1.125rem] font-semibold text-shop-contrast transition-colors hover:bg-shop-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-shop-coral-ink"
             >
               {copy.download}
             </a>

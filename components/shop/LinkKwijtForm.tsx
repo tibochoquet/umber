@@ -60,7 +60,7 @@ export default function LinkKwijtForm({ lang }: { lang: Locale }) {
       <button
         type="submit"
         disabled={state === "sending"}
-        className="mt-5 flex min-h-[3.5rem] w-full items-center justify-center bg-shop-heading px-7 text-[1.125rem] font-semibold text-white transition-colors hover:bg-shop-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-shop-coral-ink disabled:opacity-70 sm:w-auto"
+        className="mt-5 flex min-h-[3.5rem] w-full items-center justify-center bg-shop-heading px-7 text-[1.125rem] font-semibold text-shop-contrast transition-colors hover:bg-shop-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-shop-coral-ink disabled:opacity-70 sm:w-auto"
       >
         {state === "sending" ? copy.busy : copy.button}
       </button>

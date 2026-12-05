@@ -99,7 +99,10 @@ export default function BookMockup({
 export function TabletMockup({ src, alt }: { src: string; alt: string }) {
   return (
     <div className="mx-auto w-full max-w-[26rem]">
-      <div className="rounded-[1.75rem] border border-shop-border bg-shop-ink p-3 shadow-[0_24px_50px_-26px_rgba(19,48,61,0.6)] sm:rounded-[2rem] sm:p-4">
+      {/* De rand van het apparaat blijft vast donker en volgt de band
+          niet: een tablet met een crèmekleurige behuizing leest niet als
+          een tablet. De pagina erbinnen is en blijft wit papier. */}
+      <div className="rounded-[1.75rem] border border-shop-border bg-[#1e1712] p-3 shadow-[0_24px_50px_-26px_rgba(0,0,0,0.75)] sm:rounded-[2rem] sm:p-4">
         <div className="relative flex justify-center pb-2">
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-white/35" />
         </div>

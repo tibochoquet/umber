@@ -89,27 +89,40 @@
 
 
   /* ---- The shop surface ----
-     /shop is the one place on the site that is light, warm and set
-     larger than everything else, because its reader is 60+. It borrows
-     the book's own colours (petrol, yellow, coral) rather than the
-     site's terracotta, so the page and the product look like the same
-     thing.
+     De winkel en de bol-pagina draaien sinds december 2026 op de
+     huisstijl: dezelfde donkere, warme grond als de rest van de site,
+     niet meer het losse petrol-crème schema van het boek. Wat blijft is
+     de grotere letter hieronder — de lezer van het boek is 60-plus, en
+     dat is een kwestie van formaat, niet van kleur.
 
-     Contrast measured against --color-shop-bg (#fdfaf3):
-     shop-ink 13.3:1, shop-heading 8.6:1, shop-muted 7.0:1 — all three
-     clear WCAG AAA for body text (7:1), not just AA. shop-coral is
-     3.6:1 and is therefore never used for body copy: shop-coral-ink
-     (5.0:1) is the text-safe version. White on shop-heading is 8.9:1
-     for buttons; shop-ink on shop-yellow is 9.0:1 for the sale badge. */
-  --color-shop-bg: #fdfaf3;
-  --color-shop-surface: #ffffff;
-  --color-shop-ink: #13303d;
-  --color-shop-heading: #0b4f6c;
-  --color-shop-muted: #3f5a66;
-  --color-shop-border: #e2d9c9;
-  --color-shop-yellow: #ffc93c;
-  --color-shop-coral: #e8513f;
-  --color-shop-coral-ink: #c23d2c;
+     De tokens zijn aliassen van de huisstijlkleuren, zodat elke
+     bestaande `text-shop-muted` in de winkel vanzelf meeschakelt en er
+     nergens een los kleurtje in de markup staat.
+
+     Gemeten tegen --color-shop-bg (#17120f): shop-ink 15.5:1,
+     shop-muted 8.5:1, shop-coral-ink 8.4:1 — ruim boven de 7:1 (AAA)
+     die de winkel aanhoudt. Op een verhoogd vlak (#211814) is het
+     14.5 / 8.0 / 7.9. shop-coral (#d97a4d) haalt 6.1:1 en is daarom
+     alleen vulling en lijn, nooit tekst; shop-coral-ink is de
+     tekstveilige versie. */
+  --color-shop-bg: #17120f;
+  --color-shop-surface: #211814;
+  --color-shop-ink: #f3e9dc;
+  --color-shop-heading: #f3e9dc;
+  --color-shop-muted: #c3ac91;
+  --color-shop-border: #3a2f27;
+  --color-shop-yellow: #f0996b;
+  --color-shop-coral: #d97a4d;
+  --color-shop-coral-ink: #f0996b;
+
+  /* De tekstkleur op een gevulde knop (bg-shop-heading). Kantelt per
+     band mee: op donker is de knop crème met donkere tekst, op de
+     lichte band precies andersom. 14.8:1 respectievelijk 14.5:1. */
+  --color-shop-contrast: #1e1712;
+
+  /* De tekst op de actiebadge (bg-shop-yellow). Die vulling is in elke
+     band dezelfde lichte terracotta, dus deze kantelt juist niet: 8.0:1. */
+  --color-shop-badge-ink: #1e1712;
 
   /* Body copy in the shop never drops below 18px, and reaches 19.5px on
      a wide screen. Line height is 1.6, which is what makes a long page
@@ -176,64 +189,61 @@
 }
 
 /* ---- Shop: de banden waarin een sectie staat ----
-   Een lange verkooppagina die van boven tot onder één crèmekleur is,
-   leest als één muur tekst: je ziet niet waar het ene onderwerp ophoudt
-   en het volgende begint. Deze twee klassen zetten de shop-tokens voor
-   de sectie waar ze op staan opnieuw, zodat elke bestaande
-   `text-shop-muted` of `border-shop-border` binnen die band vanzelf
-   meekleurt. Daarom staat er nergens een los kleurtje in de markup, en
-   kan een sectie van band wisselen door één klasse te veranderen.
+   Een lange verkooppagina die van boven tot onder één kleur is, leest
+   als één muur tekst: je ziet niet waar het ene onderwerp ophoudt en
+   het volgende begint. Deze klassen zetten de shop-tokens voor de
+   sectie waar ze op staan opnieuw, zodat elke `text-shop-muted` of
+   `border-shop-border` binnen die band vanzelf meekleurt. Daarom staat
+   er nergens een los kleurtje in de markup, en wisselt een sectie van
+   band door één klasse te veranderen.
 
-   Alle waarden hieronder zijn gemeten tegen de achtergrond van hun
-   eigen band, net als de basiskleuren in @theme hierboven. */
+   Drie donkere trappen plus de lichte pivot van de huisstijl. Alles
+   hieronder is gemeten tegen de achtergrond van zijn eigen band, en
+   tegen het verhoogde vlak (shop-surface) daarbinnen. De winkel houdt
+   7:1 aan voor broodtekst, niet 4.5. */
 
-/* De donkerblauwe band. Dieper dan --color-shop-heading (#0b4f6c), want
-   die is gekozen om op crème te staan, niet om er tekst op te dragen.
-   Gemeten op #0b3d54: wit 11.6:1, shop-ink (crème) 11.1:1, shop-muted
-   8.7:1 — alle drie ruim AAA. Geel is hier de accentkleur in plaats van
-   koraal: koraal (#c23d2c) haalt op dit blauw niet eens AA, geel 7.6:1.
-   Op het lichtere vlak binnen de band (#0f4a65) is het 9.6 / 9.2 / 7.2. */
-.shop-band-deep {
-  --color-shop-bg: #0b3d54;
-  --color-shop-surface: #0f4a65;
-  --color-shop-ink: #fdfaf3;
-  --color-shop-heading: #ffffff;
-  --color-shop-muted: #cfe2ea;
-  --color-shop-border: rgba(255, 255, 255, 0.22);
-  --color-shop-coral-ink: #ffc93c;
+/* Eén trap omhoog: hetzelfde als --color-bg-raised op de rest van de
+   site. Ink 14.5:1, muted 8.0:1, accent 7.9:1. */
+.shop-band-raised {
+  --color-shop-bg: #211814;
+  --color-shop-surface: #2b2019;
 }
 
-/* De hero ligt op een foto met een sluier eroverheen. Daar is de
-   achtergrond nooit exact één kleur: aan de rand van het verloop zit
-   altijd een haartje verschil. shop-muted haalt op de crème basis
-   precies 7.00:1 en heeft dus nul marge — op een foto wordt dat 6.97 en
-   dan klopt de belofte van AAA niet meer. Eén tint donkerder geeft die
-   marge: 7.33:1 op crème, en gemeten op de foto blijft het boven de 7. */
+/* Twee trappen omhoog. Het verhoogde vlak gaat hier juist naar beneden,
+   naar de basiskleur: een lichter vlak zou op deze band muted naar
+   5.96:1 duwen en dat haalt de 7:1 niet. Een donkerder paneel met een
+   rand leest even goed en houdt alles op 8.5:1.
+   Band zelf: ink 13.2:1, muted 7.3:1, accent 7.2:1. */
+.shop-band-deeper {
+  --color-shop-bg: #2b2019;
+  --color-shop-surface: #17120f;
+}
+
+/* De lichte pivot van de huisstijl — dezelfde crème als de
+   Over-sectie. Eén of twee keer per pagina, niet vaker: het is bedoeld
+   als onderbreking, niet als tweede grondkleur.
+   Ink 13.8:1, muted 7.1:1, accent 7.2:1, en op het lichtere vlak
+   erbinnen 16.7 / 8.6 / 8.7. De knop kantelt hier om: donkere vulling
+   met crème tekst, 14.5:1. Het accent moet hier een tint dieper dan
+   --color-accent-on-light (#8a4a2c), want die haalt op crème maar
+   5.4:1; #703a22 haalt 7.2:1. */
+.shop-band-light {
+  --color-shop-bg: #ede4d7;
+  --color-shop-surface: #fdfaf3;
+  --color-shop-ink: #211814;
+  --color-shop-heading: #211814;
+  --color-shop-muted: #55473a;
+  --color-shop-border: #ddd0ba;
+  --color-shop-coral-ink: #703a22;
+  --color-shop-contrast: #f3e9dc;
+}
+
+/* De hero van de boekpagina ligt op een foto met een sluier eroverheen.
+   Daar is de achtergrond nooit exact één kleur: aan de rand van het
+   verloop zit altijd een haartje verschil. Op de donkere grond heeft
+   shop-muted ruimte zat (8.5:1), maar over de open kant van de foto
+   kan hij zakken. Eén tint lichter geeft marge zonder de rust te
+   breken: gemeten op de foto blijft het boven de 7. */
 .shop-band-photo {
-  --color-shop-muted: #3a5460;
-}
-
-/* De koele band: dezelfde petrol als de kop, maar dan als tint. Nodig
-   omdat wit (#ffffff) en de crème basis (#fdfaf3) van een afstand
-   nauwelijks van elkaar te onderscheiden zijn — twee secties die zo
-   afwisselen zien er uit als één. Deze is wel te zien zonder luid te
-   worden. Op #e9f0f3 wordt shop-muted 6.4:1, onder de 7:1 die de shop
-   aanhoudt, dus die kleur staat hier een tint donkerder: 7.4:1. Ink
-   12.0:1 en heading 7.8:1 lopen mee. Een wit vlak (shop-surface) blijft
-   wit en komt er juist mooi op uit. */
-.shop-band-cool {
-  --color-shop-bg: #e9f0f3;
-  --color-shop-muted: #35505c;
-  --color-shop-border: #cfdfe6;
-}
-
-/* De warme band: dezelfde crème, een slag geler, voor de twee plekken
-   waar iets te halen valt (het gratis voorbeeld en de koopknop). Op
-   #fdf4e0 wordt shop-muted 6.6:1 en dat is onder de 7:1 die de rest van
-   de shop aanhoudt, dus die kleur is hier een tint donkerder gezet:
-   zo blijft het 7.3:1. Ink 12.6:1 en heading 8.2:1 lopen gewoon mee. */
-.shop-band-warm {
-  --color-shop-bg: #fdf4e0;
-  --color-shop-muted: #3a5460;
-  --color-shop-border: #ecdcbc;
+  --color-shop-muted: #d2bda2;
 }

@@ -15,6 +15,11 @@ export interface Service {
    *  the terms, it isn't a full terms-and-conditions block sitting in the
    *  price column. */
   terms: [string, string];
+  /** Een doorverwijzing onder de dienst, voor als er een eigen pagina
+   *  over bestaat. Alleen AI-productcontent heeft er een: /bol, voor
+   *  verkopers op bol. Die pagina bestaat alleen in het Nederlands,
+   *  dus het Engelse label zegt dat erbij. */
+  cta?: { tekst: string; label: string; href: string };
 }
 
 /** A step in the "How it works" sequence on the Services page. */

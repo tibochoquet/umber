@@ -26,6 +26,12 @@ export const servicesByLocale: Record<Locale, Service[]> = {
         "2 feedbackrondes inbegrepen; werk buiten de afspraak wordt vooraf geoffreerd.",
         "50% vooraf, de rest bij levering in 1 tot 2 weken; bronbestanden op aanvraag.",
       ],
+      cta: {
+        tekst:
+          "Verkoop je op bol? Daar staan je producten vaak naast tien anderen met dezelfde leveranciersfoto.",
+        label: "Voor verkopers op bol",
+        href: "/bol",
+      },
     },
     {
       tier: "secondary",
@@ -66,6 +72,12 @@ export const servicesByLocale: Record<Locale, Service[]> = {
         "2 rounds of feedback included; work outside scope is quoted before it starts.",
         "50% upfront, balance on delivery in 1–2 weeks; source files on request.",
       ],
+      cta: {
+        tekst:
+          "Selling on bol? Your products often sit next to ten others using the same supplier photo.",
+        label: "For sellers on bol (in Dutch)",
+        href: "/bol",
+      },
     },
     {
       tier: "secondary",

@@ -83,7 +83,7 @@ export default async function ShopPage({ params }: { params: Promise<{ lang: str
                     </p>
 
                     {price.onSale && price.sale && (
-                      <span className="mt-3 inline-block self-start bg-shop-yellow px-3 py-1.5 text-sm font-semibold text-shop-ink">
+                      <span className="mt-3 inline-block self-start bg-shop-yellow px-3 py-1.5 text-sm font-semibold text-shop-badge-ink">
                         {bookCopy.saleUntil
                           .replace("{label}", price.sale.label)
                           .replace("{date}", formatSaleDate(price.sale.endsAt, false, lang))}

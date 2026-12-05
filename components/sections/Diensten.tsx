@@ -8,6 +8,7 @@ import { ui } from "../../lib/data/ui";
 import type { Service, ServiceTier } from "../../lib/types";
 import type { Locale } from "../../lib/i18n";
 import { useActiveSection } from "../../lib/hooks/useActiveSection";
+import Link from "next/link";
 
 // One shared grammar with Work's lead cases: a small hanging mono number
 // sits directly against the title instead of stranded in its own grid
@@ -138,7 +139,11 @@ function ServiceRow({
   return (
     <div
       id={id}
-      className="group relative min-h-[340px] lg:min-h-[248px]"
+      // 280 en niet 248: bij 1024px wrapt "AI-productcontent" naar twee
+      // regels en past de doorverwijzing naar /bol er net niet onder.
+      // Alle drie de rijen gaan mee omhoog, want de beeldstroken sluiten
+      // alleen op elkaar aan als de rijen exact even hoog zijn.
+      className="group relative min-h-[340px] lg:min-h-[280px]"
       onMouseEnter={() => onHoverTier(service.tier)}
     >
       {/* Desktop only — in normal flow (not absolutely positioned) and
@@ -156,7 +161,7 @@ function ServiceRow({
           never fetch images out of, so nothing downloads on narrower
           viewports just because this markup exists in the DOM. */}
       <div
-        className={`pointer-events-none relative left-1/2 hidden w-screen -translate-x-1/2 transition-opacity duration-[600ms] ease-editorial motion-reduce:transition-none lg:block lg:aspect-[16/3] lg:min-h-[248px] ${hoveredTier ? "opacity-100" : "opacity-0"}`}
+        className={`pointer-events-none relative left-1/2 hidden w-screen -translate-x-1/2 transition-opacity duration-[600ms] ease-editorial motion-reduce:transition-none lg:block lg:aspect-[16/3] lg:min-h-[280px] ${hoveredTier ? "opacity-100" : "opacity-0"}`}
       >
         <ImageStack rowIndex={rowIndex} ownTier={service.tier} activeTier={hoveredTier} imageWidth={1920} scrim="horizontal" />
       </div>
@@ -199,6 +204,34 @@ function ServiceRow({
       <div className="absolute inset-0 grid grid-cols-1 content-center items-center gap-x-8 gap-y-4 lg:grid-cols-12 lg:gap-y-0">
         <div className="lg:col-span-5">
           <h2 className={headingClass}>{service.titel}</h2>
+
+          {/* Alleen AI-productcontent heeft een eigen vervolgpagina. Hij
+              staat in deze kolom en niet bij de prijzen rechts: die
+              kolom zit al tegen de hoogte van de rij aan, en de rijen
+              moeten exact even hoog blijven omdat de drie beeldstroken
+              anders niet meer op elkaar aansluiten. Hier naast de titel
+              is ruimte zat.
+
+              De link gaat rechtstreeks naar /bol en niet via localeHref:
+              die pagina bestaat alleen in het Nederlands, en /en/bol zou
+              er toch naartoe omleiden. */}
+          {service.cta && (
+            <>
+              <p className="mt-4 max-w-[46ch] text-small text-ink-muted">{service.cta.tekst}</p>
+              <Link
+                href={service.cta.href}
+                className="group mt-3 inline-flex items-center gap-2 text-xs tracking-[0.15em] text-ink uppercase underline-offset-4 decoration-accent-strong transition-colors duration-200 hover:text-accent-strong hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              >
+                {service.cta.label}
+                <span
+                  aria-hidden="true"
+                  className="inline-block transition-transform duration-200 group-hover:translate-x-1"
+                >
+                  →
+                </span>
+              </Link>
+            </>
+          )}
         </div>
 
         <div className="lg:col-span-5 lg:col-start-8">
@@ -211,6 +244,7 @@ function ServiceRow({
               {term}
             </p>
           ))}
+
         </div>
       </div>
     </div>

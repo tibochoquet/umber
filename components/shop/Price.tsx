@@ -40,7 +40,7 @@ export default function Price({
       </p>
 
       {price.onSale && price.sale && (
-        <p className="mt-2 inline-flex items-center gap-2 bg-shop-yellow px-3 py-1.5 text-shop-small font-semibold text-shop-ink">
+        <p className="mt-2 inline-flex items-center gap-2 bg-shop-yellow px-3 py-1.5 text-shop-small font-semibold text-shop-badge-ink">
           {copy.saleUntil.replace("{label}", price.sale.label).replace("{date}", formatSaleDate(price.sale.endsAt, false, lang))}
         </p>
       )}

@@ -42,16 +42,16 @@ export const metadata: Metadata = {
 
 const MAIL = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
 
-type Tone = "bg" | "cool" | "deep" | "warm";
+type Tone = "bg" | "raised" | "deeper" | "light";
 
 // Dezelfde vier banden als op de boekpagina (zie globals.css): ze zetten
 // de shop-tokens binnen hun eigen blok opnieuw, zodat alles erbinnen
 // vanzelf de goede kleuren krijgt. Geen twee buren hetzelfde.
 const TONES: Record<Tone, string> = {
   bg: "bg-shop-bg",
-  cool: "shop-band-cool bg-shop-bg",
-  deep: "shop-band-deep bg-shop-bg",
-  warm: "shop-band-warm bg-shop-bg",
+  raised: "shop-band-raised bg-shop-bg",
+  deeper: "shop-band-deeper bg-shop-bg",
+  light: "shop-band-light bg-shop-bg",
 };
 
 function Band({
@@ -75,9 +75,9 @@ function Band({
 const H2 = "font-display text-[1.75rem] leading-tight text-shop-heading sm:text-[2.125rem]";
 
 const PRIMARY =
-  "inline-flex min-h-[3.5rem] items-center justify-center bg-shop-heading px-7 text-[1.125rem] font-semibold text-white transition-colors hover:bg-shop-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-shop-coral-ink";
+  "inline-flex min-h-[3.5rem] items-center justify-center bg-shop-heading px-7 text-[1.125rem] font-semibold text-shop-contrast transition-colors hover:bg-shop-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-shop-coral-ink";
 const SECONDARY =
-  "inline-flex min-h-[3.5rem] items-center justify-center border-2 border-shop-heading px-7 text-[1.125rem] font-semibold text-shop-heading transition-colors hover:bg-shop-heading hover:text-white focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-shop-coral-ink";
+  "inline-flex min-h-[3.5rem] items-center justify-center border-2 border-shop-heading px-7 text-[1.125rem] font-semibold text-shop-heading transition-colors hover:bg-shop-heading hover:text-shop-contrast focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-shop-coral-ink";
 
 /** De cijfers uit mijn eigen shop op bol. Niet afronden, niet opsmukken. */
 const CIJFERS = [
@@ -259,7 +259,7 @@ export default async function BolPage({ params }: { params: Promise<{ lang: stri
       </section>
 
       {/* Waarom, met mijn eigen cijfers eronder. */}
-      <Band tone="deep" labelledBy="waarom">
+      <Band tone="light" labelledBy="waarom">
         <h2 id="waarom" className={H2}>
           Tien verkopers, één leveranciersfoto. Dan wint de laagste prijs.
         </h2>
@@ -314,7 +314,7 @@ export default async function BolPage({ params }: { params: Promise<{ lang: stri
       {/* De complete set. Vier kolommen vanaf sm, met de hoofdfoto over
           2x2; daaronder twee kolommen, zodat de tegels op een telefoon
           nog groot genoeg blijven om iets aan te zien. */}
-      <Band tone="cool" labelledBy="complete-set">
+      <Band tone="raised" labelledBy="complete-set">
         <h2 id="complete-set" className={H2}>
           Eén product, een complete set
         </h2>
@@ -353,7 +353,7 @@ export default async function BolPage({ params }: { params: Promise<{ lang: stri
         </p>
       </Band>
 
-      <Band tone="warm" id="pakketten" labelledBy="pakketten-titel">
+      <Band tone="deeper" id="pakketten" labelledBy="pakketten-titel">
         <h2 id="pakketten-titel" className={H2}>
           Pakketten
         </h2>
@@ -399,7 +399,7 @@ export default async function BolPage({ params }: { params: Promise<{ lang: stri
         </ol>
       </Band>
 
-      <Band tone="cool" labelledBy="vragen">
+      <Band tone="raised" labelledBy="vragen">
         <h2 id="vragen" className={H2}>
           Vragen
         </h2>
@@ -423,7 +423,7 @@ export default async function BolPage({ params }: { params: Promise<{ lang: stri
         </div>
       </Band>
 
-      <Band tone="warm" labelledBy="afsluiter">
+      <Band tone="deeper" labelledBy="afsluiter">
         <h2 id="afsluiter" className={H2}>
           Stuur je productlink. Binnen twee werkdagen staat je proefbeeld in je mail.
         </h2>

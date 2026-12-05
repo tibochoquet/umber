@@ -168,22 +168,25 @@ function ServiceRow({
 
       {/* Below lg there's no hover to trigger this with, so whichever
           service is closest to the viewport's vertical centre as you
-          scroll "owns" the frame instead — same idea and same
-          three-rows-at-once picture as the desktop band above, just
-          driven by scroll position (useActiveSection) rather than the
-          pointer. Locked to a fixed aspect ratio (plus the same
-          min-h-[340px] floor as the row itself) and in normal flow — same
-          reasoning as the desktop band: every row needs the exact same
-          image height, otherwise each row's text-driven height would give
-          object-fit: cover a different box to zoom into, and the three
-          thirds would no longer line up edge to edge when stacked. Text
-          overlays this band (see below) rather than following it, same as
-          desktop. Always shows something (mobileActiveTier is never
-          null), unlike the desktop band, so there's no opacity gate on
-          the wrapper here. */}
+          scroll "owns" the frame instead — same idea as the desktop band
+          above, just driven by scroll position (useActiveSection) rather
+          than the pointer.
+
+          Op de telefoon ligt dit beeld áchter de tekst en vult het de
+          rij, in plaats van de hoogte te bepalen. Dat was eerst andersom:
+          een vast vierkant van 340px met de tekst er absoluut overheen.
+          Bij 390px en smaller paste de tekst daar niet meer in en liep
+          AI-productcontent over de scheidslijn heen de volgende dienst
+          in. De drie beeldstroken sluiten daardoor op een telefoon niet
+          meer exact op elkaar aan, maar je ziet er daar toch nooit meer
+          dan één tegelijk; op lg blijft de band wel de hoogte zetten,
+          want daar staan ze wel samen in beeld.
+
+          Always shows something (mobileActiveTier is never null), unlike
+          the desktop band, so there's no opacity gate on the wrapper. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none relative left-1/2 aspect-square min-h-[340px] w-screen -translate-x-1/2 lg:hidden"
+        className="pointer-events-none absolute inset-y-0 left-1/2 w-screen -translate-x-1/2 lg:hidden"
       >
         <ImageStack rowIndex={rowIndex} ownTier={service.tier} activeTier={mobileActiveTier} imageWidth={1280} scrim="vertical" />
       </div>
@@ -201,7 +204,7 @@ function ServiceRow({
           mobile, aspect-[16/3] + min-h on desktop) is what defines the
           row's height either way, so text just centers within whichever
           one is active at the current breakpoint. */}
-      <div className="absolute inset-0 grid grid-cols-1 content-center items-center gap-x-8 gap-y-4 lg:grid-cols-12 lg:gap-y-0">
+      <div className="relative grid grid-cols-1 content-center items-center gap-x-8 gap-y-4 py-12 lg:absolute lg:inset-0 lg:grid-cols-12 lg:gap-y-0 lg:py-0">
         <div className="lg:col-span-5">
           <h2 className={headingClass}>{service.titel}</h2>
 

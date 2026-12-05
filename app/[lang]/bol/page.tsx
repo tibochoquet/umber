@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { redirect } from "next/navigation";
+import Container from "../../../components/ui/Container";
+import Eyebrow from "../../../components/ui/Eyebrow";
 import { site } from "../../../lib/data/site";
 import { SITE_URL } from "../../../lib/site-url";
 
@@ -12,11 +14,14 @@ import { SITE_URL } from "../../../lib/site-url";
  * de hele tekst spreekt die verkopers aan. /en/bol stuurt hierheen door,
  * net als de juridische pagina's.
  *
- * De pagina is licht terwijl de rest van de site donker is. Dat is geen
- * uitzondering die hier bedacht is: de winkel draait al op dezelfde
- * lichte tokens (--color-shop-*), op contrast nagemeten, en de banden
- * eromheen zijn dezelfde klassen als op de boekpagina. Productbeelden op
- * een witte achtergrond vallen daar beter op dan op het donkere grondvlak.
+ * Gebouwd uit dezelfde bouwstenen als de rest van de site — Container,
+ * Eyebrow, de typeschaal (text-display/h1/h2/lead) en de huisstijlkleuren
+ * — en niet uit de shop-tokens. Dat is het verschil met de eerste versie:
+ * die had wel de kleuren van Umber maar nog de vorm van een algemene
+ * landingspagina (smalle kolom, kaders met randen, gevulde knoppen).
+ * Hier staan de secties op dezelfde ritmiek als Diensten en Studies:
+ * grote koppen, een 12-koloms raster, haarlijnen in plaats van kaders en
+ * beeld dat buiten de kolom breekt.
  */
 export const metadata: Metadata = {
   title: "Productbeelden voor bol-verkopers | Umber",
@@ -42,42 +47,23 @@ export const metadata: Metadata = {
 
 const MAIL = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
 
-type Tone = "bg" | "raised" | "deeper" | "light";
+/** De enige gevulde knop op de pagina: crème vlak, donkere tekst (14.8:1).
+ *  Hij staat twee keer, bovenaan en onderaan, en nergens anders — de rest
+ *  van de site werkt met tekstlinks en dat blijft hier zo. */
+const SOLID =
+  "inline-flex min-h-[3.25rem] items-center justify-center bg-ink px-7 text-sm font-medium tracking-[0.05em] text-accent-ink transition-colors duration-200 hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
 
-// Dezelfde vier banden als op de boekpagina (zie globals.css): ze zetten
-// de shop-tokens binnen hun eigen blok opnieuw, zodat alles erbinnen
-// vanzelf de goede kleuren krijgt. Geen twee buren hetzelfde.
-const TONES: Record<Tone, string> = {
-  bg: "bg-shop-bg",
-  raised: "shop-band-raised bg-shop-bg",
-  deeper: "shop-band-deeper bg-shop-bg",
-  light: "shop-band-light bg-shop-bg",
-};
+/** De pijllink uit components/ui/Button, maar als <a> zodat mailto werkt. */
+const ARROW =
+  "group inline-flex items-center gap-2 text-xs tracking-[0.15em] text-ink uppercase underline-offset-4 decoration-accent-strong transition-colors duration-200 hover:text-accent-strong hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
 
-function Band({
-  tone = "bg",
-  id,
-  labelledBy,
-  children,
-}: {
-  tone?: Tone;
-  id?: string;
-  labelledBy?: string;
-  children: React.ReactNode;
-}) {
+function Pijl() {
   return (
-    <section id={id} aria-labelledby={labelledBy} className={TONES[tone]}>
-      <div className="mx-auto w-full max-w-5xl px-5 py-14 sm:px-8 sm:py-20">{children}</div>
-    </section>
+    <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:translate-x-1">
+      →
+    </span>
   );
 }
-
-const H2 = "font-display text-[1.75rem] leading-tight text-shop-heading sm:text-[2.125rem]";
-
-const PRIMARY =
-  "inline-flex min-h-[3.5rem] items-center justify-center bg-shop-heading px-7 text-[1.125rem] font-semibold text-shop-contrast transition-colors hover:bg-shop-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-shop-coral-ink";
-const SECONDARY =
-  "inline-flex min-h-[3.5rem] items-center justify-center border-2 border-shop-heading px-7 text-[1.125rem] font-semibold text-shop-heading transition-colors hover:bg-shop-heading hover:text-shop-contrast focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-shop-coral-ink";
 
 /** De cijfers uit mijn eigen shop op bol. Niet afronden, niet opsmukken. */
 const CIJFERS = [
@@ -127,7 +113,6 @@ const PAKKETTEN = [
     tekst: "Eén sfeerbeeld van één product. Zie eerst wat het wordt, zonder verplichting.",
     knop: "Proefbeeld aanvragen",
     subject: "Gratis proefbeeld",
-    uitgelicht: false,
   },
   {
     naam: "Per product",
@@ -136,7 +121,6 @@ const PAKKETTEN = [
     tekst: "Zes beelden: hoofdfoto, sfeer, details en een maattabel of infographic. Binnen drie werkdagen.",
     knop: "Bestellen",
     subject: "Productbeelden per product",
-    uitgelicht: true,
   },
   {
     naam: "Bestsellers",
@@ -145,21 +129,23 @@ const PAKKETTEN = [
     tekst: "Vijf producten, dertig beelden. Voor de producten waar je omzet zit.",
     knop: "Bestellen",
     subject: "Bestsellerspakket",
-    uitgelicht: false,
   },
 ];
 
 const STAPPEN = [
   {
+    nummer: "01",
     titel: "Je stuurt je productlink",
     tekst: "Plus drie tot vijf foto's van het echte product. Met je telefoon is prima.",
   },
   {
+    nummer: "02",
     titel: "Ik maak je beelden",
     tekst:
       "Met AI, maar productgetrouw: kleur, vorm en details kloppen met wat je klant ontvangt. Een betere foto, geen mooiere versie van je product.",
   },
   {
+    nummer: "03",
     titel: "Je zet ze op bol",
     tekst: "Binnen drie werkdagen in je mail, op het juiste formaat en klaar om te plaatsen.",
   },
@@ -192,65 +178,69 @@ export default async function BolPage({ params }: { params: Promise<{ lang: stri
   if (lang !== "nl") redirect("/bol");
 
   return (
-    <div className="text-shop-ink">
-      {/* Hero: voor en na naast elkaar, want dat is het hele argument. */}
-      <section aria-labelledby="bol-titel" className="bg-shop-bg">
-        <div className="mx-auto w-full max-w-5xl px-5 pt-12 pb-14 sm:px-8 sm:pt-16 sm:pb-20">
-          <p className="text-shop-small font-semibold tracking-[0.12em] text-shop-coral-ink uppercase">
-            Voor verkopers op bol
-          </p>
-          <h1
-            id="bol-titel"
-            className="mt-3 max-w-3xl font-display text-[2.25rem] leading-[1.1] text-shop-heading sm:text-[3rem]"
-          >
-            Productbeelden die verkopen op bol.
-          </h1>
-          <p className="mt-5 max-w-2xl text-shop-lead text-shop-ink">
+    <>
+      {/* 1 — Hero. Eerst de belofte in de displayschaal, dan pas beeld:
+          dezelfde opbouw als de homepage. De voor/na-strook breekt onder
+          de tekst uit de kolom naar de volle breedte, zoals de banden in
+          Diensten, want dat contrast ís het argument. */}
+      <section className="overflow-x-clip bg-bg px-6 pt-20 pb-section-sm sm:px-8 sm:pt-28 lg:px-12">
+        <Eyebrow>Voor verkopers op bol</Eyebrow>
+        {/* hyphens-auto: op 320px is "Productbeelden" op displaygrootte
+            breder dan de kolom. De pagina is Nederlands, dus de browser
+            weet waar hij mag afbreken. */}
+        <h1 className="mt-8 max-w-[18ch] text-pretty hyphens-auto text-display">
+          Productbeelden die verkopen op bol.
+        </h1>
+
+        <div className="mt-10 grid grid-cols-1 gap-y-8 lg:mt-14 lg:grid-cols-12 lg:gap-x-12">
+          <p className="max-w-[48ch] text-lead text-ink-muted lg:col-span-7">
             Hoofdfoto, sfeerbeelden en een infographic voor je bestsellers. Binnen drie werkdagen klaar, zonder
             fotoshoot.
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-4">
-            <a href={MAIL("Gratis proefbeeld")} className={PRIMARY}>
-              Vraag een gratis proefbeeld aan
-            </a>
-            <a href="#pakketten" className={SECONDARY}>
-              Bekijk de pakketten
-            </a>
+          <div className="lg:col-span-5 lg:col-start-8 lg:self-end">
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+              <a href={MAIL("Gratis proefbeeld")} className={SOLID}>
+                Vraag een gratis proefbeeld aan
+              </a>
+              <a href="#pakketten" className={ARROW}>
+                Bekijk de pakketten
+                <Pijl />
+              </a>
+            </div>
+            <p className="mt-5 text-small text-ink-faint">Gemaakt door een bol-verkoper, voor bol-verkopers.</p>
           </div>
+        </div>
 
-          <p className="mt-5 text-shop-small text-shop-muted">
-            Gemaakt door een bol-verkoper, voor bol-verkopers.
-          </p>
-
-          <div className="mt-12 grid gap-5 sm:grid-cols-2">
-            <figure>
-              <div className="relative aspect-square overflow-hidden border border-shop-border bg-shop-surface">
+        <div className="relative left-1/2 mt-14 w-screen -translate-x-1/2 lg:mt-20">
+          <div className="grid grid-cols-2">
+            <figure className="relative">
+              <div className="relative aspect-[4/5] sm:aspect-square">
                 <Image
                   src="/bol/voor-ledtuig-telefoonfoto.webp"
                   alt="Telefoonfoto van een blauw led-hondentuig dat in de hand wordt gehouden"
                   fill
                   priority
-                  sizes="(min-width: 640px) 50vw, 100vw"
+                  sizes="50vw"
                   className="object-cover"
                 />
               </div>
-              <figcaption className="mt-2 text-shop-small text-shop-muted">
+              <figcaption className="px-6 pt-3 text-micro tracking-[0.1em] text-ink-faint uppercase sm:px-8 lg:px-12">
                 Voor: telefoonfoto van het echte product
               </figcaption>
             </figure>
-            <figure>
-              <div className="relative aspect-square overflow-hidden border border-shop-border bg-shop-surface">
+            <figure className="relative">
+              <div className="relative aspect-[4/5] sm:aspect-square">
                 <Image
                   src="/bol/na-ledtuig-nacht.webp"
                   alt="Jack Russell 's avonds op een parkpad met een oplichtend blauw led-tuig"
                   fill
                   priority
-                  sizes="(min-width: 640px) 50vw, 100vw"
+                  sizes="50vw"
                   className="object-cover"
                 />
               </div>
-              <figcaption className="mt-2 text-shop-small text-shop-muted">
+              <figcaption className="px-6 pt-3 text-micro tracking-[0.1em] text-ink-faint uppercase sm:px-8 lg:px-12">
                 Na: AI-sfeerbeeld van hetzelfde tuig
               </figcaption>
             </figure>
@@ -258,88 +248,99 @@ export default async function BolPage({ params }: { params: Promise<{ lang: stri
         </div>
       </section>
 
-      {/* Waarom, met mijn eigen cijfers eronder. */}
-      <Band tone="light" labelledBy="waarom">
-        <h2 id="waarom" className={H2}>
-          Tien verkopers, één leveranciersfoto. Dan wint de laagste prijs.
-        </h2>
-        <div className="mt-6 max-w-2xl space-y-4 text-shop-body text-shop-muted">
-          <p>
-            Veel producten staan op bol meerdere keren, onder verschillende merknamen en met precies dezelfde
-            leveranciersfoto&apos;s. Eigen beelden laten zien hoe jouw product eruitziet in gebruik, en maken je listing
-            herkenbaar tussen de rest.
-          </p>
-          <p>
-            Ik verkoop zelf op bol, Kaufland en in een eigen webshop, en maak al mijn productbeelden zelf. Die
-            werkwijze gebruik ik ook voor jouw producten. Ik weet wat bol wil zien en waar een klant op klikt.
-          </p>
-        </div>
-        <p className="mt-4 text-shop-small text-shop-ink">Tibo Choquet, Umber Studio</p>
-
-        <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-shop-border pt-8">
-          {CIJFERS.map((cijfer) => (
-            <div key={cijfer.label}>
-              <dt className="sr-only">{cijfer.label}</dt>
-              <dd>
-                <span className="block font-display text-[1.75rem] leading-none text-shop-heading sm:text-[2.25rem]">
-                  {cijfer.waarde}
-                </span>
-                <span className="mt-2 block text-shop-small text-shop-muted">{cijfer.label}</span>
-              </dd>
+      {/* 2 — Het argument, op de lichte pivot van de huisstijl. Eén keer
+          per pagina, net als de Over-sectie op de homepage: dat is wat
+          hem een moment maakt in plaats van een tweede grondkleur. */}
+      <section aria-labelledby="waarom" className="bg-bg-light">
+        <Container wide>
+          <div className="grid grid-cols-1 gap-y-10 py-section-sm lg:grid-cols-12 lg:gap-x-12 lg:py-section">
+            <div className="lg:col-span-7">
+              <h2 id="waarom" className="text-pretty text-ink-on-light text-h1">
+                Tien verkopers, één leveranciersfoto. Dan wint de laagste prijs.
+              </h2>
             </div>
-          ))}
-        </dl>
-        <p className="mt-4 text-shop-small text-shop-muted">
-          Mijn eigen shop op bol, 1 september tot en met 3 december 2026.
-        </p>
-      </Band>
 
-      <Band tone="bg" labelledBy="wat-je-krijgt">
-        <h2 id="wat-je-krijgt" className={H2}>
+            <div className="lg:col-span-5 lg:col-start-8 lg:self-end">
+              <div className="max-w-[58ch] space-y-4 text-body text-ink-on-light-muted">
+                <p className="text-pretty">
+                  Veel producten staan op bol meerdere keren, onder verschillende merknamen en met precies dezelfde
+                  leveranciersfoto&apos;s. Eigen beelden laten zien hoe jouw product eruitziet in gebruik, en maken je
+                  listing herkenbaar tussen de rest.
+                </p>
+                <p className="text-pretty">
+                  Ik verkoop zelf op bol, Kaufland en in een eigen webshop, en maak al mijn productbeelden zelf. Die
+                  werkwijze gebruik ik ook voor jouw producten. Ik weet wat bol wil zien en waar een klant op klikt.
+                </p>
+              </div>
+              <p className="mt-6 font-display text-base text-ink-on-light-muted">Tibo Choquet, Umber Studio</p>
+            </div>
+          </div>
+
+          {/* Onder sm stapelen de cijfers: in drie kolommen is er op een
+              smalle telefoon 75px per kolom en breekt "producten verkocht"
+              uit zijn vak. */}
+          <dl className="grid grid-cols-1 gap-x-6 gap-y-8 border-t border-border-on-light pb-section-sm sm:grid-cols-3 sm:gap-y-0 lg:pb-section">
+            {CIJFERS.map((cijfer) => (
+              <div key={cijfer.label} className="pt-8">
+                <dt className="sr-only">{cijfer.label}</dt>
+                <dd>
+                  <span className="block font-display text-ink-on-light text-h2">{cijfer.waarde}</span>
+                  <span className="mt-2 block text-small text-ink-on-light-muted">{cijfer.label}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="pb-10 text-micro text-ink-on-light-muted">
+            Mijn eigen shop op bol, 1 september tot en met 3 december 2026.
+          </p>
+        </Container>
+      </section>
+
+      {/* 3 — Wat je krijgt. Haarlijnen boven elk item in plaats van zes
+          omkaderde vakjes: dat is hoe de rest van de site een lijst zet. */}
+      <section aria-labelledby="wat-je-krijgt" className="bg-bg px-6 py-section-sm sm:px-8 sm:py-section lg:px-12">
+        <h2 id="wat-je-krijgt" className="text-h1">
           Wat je krijgt, per product
         </h2>
-        <p className="mt-3 max-w-xl text-shop-body text-shop-muted">
+        <p className="mt-6 max-w-[48ch] text-lead text-ink-muted">
           Zes beelden die samen je listing vullen, klaar om te uploaden.
         </p>
-        <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+        <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
           {WAT_JE_KRIJGT.map((item) => (
-            <li key={item.titel} className="border border-shop-border bg-shop-surface p-5">
-              <h3 className="text-[1.125rem] font-semibold text-shop-ink">{item.titel}</h3>
-              <p className="mt-2 text-shop-body text-shop-muted">{item.tekst}</p>
+            <li key={item.titel} className="border-t border-border pt-6">
+              <h3 className="font-display text-ink text-h3">{item.titel}</h3>
+              <p className="mt-3 max-w-[40ch] text-body text-ink-muted">{item.tekst}</p>
             </li>
           ))}
         </ul>
-      </Band>
+      </section>
 
-      {/* De complete set. Vier kolommen vanaf sm, met de hoofdfoto over
-          2x2; daaronder twee kolommen, zodat de tegels op een telefoon
-          nog groot genoeg blijven om iets aan te zien. */}
-      <Band tone="raised" labelledBy="complete-set">
-        <h2 id="complete-set" className={H2}>
-          Eén product, een complete set
-        </h2>
-        <p className="mt-3 max-w-2xl text-shop-body text-shop-muted">
-          Alle beelden van het led-tuig uit mijn eigen shop. Naast sfeer laten ze zien hoe het werkt, wat erin zit en
-          welke maat past: de vragen die een klant heeft voordat hij koopt.
-        </p>
+      {/* 4 — De complete set, van rand tot rand. Dertien vierkanten in
+          één raster, met de hoofdfoto over 2×2; op een telefoon twee
+          kolommen, zodat een tegel groot genoeg blijft om iets aan te
+          zien. */}
+      <section aria-labelledby="complete-set" className="overflow-x-clip bg-bg-raised py-section-sm sm:py-section">
+        <div className="px-6 sm:px-8 lg:px-12">
+          <h2 id="complete-set" className="text-h1">
+            Eén product, een complete set
+          </h2>
+          <p className="mt-6 max-w-[58ch] text-lead text-ink-muted">
+            Alle beelden van het led-tuig uit mijn eigen shop. Naast sfeer laten ze zien hoe het werkt, wat erin zit en
+            welke maat past: de vragen die een klant heeft voordat hij koopt.
+          </p>
+        </div>
 
-        <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+        <ul className="relative left-1/2 mt-12 grid w-screen -translate-x-1/2 grid-cols-2 gap-1 sm:grid-cols-4 lg:mt-16">
           {SET.map((beeld, i) => (
-            <li
-              key={beeld.src}
-              className={i === 0 ? "col-span-2 row-span-2" : undefined}
-            >
-              <div className="relative aspect-square overflow-hidden border border-shop-border bg-shop-surface">
+            <li key={beeld.src} className={i === 0 ? "col-span-2 row-span-2" : undefined}>
+              <div className="relative aspect-square">
                 <Image
                   src={beeld.src}
                   alt={beeld.alt}
                   fill
                   loading="lazy"
-                  sizes={
-                    i === 0
-                      ? "(min-width: 640px) 50vw, 100vw"
-                      : "(min-width: 640px) 25vw, 50vw"
-                  }
+                  sizes={i === 0 ? "(min-width: 640px) 50vw, 100vw" : "(min-width: 640px) 25vw, 50vw"}
                   className="object-cover"
                 />
               </div>
@@ -347,102 +348,108 @@ export default async function BolPage({ params }: { params: Promise<{ lang: stri
           ))}
         </ul>
 
-        <p className="mt-6 max-w-2xl text-shop-small text-shop-muted">
+        <p className="mt-10 max-w-[58ch] px-6 text-small text-ink-faint sm:px-8 lg:px-12">
           Deze set telt dertien beelden. Het pakket per product bevat er zes; een complete set als deze maak ik op
           aanvraag.
         </p>
-      </Band>
+      </section>
 
-      <Band tone="deeper" id="pakketten" labelledBy="pakketten-titel">
-        <h2 id="pakketten-titel" className={H2}>
+      {/* 5 — Pakketten. Drie kolommen gescheiden door haarlijnen, geen
+          dozen: de prijs doet het werk, niet een rand eromheen. */}
+      <section id="pakketten" aria-labelledby="pakketten-titel" className="bg-bg px-6 py-section-sm sm:px-8 sm:py-section lg:px-12">
+        <h2 id="pakketten-titel" className="text-h1">
           Pakketten
         </h2>
-        <ul className="mt-8 grid gap-6 lg:grid-cols-3">
+
+        <ul className="mt-12 grid gap-y-12 lg:mt-16 lg:grid-cols-3 lg:gap-x-12">
           {PAKKETTEN.map((pakket) => (
-            <li
-              key={pakket.naam}
-              className={`flex flex-col border bg-shop-surface p-6 ${
-                pakket.uitgelicht ? "border-2 border-shop-heading" : "border-shop-border"
-              }`}
-            >
-              <h3 className="text-[1.125rem] font-semibold text-shop-ink">{pakket.naam}</h3>
-              <p className="mt-2 font-display text-[2rem] leading-none text-shop-heading">{pakket.prijs}</p>
-              {pakket.perProduct && (
-                <p className="mt-1 text-shop-small text-shop-muted">{pakket.perProduct}</p>
-              )}
-              <p className="mt-4 flex-1 text-shop-body text-shop-muted">{pakket.tekst}</p>
-              <a
-                href={MAIL(pakket.subject)}
-                className={`mt-6 ${pakket.uitgelicht ? PRIMARY : SECONDARY} w-full`}
-              >
+            <li key={pakket.naam} className="flex flex-col border-t border-border-strong pt-8">
+              <p className="text-xs tracking-[0.15em] text-ink-faint uppercase">{pakket.naam}</p>
+              <p className="mt-4 font-display text-ink text-h2">{pakket.prijs}</p>
+              {pakket.perProduct && <p className="mt-1 text-small text-ink-faint">{pakket.perProduct}</p>}
+              <p className="mt-5 max-w-[38ch] flex-1 text-body text-ink-muted">{pakket.tekst}</p>
+              <a href={MAIL(pakket.subject)} className={`${ARROW} mt-7 self-start`}>
                 {pakket.knop}
+                <Pijl />
               </a>
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-shop-small text-shop-muted">
+
+        <p className="mt-14 max-w-[58ch] text-small text-ink-faint">
           Prijzen zijn exclusief btw. Elke maand nieuwe producten? Vraag naar een vast maandtarief.
         </p>
-      </Band>
+      </section>
 
-      <Band tone="bg" labelledBy="zo-werkt-het">
-        <h2 id="zo-werkt-het" className={H2}>
+      {/* 6 — Zo werkt het. Grote nummers en haarlijnen, zoals de vier
+          processtappen op de homepage. */}
+      <section aria-labelledby="zo-werkt-het" className="bg-bg-raised px-6 py-section-sm sm:px-8 sm:py-section lg:px-12">
+        <h2 id="zo-werkt-het" className="text-h1">
           Zo werkt het
         </h2>
-        <ol className="mt-8 divide-y divide-shop-border border-y border-shop-border">
+
+        <ol className="mt-12 grid gap-y-12 lg:mt-16 lg:grid-cols-3 lg:gap-x-12">
           {STAPPEN.map((stap) => (
-            <li key={stap.titel} className="py-5">
-              <h3 className="text-[1.125rem] font-semibold text-shop-ink">{stap.titel}</h3>
-              <p className="mt-2 max-w-2xl text-shop-body text-shop-muted">{stap.tekst}</p>
+            <li key={stap.nummer} className="border-t border-border pt-8">
+              <p className="font-display text-h3 text-ink-faint">{stap.nummer}</p>
+              <h3 className="mt-4 font-display text-ink text-h3">{stap.titel}</h3>
+              <p className="mt-3 max-w-[40ch] text-body text-ink-muted">{stap.tekst}</p>
             </li>
           ))}
         </ol>
-      </Band>
+      </section>
 
-      <Band tone="raised" labelledBy="vragen">
-        <h2 id="vragen" className={H2}>
+      {/* 7 — Vragen. Native <details>: opent zonder JavaScript en is met
+          het toetsenbord te bedienen zonder dat daar iets voor nodig is. */}
+      <section aria-labelledby="vragen" className="bg-bg px-6 py-section-sm sm:px-8 sm:py-section lg:px-12">
+        <h2 id="vragen" className="text-h1">
           Vragen
         </h2>
-        {/* Native <details>: opent zonder JavaScript en is met het
-            toetsenbord te bedienen zonder dat daar iets voor nodig is. */}
-        <div className="mt-8 divide-y divide-shop-border border-y border-shop-border">
+
+        <div className="mt-10 lg:mt-14">
           {VRAGEN.map((item) => (
-            <details key={item.vraag} className="group">
-              <summary className="flex min-h-[3.5rem] cursor-pointer list-none items-center justify-between gap-4 py-4 text-left text-[1.125rem] font-semibold text-shop-heading marker:content-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-shop-coral-ink">
+            <details key={item.vraag} className="group border-t border-border last:border-b">
+              <summary className="flex min-h-[4.5rem] cursor-pointer list-none items-center justify-between gap-6 py-5 text-left font-display text-ink text-h3 marker:content-none transition-colors hover:text-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
                 {item.vraag}
                 <span
                   aria-hidden="true"
-                  className="shrink-0 text-2xl leading-none text-shop-muted transition-transform group-open:rotate-45"
+                  className="shrink-0 font-display text-h3 text-ink-faint transition-transform duration-200 group-open:rotate-45"
                 >
                   +
                 </span>
               </summary>
-              <p className="max-w-2xl pb-5 text-shop-body text-shop-muted">{item.antwoord}</p>
+              <p className="max-w-[62ch] pb-7 text-body text-ink-muted">{item.antwoord}</p>
             </details>
           ))}
         </div>
-      </Band>
+      </section>
 
-      <Band tone="deeper" labelledBy="afsluiter">
-        <h2 id="afsluiter" className={H2}>
-          Stuur je productlink. Binnen twee werkdagen staat je proefbeeld in je mail.
-        </h2>
-        <div className="mt-7 flex flex-wrap items-center gap-4">
-          <a href={MAIL("Gratis proefbeeld")} className={PRIMARY}>
-            Vraag een gratis proefbeeld aan
-          </a>
-          <a
-            href={`mailto:${site.email}`}
-            className="text-shop-body font-medium text-shop-heading underline underline-offset-4 hover:text-shop-coral-ink"
-          >
-            {site.email}
-          </a>
+      {/* 8 — Afsluiter, in dezelfde vorm als de contactsectie: één zin op
+          sectieschaal en daaronder de manier om te beginnen. */}
+      <section aria-labelledby="afsluiter" className="bg-bg px-6 pb-section-sm sm:px-8 sm:pb-section lg:px-12">
+        <div className="border-t border-border-strong pt-12 lg:pt-16">
+          <h2 id="afsluiter" className="max-w-[24ch] text-pretty text-h1">
+            Stuur je productlink. Binnen twee werkdagen staat je proefbeeld in je mail.
+          </h2>
+
+          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <a href={MAIL("Gratis proefbeeld")} className={SOLID}>
+              Vraag een gratis proefbeeld aan
+            </a>
+            <a
+              href={`mailto:${site.email}`}
+              className="text-sm text-ink-muted underline-offset-4 hover:text-ink hover:underline"
+            >
+              {site.email}
+            </a>
+          </div>
+
+          <p className="mt-10 max-w-[58ch] text-body text-ink-muted">
+            Ook een eigen webshop naast bol, zodat je minder afhankelijk bent van de commissie? Die bouw ik ook. Vraag
+            ernaar in dezelfde mail.
+          </p>
         </div>
-        <p className="mt-6 max-w-2xl text-shop-body text-shop-muted">
-          Ook een eigen webshop naast bol, zodat je minder afhankelijk bent van de commissie? Die bouw ik ook. Vraag
-          ernaar in dezelfde mail.
-        </p>
-      </Band>
-    </div>
+      </section>
+    </>
   );
 }

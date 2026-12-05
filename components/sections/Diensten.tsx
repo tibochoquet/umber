@@ -3,7 +3,10 @@
 import { useState } from "react";
 import Image from "next/image";
 import Container from "../ui/Container";
-import { services } from "../../lib/data/services";
+import { servicesByLocale } from "../../lib/data/services";
+import { ui } from "../../lib/data/ui";
+import type { Service, ServiceTier } from "../../lib/types";
+import type { Locale } from "../../lib/i18n";
 import { useActiveSection } from "../../lib/hooks/useActiveSection";
 
 // One shared grammar with Work's lead cases: a small hanging mono number
@@ -20,7 +23,7 @@ const priceNoteClass = "mt-1 max-w-[52ch] text-micro text-ink-faint";
 // "By arrangement"), so it's a shared constant rather than per-service data.
 const vatNoteClass = "text-micro text-ink-faint";
 
-type Tier = (typeof services)[number]["tier"];
+type Tier = ServiceTier;
 
 const rowIds = ["service-row-01", "service-row-02", "service-row-03"];
 
@@ -119,13 +122,15 @@ function ServiceRow({
   id,
   rowIndex,
   service,
+  vatNote,
   hoveredTier,
   onHoverTier,
   mobileActiveTier,
 }: {
   id: string;
   rowIndex: number;
-  service: (typeof services)[number];
+  service: Service;
+  vatNote: string;
   hoveredTier: Tier | null;
   onHoverTier: (tier: Tier) => void;
   mobileActiveTier: Tier;
@@ -199,7 +204,7 @@ function ServiceRow({
         <div className="lg:col-span-5 lg:col-start-8">
           <p className={descriptionClass}>{service.omschrijving}</p>
           <p className={priceLabelClass}>{service.priceLabel}</p>
-          <p className={vatNoteClass}>Excl. VAT</p>
+          <p className={vatNoteClass}>{vatNote}</p>
           {service.priceNote && <p className={priceNoteClass}>{service.priceNote}</p>}
           {service.terms.map((term) => (
             <p key={term} className={priceNoteClass}>
@@ -212,7 +217,9 @@ function ServiceRow({
   );
 }
 
-export default function Diensten() {
+export default function Diensten({ lang }: { lang: Locale }) {
+  const services = servicesByLocale[lang];
+  const vatNote = ui[lang].vatNote;
   const primair = services.find((s) => s.tier === "primary")!;
   const secundair = services.find((s) => s.tier === "secondary")!;
   const opAanvraag = services.find((s) => s.tier === "onRequest")!;
@@ -232,6 +239,7 @@ export default function Diensten() {
             id={rowIds[0]}
             rowIndex={0}
             service={primair}
+            vatNote={vatNote}
             hoveredTier={hoveredTier}
             onHoverTier={setHoveredTier}
             mobileActiveTier={mobileActiveTier}
@@ -240,6 +248,7 @@ export default function Diensten() {
             id={rowIds[1]}
             rowIndex={1}
             service={secundair}
+            vatNote={vatNote}
             hoveredTier={hoveredTier}
             onHoverTier={setHoveredTier}
             mobileActiveTier={mobileActiveTier}
@@ -248,6 +257,7 @@ export default function Diensten() {
             id={rowIds[2]}
             rowIndex={2}
             service={opAanvraag}
+            vatNote={vatNote}
             hoveredTier={hoveredTier}
             onHoverTier={setHoveredTier}
             mobileActiveTier={mobileActiveTier}

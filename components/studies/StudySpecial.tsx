@@ -4,6 +4,8 @@ import { useState } from "react";
 import Image from "next/image";
 import type { Study, StudyClip, StudyImage } from "../../lib/types";
 import StudyClipPlayer from "./StudyClipPlayer";
+import { ui } from "../../lib/data/ui";
+import type { Locale } from "../../lib/i18n";
 
 // Three of the 24 studies exist to show something a flat gallery cannot:
 // an empty room against the same room staged, one kitchen in three
@@ -107,12 +109,14 @@ function Compare({ room, before, after }: { room: string; before: StudyImage; af
 }
 
 interface Props {
+  lang: Locale;
   study: Study;
   images: Record<string, StudyImage>;
   clips: Record<string, StudyClip>;
 }
 
-export default function StudySpecial({ study, images, clips }: Props) {
+export default function StudySpecial({ study, images, clips, lang }: Props) {
+  const labels = ui[lang].studies;
   const special = study.special;
   const [option, setOption] = useState(0);
 
@@ -140,10 +144,10 @@ export default function StudySpecial({ study, images, clips }: Props) {
     const active = special.options[option];
     return (
       <section className="mt-24">
-        <h2 className="font-display text-h2 text-ink">Styles</h2>
+        <h2 className="font-display text-h2 text-ink">{labels.styles}</h2>
         <div className="mt-8">
           <Tabs
-            group="Styles"
+            group={labels.styles}
             labels={special.options.map((o) => o.label)}
             active={option}
             onSelect={setOption}
@@ -179,7 +183,7 @@ export default function StudySpecial({ study, images, clips }: Props) {
 
   return (
     <section className="mt-24">
-      <h2 className="font-display text-h2 text-ink">Seasons</h2>
+      <h2 className="font-display text-h2 text-ink">{labels.seasons}</h2>
 
       {/* The four seasons are the control as well as the evidence: one
           large frame that swaps in place, picked from thumbnails rather
@@ -210,7 +214,7 @@ export default function StudySpecial({ study, images, clips }: Props) {
             almost the size of the frame they control, and the page lost
             its hierarchy. */}
         <div>
-          <div role="tablist" aria-label="Seasons" className="grid grid-cols-4 gap-2 sm:gap-3">
+          <div role="tablist" aria-label={labels.seasons} className="grid grid-cols-4 gap-2 sm:gap-3">
             {special.options.map((season, i) => {
               const thumb = images[season.image];
               return (

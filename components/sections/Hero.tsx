@@ -3,13 +3,14 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import Button from "../ui/Button";
-import { site } from "../../lib/data/site";
+import { site, siteCopy } from "../../lib/data/site";
+import type { Locale } from "../../lib/i18n";
 
 // De volledige zin uit lib/data/site.ts blijft ongewijzigd (geen
 // datawijziging) — hier alleen gesplitst op de komma zodat het eerste deel
 // enorm groot kan staan zonder dat de hele zin op die schaal tot
-// onleesbare wraptekst leidt.
-const [titelGroot, titelKlein] = site.hero.titel.split(", ");
+// onleesbare wraptekst leidt. Beide talen hebben die komma; staat hij er
+// niet, dan valt alleen het kleine tweede deel weg.
 
 // Matches the timestamp public/assets/hero-poster.jpg was extracted from
 // (the sculpture-gallery scene) — used to seek the paused video to that
@@ -24,7 +25,9 @@ function ExpandIcon() {
   );
 }
 
-export default function Hero() {
+export default function Hero({ lang }: { lang: Locale }) {
+  const copy = siteCopy[lang];
+  const [titelGroot, titelKlein] = copy.hero.titel.split(", ");
   const shouldReduceMotion = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
@@ -279,9 +282,9 @@ export default function Hero() {
         </div>
 
         <div className="max-w-[52ch] lg:ml-auto lg:text-right">
-          <p className="text-lead text-ink">{site.hero.intro}</p>
+          <p className="text-lead text-ink">{copy.hero.intro}</p>
           <Button href="#contact" className="mt-6">
-            {site.hero.ctaPrimair}
+            {copy.hero.ctaPrimair}
           </Button>
         </div>
       </div>

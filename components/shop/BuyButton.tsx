@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { formatPrice } from "../../lib/shop/pricing";
+import { shopUi } from "../../lib/data/ui-shop";
+import type { Locale } from "../../lib/i18n";
 
 /**
  * Sends the slug and nothing else. The amount is decided on the server
@@ -11,14 +13,17 @@ import { formatPrice } from "../../lib/shop/pricing";
 export default function BuyButton({
   slug,
   cents,
+  lang,
   className = "",
-  label = "Koop het boek",
+  label,
 }: {
   slug: string;
   cents: number;
+  lang: Locale;
   className?: string;
   label?: string;
 }) {
+  const copy = shopUi[lang].buy;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -36,9 +41,9 @@ export default function BuyButton({
         window.location.href = data.url;
         return;
       }
-      setError(data.error ?? "Afrekenen lukt nu niet.");
+      setError(data.error ?? copy.failed);
     } catch {
-      setError("Afrekenen lukt nu niet. Controleer je internet en probeer het nog eens.");
+      setError(copy.failedNetwork);
     }
     setBusy(false);
   }
@@ -51,7 +56,7 @@ export default function BuyButton({
         disabled={busy}
         className="flex min-h-[3.5rem] w-full items-center justify-center bg-shop-heading px-7 text-center text-[1.125rem] font-semibold text-white transition-colors hover:bg-shop-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-shop-coral-ink disabled:opacity-70 sm:w-auto"
       >
-        {busy ? "Een moment…" : `${label} — ${formatPrice(cents)}`}
+        {busy ? copy.busy : `${label ?? copy.label} — ${formatPrice(cents, "EUR", lang)}`}
       </button>
       {error && (
         <p role="alert" className="mt-3 text-shop-small text-shop-coral-ink">

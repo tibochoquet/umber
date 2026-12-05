@@ -2,9 +2,9 @@
 // (metadataBase, sitemap.ts, robots.ts). umberstudio.nl is now attached
 // to this Vercel project, replacing the earlier umber.studio (which
 // redirected to a parked-domain page — see the launch-checklist report)
-// as the intended domain. DNS for umberstudio.nl isn't verified yet
-// (needs an A record at the registrar), but robots.txt still disallows
-// all crawling, so nothing depends on it resolving before that lands.
+// as the intended domain. De site draait er inmiddels op en robots.txt
+// staat crawlen toe (app/robots.ts, `allow: "/"`); de opmerking die hier
+// eerst stond, dat alles nog geblokkeerd was, klopte niet meer.
 // Override with NEXT_PUBLIC_SITE_URL if a different domain becomes live
 // instead.
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://umberstudio.nl";

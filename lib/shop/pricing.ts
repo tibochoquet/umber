@@ -1,4 +1,5 @@
 import type { Product, SalePeriod } from "../../content/products";
+import type { Locale } from "../i18n";
 
 /**
  * What the product costs right now.
@@ -36,14 +37,18 @@ export function activePrice(product: Product, now: Date = new Date()): ActivePri
   return { cents: product.priceCents, listCents: product.priceCents, onSale: false, sale: null, upcoming };
 }
 
-/** "€ 19,95" — Dutch formatting, which is what the buyer expects. */
-export function formatPrice(cents: number, currency: string = "EUR"): string {
-  return new Intl.NumberFormat("nl-NL", { style: "currency", currency }).format(cents / 100);
+// Nederlands blijft de standaard: de mail na een bestelling en de
+// webhook draaien buiten een pagina om en hebben geen taal bij zich.
+const intlLocale: Record<Locale, string> = { nl: "nl-NL", en: "en-GB" };
+
+/** "€ 19,95" (nl) of "€19.95" (en) — de munt blijft de euro. */
+export function formatPrice(cents: number, currency: string = "EUR", lang: Locale = "nl"): string {
+  return new Intl.NumberFormat(intlLocale[lang], { style: "currency", currency }).format(cents / 100);
 }
 
-/** "30 november" / "vrijdag 27 november" for the sale lines. */
-export function formatSaleDate(iso: string, withWeekday = false): string {
-  return new Intl.DateTimeFormat("nl-NL", {
+/** "30 november" / "vrijdag 27 november", of "30 November" / "Friday 27 November". */
+export function formatSaleDate(iso: string, withWeekday = false, lang: Locale = "nl"): string {
+  return new Intl.DateTimeFormat(intlLocale[lang], {
     weekday: withWeekday ? "long" : undefined,
     day: "numeric",
     month: "long",

@@ -5,6 +5,7 @@ import { useReducedMotion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Case, CaseMedium } from "../../lib/types";
+import { localeHref, type Locale } from "../../lib/i18n";
 
 const mediumLabel: Record<CaseMedium, string> = {
   film: "Film",
@@ -37,7 +38,7 @@ function PlayBadge() {
 // once the track scrolls past one full set's width it silently jumps
 // back by that width, which is invisible since the next frame is
 // identical to the one nine cards ago.
-export default function CaseCarousel({ cases }: { cases: Case[] }) {
+export default function CaseCarousel({ cases, lang }: { cases: Case[]; lang: Locale }) {
   const shouldReduceMotion = useReducedMotion();
   const trackRef = useRef<HTMLDivElement>(null);
   const setWidthRef = useRef(0);
@@ -214,7 +215,7 @@ export default function CaseCarousel({ cases }: { cases: Case[] }) {
         return (
           <Link
             key={`${caseStudy.slug}-${i}`}
-            href={`/work/${caseStudy.slug}`}
+            href={localeHref(lang, `/work/${caseStudy.slug}`)}
             draggable={false}
             className="group w-[80vw] flex-none sm:w-[55vw] lg:w-[42vw]"
             // Without this, releasing a drag over a card fires as a click

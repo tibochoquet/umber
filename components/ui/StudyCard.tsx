@@ -4,9 +4,11 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Study } from "../../lib/types";
+import { localeHref, type Locale } from "../../lib/i18n";
 
 interface Props {
   study: Study;
+  lang: Locale;
   /** Only the first row of the first grid on a page should set this. */
   priority?: boolean;
   /** Has to be passed in: the same card runs four-across on the home
@@ -24,7 +26,7 @@ interface Props {
 // of video until a pointer actually lands on one. The still stays
 // underneath and the film fades over it once it is genuinely playing, so
 // a slow connection shows the photograph rather than a black box.
-export default function StudyCard({ study, priority = false, sizes }: Props) {
+export default function StudyCard({ study, lang, priority = false, sizes }: Props) {
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
 
@@ -49,7 +51,7 @@ export default function StudyCard({ study, priority = false, sizes }: Props) {
 
   return (
     <Link
-      href={`/studies/${study.slug}`}
+      href={localeHref(lang, `/studies/${study.slug}`)}
       className="group block"
       onMouseEnter={start}
       onMouseLeave={stop}

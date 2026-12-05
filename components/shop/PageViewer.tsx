@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import type { Product } from "../../content/products";
+import { shopUi } from "../../lib/data/ui-shop";
+import type { Locale } from "../../lib/i18n";
 
 /**
  * Eight real pages out of the book, one at a time.
@@ -14,7 +16,8 @@ import type { Product } from "../../content/products";
  * flatter the book: a chapter opener, a page of copyable prompts, a
  * before-and-after, and the prompt card.
  */
-export default function PageViewer({ product }: { product: Product }) {
+export default function PageViewer({ product, lang }: { product: Product; lang: Locale }) {
+  const copy = shopUi[lang].viewer;
   const pages = product.preview;
   // Opens on a page with an exercise on it, not on the cover: the cover
   // is already six inches up the page in the hero, and the question this
@@ -46,7 +49,7 @@ export default function PageViewer({ product }: { product: Product }) {
               niet meekleuren als de sectie donkerblauw is — dan zou het
               crème op wit worden. */}
           <span className="pointer-events-none absolute top-3 right-3 bg-[#13303d]/80 px-2 py-1 text-xs font-semibold tracking-wide text-white uppercase">
-            Voorbeeld
+            {copy.badge}
           </span>
         </div>
 
@@ -57,7 +60,7 @@ export default function PageViewer({ product }: { product: Product }) {
             className="flex min-h-12 min-w-12 items-center justify-center border border-shop-border bg-shop-surface px-4 text-shop-small font-medium text-shop-ink transition-colors hover:bg-shop-bg focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-shop-coral-ink"
           >
             <span aria-hidden="true">←</span>
-            <span className="sr-only">Vorige pagina</span>
+            <span className="sr-only">{copy.previous}</span>
           </button>
 
           <p aria-live="polite" className="text-center text-shop-small text-shop-muted">
@@ -74,7 +77,7 @@ export default function PageViewer({ product }: { product: Product }) {
             className="flex min-h-12 min-w-12 items-center justify-center border border-shop-border bg-shop-surface px-4 text-shop-small font-medium text-shop-ink transition-colors hover:bg-shop-bg focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-shop-coral-ink"
           >
             <span aria-hidden="true">→</span>
-            <span className="sr-only">Volgende pagina</span>
+            <span className="sr-only">{copy.next}</span>
           </button>
         </div>
       </div>

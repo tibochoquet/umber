@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { formatPrice } from "../../lib/shop/pricing";
 import BuyButton from "./BuyButton";
+import type { Locale } from "../../lib/i18n";
 
 /**
  * A buy bar that sticks to the bottom on a phone, once the hero's own
@@ -10,7 +11,17 @@ import BuyButton from "./BuyButton";
  * button at the foot of the page does the same job without covering
  * anything.
  */
-export default function StickyBuyBar({ slug, cents, listCents }: { slug: string; cents: number; listCents: number }) {
+export default function StickyBuyBar({
+  slug,
+  cents,
+  listCents,
+  lang,
+}: {
+  slug: string;
+  cents: number;
+  listCents: number;
+  lang: Locale;
+}) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -38,9 +49,9 @@ export default function StickyBuyBar({ slug, cents, listCents }: { slug: string;
           there is genuinely one to strike through. */}
       <div className="mx-auto flex max-w-5xl items-center gap-3">
         {cents !== listCents && (
-          <span className="shrink-0 text-sm text-shop-muted line-through">{formatPrice(listCents)}</span>
+          <span className="shrink-0 text-sm text-shop-muted line-through">{formatPrice(listCents, "EUR", lang)}</span>
         )}
-        <BuyButton slug={slug} cents={cents} className="min-w-0 flex-1" label="Koop het boek" />
+        <BuyButton slug={slug} cents={cents} lang={lang} className="min-w-0 flex-1" />
       </div>
     </div>
   );

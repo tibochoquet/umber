@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import Container from "../ui/Container";
-import { processSteps } from "../../lib/data/process";
+import { processByLocale } from "../../lib/data/process";
+import type { Locale } from "../../lib/i18n";
 import { useScrollStep } from "../../lib/hooks/useScrollStep";
 
 // ═════════════════════════════════════════════════════════════════════
@@ -43,7 +44,9 @@ const stepImages: (string | null)[] = [
   HOW_IT_WORKS_IMAGE_04,
 ];
 
-const stepIds = processSteps.map((step) => `process-step-${step.stap}`);
+// De stapnummers zijn in beide talen dezelfde ("1" tot "4"), dus de id's
+// mogen uit één taal komen; ze staan in de DOM en worden nooit gelezen.
+const stepIds = processByLocale.nl.map((step) => `process-step-${step.stap}`);
 
 const SECTION_ID = "how-it-works-stage";
 const RUNWAY_ID = "how-it-works-runway";
@@ -173,7 +176,8 @@ function ImageStage({ activeIndex }: { activeIndex: number }) {
   );
 }
 
-export default function HowItWorks() {
+export default function HowItWorks({ lang }: { lang: Locale }) {
+  const processSteps = processByLocale[lang];
   // Scrolling drives the steps on both breakpoints: the section counts
   // 1 to 4 on its own as it passes, without anything being hovered or
   // tapped. Pointing at a step overrides that and holds it, and keeps

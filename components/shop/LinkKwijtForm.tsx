@@ -1,8 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { shopUi } from "../../lib/data/ui-shop";
+import type { Locale } from "../../lib/i18n";
 
-export default function LinkKwijtForm() {
+export default function LinkKwijtForm({ lang }: { lang: Locale }) {
+  const copy = shopUi[lang].lost;
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [message, setMessage] = useState("");
@@ -21,11 +24,11 @@ export default function LinkKwijtForm() {
         setMessage(data.message);
         setState("done");
       } else {
-        setMessage(data.error ?? data.message ?? "Dat lukte niet. Probeer het zo nog eens.");
+        setMessage(data.error ?? data.message ?? copy.failed);
         setState("error");
       }
     } catch {
-      setMessage("Dat lukte niet. Controleer je internet en probeer het nog eens.");
+      setMessage(copy.failedNetwork);
       setState("error");
     }
   }
@@ -59,7 +62,7 @@ export default function LinkKwijtForm() {
         disabled={state === "sending"}
         className="mt-5 flex min-h-[3.5rem] w-full items-center justify-center bg-shop-heading px-7 text-[1.125rem] font-semibold text-white transition-colors hover:bg-shop-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-shop-coral-ink disabled:opacity-70 sm:w-auto"
       >
-        {state === "sending" ? "Versturen…" : "Stuur mij een nieuwe link"}
+        {state === "sending" ? copy.busy : copy.button}
       </button>
       {state === "error" && (
         <p role="alert" className="mt-4 text-shop-body text-shop-coral-ink">

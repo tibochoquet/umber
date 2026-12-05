@@ -1,11 +1,26 @@
 import Link from "next/link";
 import LogoLockupVertical from "../ui/LogoLockupVertical";
 import { site } from "../../lib/data/site";
+import { ui } from "../../lib/data/ui";
+import { localeHref, type Locale } from "../../lib/i18n";
 
-export default function Footer() {
+// De voet toont niet de hele navigatie: "Over" valt weg, de rest houdt
+// deze volgorde aan. Via de href gekozen en niet via de index, zodat een
+// wijziging in de navigatie hier niet stilletjes iets anders oplevert.
+const footerOrder = ["/#services", "/#work", "/#studies", "/shop", "/#contact"];
+
+export default function Footer({ lang }: { lang: Locale }) {
+  const copy = ui[lang];
+  const links = footerOrder
+    .map((href) => copy.nav.find((item) => item.href === href))
+    .filter((item): item is { label: string; href: string } => Boolean(item));
+
   return (
     <footer className="bg-bg px-6 pt-20 pb-8 sm:px-8 lg:px-12">
-      <Link href="/" className="block text-ink transition-colors duration-200 hover:text-accent-strong">
+      <Link
+        href={localeHref(lang, "/")}
+        className="block text-ink transition-colors duration-200 hover:text-accent-strong"
+      >
         <LogoLockupVertical className="h-auto w-[clamp(14rem,45vw,28rem)]" />
       </Link>
 
@@ -13,21 +28,11 @@ export default function Footer() {
         <div className="flex flex-wrap gap-x-8 gap-y-2 text-xs tracking-[0.1em] text-ink uppercase">
           {/* Root-relative: the footer is in the layout, so a bare
               fragment did nothing at all on /studies and /work/... */}
-          <Link href="/#services" className="hover:text-ink">
-            Services
-          </Link>
-          <Link href="/#work" className="hover:text-ink">
-            Work
-          </Link>
-          <Link href="/studies" className="hover:text-ink">
-            Studies
-          </Link>
-          <Link href="/shop" className="hover:text-ink">
-            Shop
-          </Link>
-          <Link href="/#contact" className="hover:text-ink">
-            Contact
-          </Link>
+          {links.map((item) => (
+            <Link key={item.href} href={localeHref(lang, item.href)} className="hover:text-ink">
+              {item.label}
+            </Link>
+          ))}
         </div>
 
         <div className="flex gap-x-6 text-xs tracking-[0.1em] text-ink uppercase">
@@ -39,17 +44,25 @@ export default function Footer() {
         </div>
       </div>
 
+      {/* Privacy en voorwaarden staan alleen in het Nederlands en wijzen
+          daarom altijd naar het kale pad, ook vanaf de Engelse kant. Een
+          vertaalde versie naast een Nederlandse maakt onduidelijk welke
+          geldt; op Engels staat daar een regel onder die dat zegt. */}
       <p className="mt-8 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[11px] text-ink-faint">
         <span>
           &copy; {new Date().getFullYear()} {site.naam}
         </span>
         <Link href="/privacy" className="hover:text-ink-muted hover:underline">
-          Privacy
+          {copy.footer.privacy}
         </Link>
         <Link href="/voorwaarden" className="hover:text-ink-muted hover:underline">
-          Terms &amp; conditions
+          {copy.footer.terms}
         </Link>
       </p>
+
+      {copy.footer.legalNote && (
+        <p className="mt-2 text-[11px] text-ink-faint">{copy.footer.legalNote}</p>
+      )}
 
       {/* Dienstenwet / art. 3:15d BW identification duty — trade name,
           address, KVK and VAT id, findable on every page via the footer.

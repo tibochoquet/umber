@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Container from "../ui/Container";
-import { site } from "../../lib/data/site";
+import { site, siteCopy } from "../../lib/data/site";
+import type { Locale } from "../../lib/i18n";
 
-export default function Contact() {
+export default function Contact({ lang }: { lang: Locale }) {
+  const copy = siteCopy[lang];
   return (
     // Less bottom room than before: the section used to end on a line of
     // text, which wanted air before the footer. It ends on a full-bleed
@@ -15,8 +17,8 @@ export default function Contact() {
       <div className="py-16">
         <Container wide>
           <div className="ml-auto max-w-2xl text-right">
-            <h2 className="text-h1">{site.contact.titel}</h2>
-            <p className="mt-5 ml-auto max-w-[56ch] text-lead text-ink-muted">{site.contact.tekst}</p>
+            <h2 className="text-h1">{copy.contact.titel}</h2>
+            <p className="mt-5 ml-auto max-w-[56ch] text-lead text-ink-muted">{copy.contact.tekst}</p>
           </div>
         </Container>
       </div>
@@ -52,17 +54,17 @@ export default function Contact() {
             <div className="space-y-4">
               <div>
                 <a
-                  href={`mailto:${site.contact.email}`}
+                  href={`mailto:${site.email}`}
                   className="text-2xl text-ink underline decoration-transparent underline-offset-4 transition-colors duration-200 hover:text-accent-strong hover:decoration-accent-strong sm:text-3xl"
                 >
-                  {site.contact.email}
+                  {site.email}
                 </a>
               </div>
 
-              <p className="ml-auto max-w-[62ch] text-body text-ink-muted">{site.contact.whatIAsk}</p>
+              <p className="ml-auto max-w-[62ch] text-body text-ink-muted">{copy.contact.whatIAsk}</p>
             </div>
 
-            <p className="mt-16 text-sm text-ink-faint">Replies within 24 hours.</p>
+            <p className="mt-16 text-sm text-ink-faint">{copy.contact.responseTime}</p>
           </div>
         </Container>
       </div>

@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Case, CaseMedium } from "../../lib/types";
+import { localeHref, type Locale } from "../../lib/i18n";
 
 interface Props {
+  lang: Locale;
   caseStudy: Case;
   index: number;
   /** Supporting tier only — Work.tsx assigns this per card so the grid
@@ -49,13 +51,13 @@ function MetaRow({ caseStudy }: { caseStudy: Case }) {
 // self-contained grid cards (Work.tsx puts several per row): the number
 // becomes a small badge on the image instead of eating a column of its
 // own, so they hold up in a narrower grid cell.
-export default function CaseCard({ caseStudy, index, size = "medium" }: Props) {
+export default function CaseCard({ caseStudy, lang, index, size = "medium" }: Props) {
   const number = String(index + 1).padStart(2, "0");
 
   if (caseStudy.tier === "lead") {
     return (
       <Link
-        href={`/work/${caseStudy.slug}`}
+        href={localeHref(lang, `/work/${caseStudy.slug}`)}
         className="group block border-t border-border py-12 first:border-t-0 first:pt-0 lg:py-16"
       >
         <div className="flex items-start gap-4 sm:gap-6">
@@ -99,7 +101,7 @@ export default function CaseCard({ caseStudy, index, size = "medium" }: Props) {
       : "text-[11px] leading-snug sm:text-xl sm:leading-normal lg:text-2xl";
 
   return (
-    <Link href={`/work/${caseStudy.slug}`} className="group block">
+    <Link href={localeHref(lang, `/work/${caseStudy.slug}`)} className="group block">
       <div className={`relative ${aspectClass} overflow-hidden rounded-lg bg-bg-raised sm:rounded-2xl`}>
         <Image
           src={caseStudy.poster}

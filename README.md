@@ -20,11 +20,16 @@ npm run lint     # ESLint
 
 ## Structuur
 
-- `app/page.tsx` — homepage, rijgt alle secties uit `components/sections/`
-  aan elkaar (Hero, Diensten, Work, Over, AI-lessen, Contact)
-- `app/work/[slug]/page.tsx` — case-detailpagina (video-first template),
-  gegenereerd uit `lib/data/case-studies/`. Alleen niet-draft cases krijgen
-  een route; een draft-case bestaat simpelweg niet als pagina.
+- Alle pagina's staan onder `app/[lang]/`. Zie "Twee talen" hieronder:
+  Nederlands draait op de kale paden, Engels op `/en/...`.
+- `app/[lang]/page.tsx` — homepage, rijgt alle secties uit
+  `components/sections/` aan elkaar (Hero, Diensten, Work, Over, AI-lessen,
+  Contact)
+- `app/[lang]/work/[slug]/page.tsx` — case-detailpagina (video-first
+  template), gegenereerd uit `lib/data/case-studies/`. Alleen niet-draft
+  cases krijgen een route; een draft-case bestaat simpelweg niet als pagina.
+- `app/[lang]/bol/page.tsx` — landingspagina voor verkopers op bol. Staat
+  bewust niet in de navigatie; zie "De bol-pagina" hieronder.
 - `components/ui/` — herbruikbare bouwstenen (Button, Eyebrow, Container,
   CaseCard, CasePlaceholderVisual, Logo, NoiseOverlay). CasePlaceholderVisual
   is puur decoratief (het accentvierkantje in `Diensten.tsx`) — niets meer
@@ -39,6 +44,78 @@ npm run lint     # ESLint
 - `app/globals.css` — design tokens (`@theme`-blok): kleuren, fonts,
   spacing. `--color-accent` is de enige regel die je hoeft aan te passen
   om ooit van terracotta naar een andere accentkleur te wisselen.
+
+## Twee talen
+
+Nederlands is de hoofdtaal en staat op de kale paden (`/shop`), Engels zit
+onder een voorvoegsel (`/en/shop`). Dat is een bewuste keuze: de winkel
+verkoopt een Nederlandstalig boek en die links staan al in verstuurde
+mails. Was Nederlands naar `/nl/...` verhuisd, dan had elke bestaande link
+een omleiding nodig gehad.
+
+**Hoe het werkt.** Alle routes staan onder `app/[lang]/`, en `proxy.ts`
+(in Next 16 heet middleware zo) herschrijft een kaal pad intern naar
+`/nl/...` zonder dat de bezoeker dat in de balk ziet. `/nl/...` zelf stuurt
+permanent terug naar het kale pad, zodat geen pagina op twee URL's staat.
+De root-layout staat onder `app/[lang]/layout.tsx`, zodat `<html lang>`
+echt meeschakelt; `app/` heeft daardoor geen eigen `layout.tsx` meer.
+
+**Waar de tekst staat.** Per taal, naast elkaar:
+
+| Wat | Bestand |
+| --- | --- |
+| Navigatie, knoppen, vaste kopjes | `lib/data/ui.ts` |
+| Alles van de winkel | `lib/data/ui-shop.ts` |
+| Homepage-copy (hero, over, contact) | `lib/data/site.ts` |
+| Diensten en processtappen | `lib/data/services.ts`, `lib/data/process.ts` |
+| De 24 studies | Engels in `lib/data/studies.ts` (gegenereerd), Nederlands in `lib/data/studies.nl.ts` |
+| De cases | Engels in `lib/data/case-studies/`, Nederlands in `lib/data/case-studies/nl.ts` |
+| Het boek | Nederlands in `content/products.ts`, Engels in `content/products.en.ts` |
+
+Voor studies, cases en het boek ligt de vertaling als een laag over de
+bron heen (`*-i18n.ts`). Ontbreekt er een stuk, dan blijft de brontaal
+staan in plaats van dat er een gat valt. Dat maakt het veilig om
+`scripts/build-studies.mjs` opnieuw te draaien: nieuwe Engelse tekst
+verschijnt gewoon, en kan daarna vertaald worden.
+
+**Wat alleen Nederlands is.** `/privacy` en `/voorwaarden` — een vertaalde
+versie naast een Nederlandse maakt onduidelijk welke geldt, dus `/en/...`
+stuurt daar door naar het kale pad en op de Engelse kant staat in de voet
+dat de Nederlandse tekst de geldende is. `/bol` idem: dat is een
+Nederlandse en Belgische markt.
+
+**De taalknop** staat rechts in de kop en gaat naar dezelfde pagina in de
+andere taal. De zichtbare tekst is "NL" of "EN" en de uitleg staat erachter
+als `sr-only`; als `aria-label` zou die de zichtbare tekst vervangen en dan
+klopt de toegankelijke naam niet meer met wat er staat (WCAG 2.5.3).
+
+**Een nieuwe pagina toevoegen:** zet hem onder `app/[lang]/`, lees `lang`
+uit `params`, haal je tekst uit een `Record<Locale, ...>` en zet
+`alternates: localeAlternates(lang, "/pad")` in de metadata. Die helper
+schrijft de canonical en de hreflang-verwijzingen. Voeg het pad daarna toe
+aan `app/sitemap.ts`.
+
+## De bol-pagina
+
+`/bol` is een landingspagina voor verkopers op bol, bedoeld om per mail te
+versturen. Hij staat niet in de navigatie en bestaat alleen in het
+Nederlands.
+
+De pagina is licht terwijl de rest van de site donker is. Dat is geen
+uitzondering die daar bedacht is: hij draait op dezelfde `--color-shop-*`
+tokens als de winkel, die al op contrast zijn nagemeten, en gebruikt
+dezelfde band-klassen (`shop-band-cool/warm/deep`) als de boekpagina.
+Productbeelden op een witte achtergrond vallen daar beter op.
+
+De beelden staan in `public/bol/` (de set in `public/bol/set/`), omgezet
+naar webp op kwaliteit 82 — van 3,2 MB naar 1,5 MB. De twee hero-beelden
+laden met `priority`, de rest lazy. Het raster is vier kolommen vanaf
+640 px met de hoofdfoto over 2×2, en twee kolommen daaronder.
+
+Alle cijfers op de pagina (358 bestellingen, 383 verkocht, €14.600 omzet
+over 1 september tot en met 3 december 2026) en de prijzen (€149 en €599,
+exclusief btw) komen uit de aangeleverde referentie en zijn niet berekend
+of afgerond.
 
 ## Wat nog placeholder is (vervang dit voor livegang)
 

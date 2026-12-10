@@ -40,7 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }));
   }
 
-  /** Alleen Nederlands: de juridische pagina's en de bol-landingspagina. */
+  /** Alleen Nederlands: de juridische pagina's. */
   function dutchOnly(
     path: string,
     changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"],
@@ -53,7 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...bilingual("/", "monthly", 1),
     ...bilingual("/studies", "monthly", 0.7),
     ...bilingual("/shop", "weekly", 0.9),
-    ...dutchOnly("/bol", "monthly", 0.8),
+    ...bilingual("/bol", "monthly", 0.8),
     ...dutchOnly("/privacy", "yearly", 0.3),
     ...dutchOnly("/voorwaarden", "yearly", 0.3),
     ...getPublishedCases().flatMap((c) => bilingual(`/work/${c.slug}`, "monthly", 0.8)),
